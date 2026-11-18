@@ -10,3 +10,6 @@ Thumbs.db
 .env
 .env.*
 
+# Local YouTube videos (do not push)
+Video/
+

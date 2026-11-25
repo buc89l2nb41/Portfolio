@@ -10,6 +10,9 @@ Thumbs.db
 .env
 .env.*
 
+# Local resume (do not push)
+resume/
+
 # Local YouTube videos (do not push)
 Video/
 

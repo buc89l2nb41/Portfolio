@@ -7,6 +7,13 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 
 ---
 
+## 도구 (직접 설치해 쓰는 데스크톱 프로그램)
+
+| # | 도구 | 한 줄 | 레포 |
+| --- | --- | --- | --- |
+| T1 | **MakerHub** | 제작 도구를 MCP 플러그인으로 붙여 켜기 한 번으로 쓰고, AI 에이전트와 함께 게임 프로젝트를 다루는 로컬 작업대입니다 | [GitHub](https://github.com/buc89l2nb41/MakerHub) |
+| T2 | **RemoteDesk** | 휴대폰 브라우저로 내 Windows PC 화면을 보고, 터치패드와 버튼 키보드로 조작합니다 (Tailscale, 중계 서버 없음) | [GitHub](https://github.com/buc89l2nb41/RemoteDesk) |
+
 ## 주요 작업 (사이트의 순서)
 
 | # | 작업 | 한 줄 | 확인 방법 | 레포 |
@@ -40,10 +47,10 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 첫 화면 (히어로, 작업 목록, 기타, 연락) |
-| `work.html` | 케이스 스터디 한 개 (`work.html?p=stepcut` 등) |
+| `index.html` | 첫 화면 (소개와 목차, 도구, 주요 작업, 기타, 연락) |
+| `work.html` | 케이스 스터디 한 개 (`work.html?p=stepcut`, `work.html?p=makerhub` 등) |
 | `projects.js` | 문구 데이터. `window.profile`과 `window.projects` |
-| `site.js` | 작업 차례, 기타 묶음, 두 페이지 그리기 |
+| `site.js` | 도구·작업 차례, 기타 묶음, 두 페이지 그리기 |
 | `site.css` | 스타일 |
 | `assets/` | 스크린샷 |
 

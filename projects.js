@@ -1,10 +1,11 @@
 /* 사이트 문구.
  * window.profile: 첫 화면에 나오는 역할·연락처. 값이 없는 칸은 화면에 안 나옵니다.
  * window.projects: 작업 목록.
- *   별 작업 → problem(문제) / did[](한 일) / result(결과·한계)
+ *   도구·주요 작업 → problem(배경) / did[](한 일) / result(결과·한계)
  *   기타 작업 → summary(한두 문장)
  *   hidden: true 면 사이트에 안 나옵니다. 비공개 레포는 repo를 null로 둡니다.
- *   short: 별자리 그림 위 이름이 길 때 쓰는 짧은 이름.
+ *   문구 속 `글자`는 코드 글꼴로 나옵니다.
+ *   short: 짧은 이름 (지금은 안 씀).
  *   game: true 면 데모 버튼이 "플레이"로 나옵니다.
  *   links: GitHub 링크를 여러 개 보여 줄 때 [{ label, href }].
  *   주요 작업(케이스 스터디)만 쓰는 칸:
@@ -337,6 +338,69 @@ window.projects = [
     demo: "https://deck-lab-khaki.vercel.app",
     youtube: null,
     images: ["./assets/decklab/play.png", "./assets/decklab/sim-running.png", "./assets/decklab/before-after.png", "./assets/decklab/edit-card.png"],
+  },
+
+  // 도구 — 직접 설치해 쓰는 데스크톱 프로그램 (site.js의 TOOLS 차례)
+  {
+    title: "MakerHub",
+    slug: "makerhub",
+    category: "LOCAL TOOL HUB · MCP PLUGINS",
+    since: "2026.11",
+    platform: "Windows 데스크톱 앱 (Tauri) · 브라우저 · 휴대폰",
+    oneLine: "제작 도구를 MCP 플러그인으로 붙여 켜기 한 번으로 쓰고, AI 에이전트와 함께 게임 프로젝트를 다루는 로컬 작업대",
+    metrics: [
+      { value: "2개", label: "MCP 플러그인으로 옮긴 도구", note: "Low Poly Cultivar · SpriteGen" },
+      { value: "2개", label: "안내서만 보고 바뀐 프로그램", note: "약속 검사 모두 통과" },
+      { value: "12개", label: "창을 닫을 때 정리된 프로세스" },
+    ],
+    didTitles: ["포트를 열지 않는 플러그인 약속", "입력 칸이 저절로 생기는 도구 실행", "승인을 거치는 에이전트 창", "프로젝트 틀과 탐색기", "휴대폰에서 이어 쓰기", "다른 프로그램을 플러그인으로 바꾸는 안내서"],
+    problem:
+      "SpriteGen, Low Poly Cultivar 같은 제작 도구가 늘면서 도구마다 켜는 명령, 포트, 키가 달라졌습니다. 포트가 겹치거나 끈 줄 알았던 프로세스가 남는 일도 생겨서, 도구를 한곳에서 켜고 끄고 결과를 프로젝트로 모으는 곳이 필요했습니다.",
+    did: [
+      "도구는 자기 레포에 그대로 두고, 맨 위에 `makerhub-plugin.json` 하나와 stdio MCP 서버만 더하면 붙게 했습니다. 플러그인은 포트를 열지 않고 허브가 직접 켜고 끄므로 포트가 겹칠 일이 없습니다. TypeScript·Python 시작 틀과 약속 검사기를 같이 뒀습니다.",
+      "도구가 알려 주는 입력 스키마로 입력 칸을 만들고, 실행하면 진행·취소·결과 그림을 보여 준 뒤 프로젝트 `assets/`에 버전을 붙여 가져옵니다. 돈이 나가는 도구는 예상 비용과 입력을 보여 주고, 사람이 승인해야 부릅니다.",
+      "Claude Code와 Cursor Agent CLI의 로그인을 그대로 쓰는 에이전트 창을 붙였습니다. Claude Code는 파일을 고칠 때마다 승인 카드를 거치고, Cursor Agent는 프로젝트 복사본에서 일한 뒤 바뀐 파일마다 승인한 것만 옮깁니다. 명령은 제안만 하고, 실행은 사람이 버튼으로 합니다.",
+      "아트 프로필·장르·엔진을 고르면 기획 문서 틀, 에셋 폴더, 체크리스트를 채운 프로젝트를 만들고, 파일 트리·미리보기·PowerShell 터미널을 한 화면에 뒀습니다.",
+      "Tailscale 주소에만 따로 열고 QR로 휴대폰을 허락합니다. 휴대폰에서는 대화·승인·파일 보기·도구 켜기만 되고, 터미널과 설정은 막습니다.",
+      "다른 프로그램 폴더의 AI 에이전트에게 주면 그 프로그램을 플러그인으로 바꾸는 안내서를 쓰고, Tauri로 설치 파일을 만들었습니다. 창을 닫으면 허브가 켠 도구도 함께 끝납니다.",
+    ],
+    result:
+      "Low Poly Cultivar와 SpriteGen을 MCP 플러그인으로 옮겨 허브에서 켜고 실행해 봤습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
+    stack: ["Node.js", "Tauri", "Rust", "MCP (stdio)", "xterm.js", "node-pty", "Claude Code", "Cursor Agent CLI", "Tailscale"],
+    repo: "https://github.com/buc89l2nb41/MakerHub",
+    demo: null,
+    youtube: null,
+    images: [],
+  },
+  {
+    title: "RemoteDesk",
+    slug: "remotedesk",
+    category: "PHONE REMOTE DESKTOP",
+    since: "2026.11",
+    platform: "Windows 앱 (Tauri · Rust) · 휴대폰 브라우저",
+    oneLine: "휴대폰 브라우저로 내 Windows PC 화면을 보고, 터치패드와 버튼 키보드로 조작하는 원격 데스크톱",
+    metrics: [
+      { value: "22.4fps", label: "보낸 화면 수", note: "720p · JPEG 품질 60 · 5초 평균" },
+      { value: "9.4Mbps", label: "그때 데이터 양" },
+      { value: "4.7ms", label: "프레임 줄이기", note: "+ JPEG 압축 7.6~8.4ms" },
+    ],
+    didTitles: ["내 기기끼리만 연결", "JPEG 화면 전송과 흐름 조절", "터치패드와 버튼 키보드", "숫자로 고르는 화질과 부분 확대", "WebRTC에서 WebSocket으로"],
+    problem:
+      "휴대폰으로 내 PC를 보고 조작하되, 인터넷의 중계 서버를 거치지 않고 내 계정 기기끼리만 연결되게 하고 싶었습니다. 휴대폰에는 앱을 깔지 않고 브라우저만 쓰고 싶었습니다.",
+    did: [
+      "PC의 Tailscale 주소에만 작은 웹서버를 열고, QR을 찍거나 기기 목록에서 체크한 휴대폰만 허락합니다. 요청이 온 Tailscale 주소로 기기를 알아봅니다. 기기 허락은 MakerHub의 휴대폰 연결 방식을 그대로 가져왔습니다.",
+      "DXGI로 주 모니터를 캡처해 줄이고 JPEG로 WebSocket에 보냅니다. 휴대폰이 그리지 못한 프레임이 2개 쌓이면 새 프레임을 만들지 않고 기다리고, 화면이 그대로면 보내지 않습니다. 크게 줄일 때는 2x2 평균으로 먼저 줄여 글자가 덜 깨지게 했습니다.",
+      "휴대폰 아래쪽에 터치패드(한 손가락 이동, 두 손가락 스크롤), 클릭 버튼, 버튼식 키보드를 두고 SendInput으로 PC에 넣습니다. Win·Ctrl·Alt는 실제 키보드처럼 누른 채로 두거나 고정할 수 있고, 한글은 PC 입력기로 들어갑니다.",
+      "화면 크기(1440p~144p), JPEG 품질(30~90%), 초당 장수(5~30), 마우스 속도를 숫자로 고르고, 연결 중에도 바로 바뀝니다. 설정은 PC에 기기별로 저장합니다. 1~6배 부분 확대 중에는 커서를 따라 보이는 곳이 움직입니다.",
+      "처음에는 WebRTC로 만들었지만, iPhone 브라우저가 Tailscale 주소를 연결 후보로 내놓지 않아 PC로 연결 시도가 한 번도 오지 않았습니다(기록 파일로 확인). 페이지 열기 같은 보통 연결은 되므로 화면과 입력을 WebSocket으로 보내도록 바꿨습니다.",
+    ],
+    result:
+      "PC 안에서 잰 값(release 빌드, 1920x1080을 1280x720으로)으로 JPEG 품질 60일 때 5초 평균 22.4fps, 9.4Mbps를 보냈고, 프레임마다 줄이기 4.7ms와 압축 7.6~8.4ms가 걸렸습니다. iPhone에서 화면과 휴대폰 배치는 확인했지만 iPhone 쪽 프레임 수와 지연은 아직 재지 않았습니다. 주 모니터 하나만 보이고 소리는 없으며, 잠금 화면과 UAC 창은 조작할 수 없습니다.",
+    stack: ["Rust", "Tauri", "DXGI", "WebSocket", "SendInput", "Tailscale", "JavaScript"],
+    repo: "https://github.com/buc89l2nb41/RemoteDesk",
+    demo: null,
+    youtube: null,
+    images: [],
   },
 
   // 기타 — 한두 문장만

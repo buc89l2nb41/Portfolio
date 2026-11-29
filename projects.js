@@ -365,12 +365,12 @@ window.projects = [
       "다른 프로그램 폴더의 AI 에이전트에게 주면 그 프로그램을 플러그인으로 바꾸는 안내서를 쓰고, Tauri로 설치 파일을 만들었습니다. 창을 닫으면 허브가 켠 도구도 함께 끝납니다.",
     ],
     result:
-      "Low Poly Cultivar와 SpriteGen을 MCP 플러그인으로 옮겨 허브에서 켜고 실행해 봤습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
+      "Low Poly Cultivar와 SpriteGen을 MCP 플러그인으로 옮겨 허브에서 켜고 실행해 봤습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. 함께 보이는 그림은 Low Poly Cultivar 플러그인을 켜서 도구 목록이 나온 화면과, 그 도구를 시험용 모델로 실행해 결과 파일이 나온 화면입니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
     stack: ["Node.js", "Tauri", "Rust", "MCP (stdio)", "xterm.js", "node-pty", "Claude Code", "Cursor Agent CLI", "Tailscale"],
     repo: "https://github.com/buc89l2nb41/MakerHub",
     demo: null,
     youtube: null,
-    images: [],
+    images: ["./assets/makerhub/tools.png", "./assets/makerhub/run.png"],
   },
   {
     title: "RemoteDesk",
@@ -395,12 +395,12 @@ window.projects = [
       "처음에는 WebRTC로 만들었지만, iPhone 브라우저가 Tailscale 주소를 연결 후보로 내놓지 않아 PC로 연결 시도가 한 번도 오지 않았습니다(기록 파일로 확인). 페이지 열기 같은 보통 연결은 되므로 화면과 입력을 WebSocket으로 보내도록 바꿨습니다.",
     ],
     result:
-      "PC 안에서 잰 값(release 빌드, 1920x1080을 1280x720으로)으로 JPEG 품질 60일 때 5초 평균 22.4fps, 9.4Mbps를 보냈고, 프레임마다 줄이기 4.7ms와 압축 7.6~8.4ms가 걸렸습니다. iPhone에서 화면과 휴대폰 배치는 확인했지만 iPhone 쪽 프레임 수와 지연은 아직 재지 않았습니다. 주 모니터 하나만 보이고 소리는 없으며, 잠금 화면과 UAC 창은 조작할 수 없습니다.",
+      "PC 안에서 잰 값(release 빌드, 1920x1080을 1280x720으로)으로 JPEG 품질 60일 때 5초 평균 22.4fps, 9.4Mbps를 보냈고, 프레임마다 줄이기 4.7ms와 압축 7.6~8.4ms가 걸렸습니다. iPhone에서 화면과 휴대폰 배치는 확인했지만 iPhone 쪽 프레임 수와 지연은 아직 재지 않았습니다. 함께 보이는 그림은 iPhone으로 연결해 찍은 휴대폰 화면(3배 확대한 마우스 탭, 키보드 탭)과, PC 쪽 RemoteDesk 창에서 QR을 만든 화면입니다. 기기 이름, IP, QR은 모자이크했습니다. 주 모니터 하나만 보이고 소리는 없으며, 잠금 화면과 UAC 창은 조작할 수 없습니다.",
     stack: ["Rust", "Tauri", "DXGI", "WebSocket", "SendInput", "Tailscale", "JavaScript"],
     repo: "https://github.com/buc89l2nb41/RemoteDesk",
     demo: null,
     youtube: null,
-    images: [],
+    images: ["./assets/remotedesk/phone.png", "./assets/remotedesk/pc.png"],
   },
 
   // 기타 — 한두 문장만

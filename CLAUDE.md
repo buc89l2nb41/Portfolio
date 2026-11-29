@@ -23,15 +23,15 @@
     - 선택: `short`(짧은 이름, 지금은 안 씀), `game: true`(버튼이 "플레이"), `links: [{label, href}]`(GitHub 링크 여러 개)
     - `hidden: true`면 사이트에 안 나옵니다. `repo`가 없는 항목도 안 나옵니다.
 - `site.js` — 두 페이지를 그립니다 (`body[data-page]`가 `home`/`work`).
-  - `TOOLS`: 도구(직접 설치해 쓰는 데스크톱 프로그램) 차례 (지금: MakerHub → RemoteDesk). 번호는 T01, T02. `TOOLS_LEAD`가 그 구역의 첫 문장.
-  - `ORDER`: 주요 작업 차례 (번호 W01~) (지금: Claude로 만든 StepCut → Beat Mapper → Deck Lab이 먼저, 그 뒤 Prompt Editor → Prompt Asset Forge → Low Poly Cultivar → GrowRoll → Godot NNUE Prompt Chess → SpriteGen → GGPO Webgame).
-  - `OTHER_GROUPS`: 기타 구역의 묶음 (배포한 AI 서비스 / 브라우저 자동화 연습). `OTHER_LEAD`가 그 구역의 첫 문장.
-  - 첫 화면 순서: 소개(왼쪽) + 목차(오른쪽, 도구·주요 작업·기타로 가는 줄) → 01 도구(카드: 글 + 어두운 칸의 "들어 있는 것" 목록, 이미지가 있으면 그 자리에 화면) → 02 주요 작업(줄마다 번호·분류·연도 | 제목·한 줄·플랫폼·숫자·버튼 | 큰 화면 + 썸네일) → 03 기타 → 04 연락.
-  - 케이스 스터디(도구와 주요 작업 모두): 왼쪽에 붙는 정보 칸(목록으로, 번호, 역할/시작/플랫폼/레포, 스택, 이 페이지 목차) | 본문(분류 → 제목 → 한 줄 → 버튼 → 대표 화면 → 01 배경 → 02 한 일(번호 줄) → 03 결과(숫자 + 문단) → 04 화면 → 다음).
+  - `TOOLS`: 도구(직접 켜 두고 쓰는 프로그램) 차례 (지금: MakerHub → RemoteDesk → StepCut). 번호는 T01~. `TOOLS_LEAD`가 그 구역의 첫 문장. 주요 작업과 같은 줄 모양이고, 화면 기록이 없으면 오른쪽에 "들어 있는 것"(didTitles) 목록이 나옵니다.
+  - `ORDER`: 주요 작업 차례, 번호 01~ (지금: Claude로 만든 Beat Mapper → Deck Lab이 먼저, 그 뒤 Prompt Editor → Prompt Asset Forge → Low Poly Cultivar → GrowRoll → Godot NNUE Prompt Chess → SpriteGen → GGPO Webgame).
+  - `OTHER_GROUPS`: Others 구역의 묶음 (배포한 AI 서비스 / 브라우저 자동화 연습). `OTHER_LEAD`가 그 구역의 첫 문장.
+  - 첫 화면 순서: 히어로 → Tools → Selected Works(둘 다 같은 틀: 번호·분류·연도 → 제목 → 한 줄 → 숫자 → 버튼 → 큰 화면 + 썸네일) → Others → Contact.
+  - 케이스 스터디 순서(도구와 주요 작업 모두): 메타줄 → 제목·한 줄·스택·버튼 → 대표 화면(없으면 생략) → Role/Since/Platform/Repo → Background → Approach(Point 카드) → Result(큰 숫자 + 결과 문단) → Gallery → Next(도구 다음 주요 작업 차례).
   - 미디어: `youtube`가 있으면 영상을 먼저(첫 화면에서는 썸네일을 누르면 재생), 그 뒤에 `images`.
-  - 문구 속 다른 작업 이름은 자동으로 그 케이스 스터디(기타 작업은 기타 구역)로 가는 링크가 되고, `글자`는 코드 글꼴로 나옵니다.
-- `site.css` — 스타일. 밝은 바탕 한 톤 + 강조색(`--accent`, 주황) 하나, 화면 틀만 어두운 색. 제목·본문 Pretendard, 라벨 JetBrains Mono(한글은 Pretendard로). 큰 대문자 제목은 쓰지 않습니다. 1100px 이하에서 한 단, 720px 이하에서 위 메뉴를 숨깁니다.
-- `assets/` — 실제 스크린샷만 둡니다 (`prompteditor/`, `stepcut/`, `lowpoly/`, `growroll/`, `chess/`, `spritegen/`, `ggpo/`, `beatmapper/`, `decklab/`).
+  - 문구 속 다른 작업 이름은 자동으로 그 케이스 스터디(기타 작업은 Others)로 가는 링크가 되고, `글자`는 코드 글꼴로 나옵니다.
+- `site.css` — 스타일. 종이색/먹색 두 톤 + 강조색(`--accent`) 하나. 제목 Inter Tight, 본문 Pretendard, 라벨 JetBrains Mono(한글은 Pretendard). 1100px 이하에서 한 단, 720px 이하에서 위 메뉴를 숨깁니다.
+- `assets/` — 실제 스크린샷만 둡니다 (`prompteditor/`, `stepcut/`, `lowpoly/`, `growroll/`, `chess/`, `spritegen/`, `ggpo/`, `beatmapper/`, `decklab/`, `makerhub/`, `remotedesk/`).
 
 ## 자동 검사와 배포
 - `.github/workflows/pages.yml`: main push → `check` job(`node scripts/check-site.mjs`) → 통과하면 `deploy` job이 `index.html`, `work.html`, `projects.js`, `site.js`, `site.css`, `assets/`만 Pages에 올립니다. PR은 검사만.

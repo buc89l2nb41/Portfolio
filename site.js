@@ -129,7 +129,11 @@
   // "A→B" 는 A를 작게 위에, B를 크게 씁니다.
   function metricValue(value) {
     const parts = String(value).split("→");
-    if (parts.length !== 2) return esc(value);
+    if (parts.length !== 2) {
+      // "99.9%", "22.4fps", "84/84" 처럼 숫자로 시작하면 화면에 들어올 때 0부터 올라갑니다.
+      const m = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+      return m ? `<span data-count="${esc(m[1])}">${esc(m[1])}</span>${esc(m[2])}` : esc(value);
+    }
     return `<span class="from">${esc(parts[0].trim())} →</span>${esc(parts[1].trim())}`;
   }
 
@@ -146,21 +150,120 @@
       .join("")}</dl>`;
   }
 
-  function headerMarkup(page) {
+  // sections: 위 메뉴에 둘 [id, 이름]. 지금 보고 있는 구역은 밑줄로 표시합니다.
+  function headerMarkup(page, sections) {
     const github = profile.github
       ? `<a class="nav-gh" href="${esc(profile.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
       : "";
-    const base = page === "home" ? "" : "./index.html";
-    return `<header class="nav">
+    return `<div class="progress" aria-hidden="true"><span></span></div>
+    <header class="nav">
       <a class="nav-logo" href="./index.html">${esc(profile.name || "Portfolio")}</a>
-      <nav class="nav-links" aria-label="섹션">
-        <a href="${base}#tools">Tools</a>
-        <a href="${base}#works">Works</a>
-        <a href="${base}#contact">Contact</a>
+      <nav class="nav-links${page === "work" ? " is-case" : ""}" aria-label="섹션">
+        ${sections.map(([id, label]) => `<a href="#${id}" data-spy="${id}">${label}</a>`).join("")}
       </nav>
       ${github}
-    </header>`;
+    </header>
+    <a class="to-top" href="#top" aria-label="맨 위로">↑</a>`;
   }
+
+  // 스크롤 진행 막대, 지금 구역 표시, 맨 위로 버튼.
+  function wireScroll() {
+    const bar = document.querySelector(".progress span");
+    const toTop = document.querySelector(".to-top");
+    const nav = document.querySelector(".nav");
+    const links = [...document.querySelectorAll("[data-spy]")];
+    const targets = links.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      toTop.classList.toggle("is-on", scrollY > innerHeight * 1.2);
+      // 내려가면 위 메뉴에 바탕을 깔아 아래 글자와 겹쳐 보이지 않게 합니다.
+      nav.classList.toggle("is-solid", scrollY > 40);
+      const line = innerHeight * 0.35;
+      let current = null;
+      targets.forEach((el) => {
+        if (el.getBoundingClientRect().top <= line) current = el.id;
+      });
+      if (max - scrollY < 4 && targets.length) current = targets[targets.length - 1].id;
+      links.forEach((a) => a.classList.toggle("is-active", a.dataset.spy === current));
+    };
+    addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    addEventListener("resize", update);
+    update();
+  }
+
+  // 그림을 누르면 화면 가득 크게 봅니다. ← → 로 넘기고 Esc로 닫습니다.
+  let openLightbox = () => {};
+  function wireLightbox() {
+    const box = document.createElement("div");
+    box.className = "lb";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "그림 크게 보기");
+    box.innerHTML = `<button type="button" class="lb-btn lb-close" aria-label="닫기">✕</button>
+      <button type="button" class="lb-btn lb-prev" aria-label="이전 그림">←</button>
+      <figure class="lb-fig"><img alt="" /><figcaption class="mono"></figcaption></figure>
+      <button type="button" class="lb-btn lb-next" aria-label="다음 그림">→</button>`;
+    document.body.appendChild(box);
+    const img = box.querySelector("img");
+    const cap = box.querySelector("figcaption");
+    let list = [];
+    let at = 0;
+    let lastFocus = null;
+    const show = () => {
+      const item = list[at];
+      img.src = item.src;
+      img.alt = item.alt || "";
+      cap.textContent = list.length > 1 ? `${pad(at + 1)} / ${pad(list.length)}${item.alt ? ` — ${item.alt}` : ""}` : item.alt || "";
+      box.classList.toggle("is-single", list.length < 2);
+    };
+    const close = () => {
+      box.hidden = true;
+      document.documentElement.classList.remove("lb-open");
+      if (lastFocus) lastFocus.focus();
+    };
+    const step = (d) => {
+      at = (at + d + list.length) % list.length;
+      show();
+    };
+    openLightbox = (items, index) => {
+      if (!items.length) return;
+      list = items;
+      at = Math.max(0, Math.min(index || 0, items.length - 1));
+      lastFocus = document.activeElement;
+      show();
+      box.hidden = false;
+      document.documentElement.classList.add("lb-open");
+      box.querySelector(".lb-close").focus();
+    };
+    box.addEventListener("click", (event) => {
+      if (event.target.closest(".lb-prev")) step(-1);
+      else if (event.target.closest(".lb-next")) step(1);
+      else if (event.target.closest(".lb-close") || !event.target.closest(".lb-fig img")) close();
+    });
+    addEventListener("keydown", (event) => {
+      if (box.hidden) return;
+      if (event.key === "Escape") close();
+      else if (event.key === "ArrowLeft" && list.length > 1) step(-1);
+      else if (event.key === "ArrowRight" && list.length > 1) step(1);
+    });
+  }
+
+  const imagesOf = (project) =>
+    (project.images || []).map((src, i) => ({ src, alt: `${project.title} 화면 ${i + 1}` }));
 
   function footerMarkup() {
     const year = new Date().getFullYear();
@@ -172,6 +275,17 @@
 
   function wireMedia(root) {
     root.addEventListener("click", (event) => {
+      // 큰 화면의 그림을 누르면 그 작업의 그림을 크게 봅니다.
+      const still = event.target.closest(".media-frame > img");
+      if (still) {
+        const block = still.closest("[data-media]");
+        const project = block && all.find((p) => p.slug === block.dataset.media);
+        if (project) {
+          const images = imagesOf(project);
+          openLightbox(images, Math.max(0, images.findIndex((item) => still.getAttribute("src") === item.src)));
+        }
+        return;
+      }
       const yt = event.target.closest("[data-yt]");
       if (yt) {
         const frame = yt.parentElement;
@@ -190,6 +304,37 @@
         block.querySelectorAll("[data-thumb]").forEach((b) => b.classList.toggle("is-on", b === thumb));
       }
     });
+  }
+
+  function countUp() {
+    const items = [...document.querySelectorAll("[data-count]")];
+    if (!items.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const run = (el) => {
+      const target = el.dataset.count;
+      const end = parseFloat(target);
+      const decimals = (target.split(".")[1] || "").length;
+      const start = performance.now();
+      const dur = 900;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = t < 1 ? (end * eased).toFixed(decimals) : target;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            run(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.6 },
+    );
+    items.forEach((el) => io.observe(el));
   }
 
   function revealOnScroll() {
@@ -228,7 +373,7 @@
         <span>도구 ${tools.length} · 주요 작업 ${works.length}</span>
         <span>모두 공개 레포</span>
       </div>
-      <h1 class="hero-word display">AI TOOLING<br />PORTFOLIO</h1>
+      <h1 class="hero-word display" aria-label="AI Tooling Portfolio"><span class="rise"><span>AI TOOLING</span></span><span class="rise"><span>PORTFOLIO</span></span></h1>
       <div class="hero-foot">
         <p class="hero-line">${esc(lead)}<br /><em>${esc(tail)}</em></p>
         <div class="hero-side">
@@ -239,7 +384,27 @@
           </div>
         </div>
       </div>
+      ${stripMarkup()}
     </section>`;
+  }
+
+  // 히어로 아래로 흐르는 작업 화면 띠. 누르면 그 작업으로 내려갑니다.
+  function stripMarkup() {
+    const tiles = cases
+      .map((project) => {
+        const first = mediaOf(project)[0];
+        if (!first) return "";
+        const src = first.type === "youtube" ? `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg` : first.src;
+        return `<a class="tile" href="#${anchorOf(project)}">
+          <span class="tile-img"><img src="${esc(src)}" alt="" loading="lazy" /></span>
+          <span class="tile-cap mono"><b class="accent">${caseNo(project)}</b> ${esc(project.title)}</span>
+        </a>`;
+      })
+      .join("");
+    if (!tiles) return "";
+    return `<nav class="strip" aria-label="작업 화면 바로 가기">
+      <div class="strip-track">${tiles}<span class="strip-dup" aria-hidden="true">${tiles.replace(/<a /g, '<a tabindex="-1" ')}</span></div>
+    </nav>`;
   }
 
   function workRowMarkup(project, index) {
@@ -268,7 +433,7 @@
       </div>
       <div class="work-grid">
         <div class="work-copy">
-          <h3 class="work-title display">${esc(project.title)}</h3>
+          <h3 class="work-title display"><a href="${workHref(project)}">${esc(project.title)}</a></h3>
           <p class="work-line">${esc(project.oneLine || "")}</p>
           ${metricsMarkup(project, "metrics metrics-small")}
           <div class="pills">${pillButtons(project, { withCase: true })}</div>
@@ -298,7 +463,11 @@
   }
 
   function renderHome(root) {
-    root.innerHTML = `${headerMarkup("home")}
+    root.innerHTML = `${headerMarkup("home", [
+      ["tools", "Tools"],
+      ["works", "Works"],
+      ["contact", "Contact"],
+    ])}
     <main id="main">
       ${heroMarkup()}
       <section class="works zone-ink" id="tools">
@@ -323,7 +492,10 @@
       ${contactMarkup()}
     </main>`;
     wireMedia(root);
+    wireLightbox();
+    wireScroll();
     revealOnScroll();
+    countUp();
     if (location.hash) {
       const target = document.querySelector(location.hash);
       if (target) requestAnimationFrame(() => target.scrollIntoView());
@@ -354,9 +526,22 @@
 
     document.title = `${project.title} — ${profile.role || "Portfolio"}`;
 
-    root.innerHTML = `${headerMarkup("work")}
+    const prev = cases[(index - 1 + cases.length) % cases.length];
+    const pics = [...(hero && hero.type === "image" ? [hero] : []), ...gallery].map((item, i) => ({
+      src: item.src,
+      alt: `${project.title} 화면 ${i + 1}`,
+    }));
+    const sections = [
+      ["c-bg", "Background"],
+      ["c-approach", "Approach"],
+      ["c-result", "Result"],
+      ...(gallery.length ? [["c-gallery", "Gallery"]] : []),
+      ["c-next", "Next"],
+    ];
+
+    root.innerHTML = `${headerMarkup("work", sections)}
     <main id="main">
-      <section class="case-hero zone-ink">
+      <section class="case-hero zone-ink" id="top">
         <div class="wrap">
           <div class="meta-row mono">
             <a href="./index.html#${anchorOf(project)}">← ${isTool(project) ? "Tools" : "Works"}</a>
@@ -364,7 +549,7 @@
             <span>${esc(project.category || "")}</span>
             <span>${esc(project.since || "")}</span>
           </div>
-          <h1 class="case-title display">${esc(project.title)}</h1>
+          <h1 class="case-title display"><span class="rise"><span>${esc(project.title)}</span></span></h1>
           <div class="case-intro">
             <p class="case-line"><span class="dot"></span>${esc(project.oneLine || "")}</p>
             <div>
@@ -372,7 +557,7 @@
               <div class="pills">${pillButtons(project)}</div>
             </div>
           </div>
-          ${hero ? `<div class="case-media media-frame">${hero.type === "youtube" ? ytFrame(hero.id).replace("autoplay=1", "autoplay=0") : mediaMarkup(hero, project.title, true)}</div>` : ""}
+          ${hero ? `<div class="case-media media-frame" data-case-hero>${hero.type === "youtube" ? ytFrame(hero.id).replace("autoplay=1", "autoplay=0") : mediaMarkup(hero, project.title, true)}</div>` : ""}
           <dl class="detail">
             <div><dt class="mono">Role</dt><dd>${esc(ROLE)}</dd></div>
             <div><dt class="mono">Since</dt><dd>${esc(project.since || "")}</dd></div>
@@ -382,7 +567,7 @@
         </div>
       </section>
 
-      <section class="zone-paper case-block">
+      <section class="zone-paper case-block" id="c-bg">
         <div class="wrap">
           <div class="bg-grid reveal">
             <p class="label mono">( Background )</p>
@@ -391,11 +576,11 @@
               ${bgRest ? `<p class="bg-rest">${linkedText(bgRest, project.title)}</p>` : ""}
             </div>
           </div>
-          <div class="section-head small">
+          <div class="section-head small" id="c-approach">
             <p class="label mono">( Approach )</p>
             <span class="mono muted">${project.did.length} Points</span>
           </div>
-          <ol class="points">
+          <ol class="points" style="--cols: ${project.did.length <= 4 ? project.did.length : 3}">
             ${project.did
               .map(
                 (text, i) => `<li class="point reveal">
@@ -409,7 +594,7 @@
         </div>
       </section>
 
-      <section class="zone-ink case-block">
+      <section class="zone-ink case-block" id="c-result">
         <div class="wrap">
           <p class="label mono">( Result )</p>
           ${metricsMarkup(project, "metrics metrics-big reveal")}
@@ -419,7 +604,7 @@
 
       ${
         gallery.length
-          ? `<section class="zone-paper case-block">
+          ? `<section class="zone-paper case-block" id="c-gallery">
         <div class="wrap">
           <div class="section-head">
             <h2 class="section-title display">Gallery</h2>
@@ -428,7 +613,7 @@
           <div class="gallery">
             ${gallery
               .map(
-                (item, i) => `<a class="shot reveal${i === 0 || (i === gallery.length - 1 && gallery.length % 2 === 0) ? " shot-wide" : ""}" href="${esc(item.src)}" target="_blank" rel="noopener noreferrer">
+                (item, i) => `<a class="shot reveal${i === 0 || (i === gallery.length - 1 && gallery.length % 2 === 0) ? " shot-wide" : ""}" href="${esc(item.src)}" target="_blank" rel="noopener noreferrer" data-pic="${esc(item.src)}">
                 <img src="${esc(item.src)}" alt="${esc(project.title)} 화면 ${i + 2}" loading="lazy" /></a>`,
               )
               .join("")}
@@ -438,7 +623,7 @@
           : ""
       }
 
-      <section class="zone-ink case-next">
+      <section class="zone-ink case-next" id="c-next">
         <div class="wrap">
           <div class="pills">${pillButtons(project)}</div>
           <a class="next" href="${workHref(next)}">
@@ -446,11 +631,35 @@
             <span class="next-title display">${esc(next.title)} →</span>
             <span class="muted">${esc(next.oneLine || "")}</span>
           </a>
+          <div class="case-pager mono">
+            <a href="${workHref(prev)}">← ${caseNo(prev)} ${esc(prev.title)}</a>
+            <span class="key-hint">← → 키로 넘기기</span>
+            <a href="./index.html#${anchorOf(project)}">목록으로</a>
+          </div>
           ${footerMarkup()}
         </div>
       </section>
     </main>`;
+    wireLightbox();
+    root.addEventListener("click", (event) => {
+      const shot = event.target.closest("[data-pic]");
+      const still = event.target.closest("[data-case-hero] > img");
+      const src = shot ? shot.dataset.pic : still ? still.getAttribute("src") : null;
+      if (!src || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      openLightbox(pics, Math.max(0, pics.findIndex((item) => item.src === src)));
+    });
+    // ← → 키로 이전·다음 작업 (그림 크게 보기가 열려 있지 않을 때)
+    addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (document.documentElement.classList.contains("lb-open")) return;
+      if (event.target.closest && event.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (event.key === "ArrowLeft") location.href = workHref(prev);
+      else if (event.key === "ArrowRight") location.href = workHref(next);
+    });
+    wireScroll();
     revealOnScroll();
+    countUp();
     window.scrollTo(0, 0);
   }
 

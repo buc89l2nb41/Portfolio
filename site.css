@@ -8,9 +8,9 @@
   --accent: #2f5bff;
   --accent-ink: #ffffff;
   --on-paper: #141414;
-  --on-paper-soft: #55565a;
+  --on-paper-soft: #4a4b50;
   --on-ink: #efeee9;
-  --on-ink-soft: #9a9ca3;
+  --on-ink-soft: #a7a9b0;
   --line-paper: rgba(20, 20, 20, 0.16);
   --line-ink: rgba(239, 238, 233, 0.14);
   --font-display: "Inter Tight", "Pretendard Variable", Pretendard, sans-serif;
@@ -91,17 +91,17 @@ ul {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .label {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .accent {
@@ -190,7 +190,7 @@ ul {
   gap: 22px;
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -386,17 +386,19 @@ ul {
 
 .metric dd {
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 .metric dd span {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  opacity: 0.6;
-  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  opacity: 0.72;
+  margin-top: 4px;
 }
 
 .metrics-small {
@@ -800,7 +802,7 @@ ul {
 
 .points {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 14px;
   padding: 0;
   list-style: none;
@@ -816,7 +818,7 @@ ul {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--on-paper-soft);
+  color: var(--accent);
 }
 
 .point h3 {
@@ -829,8 +831,8 @@ ul {
 
 .point p:last-child {
   color: var(--on-paper-soft);
-  font-size: 14.5px;
-  line-height: 1.7;
+  font-size: 15.5px;
+  line-height: 1.75;
 }
 
 .result-text {
@@ -997,4 +999,414 @@ code {
   padding: 1px 5px;
   border-radius: 4px;
   background: rgba(127, 127, 127, 0.16);
+}
+
+/* ---------- 쓰기 편하게 ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* 지금 보고 있는 구역 */
+.nav-links a {
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+/* 스크롤 진행 막대 */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  pointer-events: none;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* 맨 위로 */
+.to-top {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 24px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.to-top.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.to-top:hover {
+  transform: translateY(-2px);
+}
+
+/* 제목을 눌러 케이스 스터디로 */
+.work-title a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.work-title a:hover {
+  color: var(--accent);
+}
+
+.case-link {
+  color: var(--on-ink);
+}
+
+/* 그림 크게 보기 */
+.media-frame > img,
+.shot {
+  cursor: zoom-in;
+}
+
+.lb-open,
+.lb-open body {
+  overflow: hidden;
+}
+
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 12px 24px;
+  background: rgba(10, 11, 13, 0.97);
+  animation: lb-in 0.2s ease;
+}
+
+.lb[hidden] {
+  display: none;
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lb-fig {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.lb-fig img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.lb-fig figcaption {
+  color: var(--on-ink-soft);
+  text-align: center;
+  text-transform: none;
+}
+
+.lb-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-ink);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--on-ink);
+  font-size: 18px;
+  cursor: pointer;
+  justify-self: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lb-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.lb-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.lb.is-single .lb-prev,
+.lb.is-single .lb-next {
+  visibility: hidden;
+}
+
+/* 이전 작업 · 목록으로 */
+.case-pager {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line-ink);
+  color: var(--on-ink-soft);
+}
+
+.case-pager a {
+  text-decoration: none;
+}
+
+.case-pager a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  /* 휴대폰에서도 위 메뉴를 남기고, GitHub 버튼은 연락 구역에 맡깁니다. */
+  .nav-links {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+  }
+
+  .nav-links.is-case,
+  .nav-gh {
+    display: none;
+  }
+
+  .nav-links.is-case + .nav-gh {
+    display: inline-block;
+  }
+
+  .to-top {
+    width: 44px;
+    height: 44px;
+    bottom: 16px;
+  }
+
+  .lb {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 64px 8px 88px;
+  }
+
+  .lb-prev,
+  .lb-next {
+    position: absolute;
+    bottom: 20px;
+  }
+
+  .lb-prev {
+    left: calc(50% - 60px);
+  }
+
+  .lb-next {
+    right: calc(50% - 60px);
+  }
+}
+
+/* 내려간 뒤의 위 메뉴 */
+.nav {
+  transition: background 0.25s ease, border-color 0.25s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.nav.is-solid {
+  mix-blend-mode: normal;
+  color: var(--on-ink);
+  background: rgba(17, 18, 20, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line-ink);
+}
+
+/* 맨 위로 버튼이 바닥 글자를 가리지 않게 */
+.foot {
+  padding-right: 72px;
+}
+
+@media (max-width: 1100px) {
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 움직임 ---------- */
+/* 큰 제목이 아래에서 올라옵니다 */
+.rise {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.rise > span {
+  display: block;
+  animation: rise 0.9s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+}
+
+.rise + .rise > span {
+  animation-delay: 0.08s;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* 작업 화면 띠 */
+.strip {
+  max-width: none !important;
+  margin: clamp(40px, 6vw, 72px) calc(-1 * var(--gutter)) 0 !important;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.strip-track {
+  display: flex;
+  width: max-content;
+  animation: strip 60s linear infinite;
+}
+
+.strip:hover .strip-track,
+.strip:focus-within .strip-track {
+  animation-play-state: paused;
+}
+
+.strip-dup {
+  display: contents;
+}
+
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tile {
+  flex: none;
+  width: clamp(200px, 20vw, 280px);
+  margin-right: 14px;
+  text-decoration: none;
+}
+
+.tile-img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink);
+  border: 1px solid var(--line-paper);
+}
+
+.tile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s ease;
+}
+
+.tile:hover .tile-img img {
+  transform: scale(1.05);
+}
+
+.tile-cap {
+  display: block;
+  margin-top: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-cap b {
+  font-weight: 500;
+}
+
+.tile:hover .tile-cap {
+  color: var(--accent);
+}
+
+.key-hint {
+  opacity: 0.6;
+}
+
+@media (hover: none), (max-width: 720px) {
+  .key-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise > span {
+    animation: none;
+  }
+
+  .strip {
+    overflow-x: auto;
+  }
+
+  .strip-track {
+    animation: none;
+  }
+
+  .strip-dup {
+    display: none;
+  }
 }

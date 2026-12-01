@@ -29,16 +29,6 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 | 8 | **SpriteGen** | 기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만듭니다 | 승룡권 애니메이션 · 시트 | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
 | 9 | **GGPO Webgame** | AI로 뽑은 스프라이트를 넣은 브라우저 격투 게임 프로토타입입니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
 
-## 기타
-
-| 묶음 | 작업 | 데모 | 레포 |
-| --- | --- | --- | --- |
-| 배포한 AI 서비스 | TranslationChat | [열기](https://translationchat.onrender.com) | [GitHub](https://github.com/buc89l2nb41/TranslationChat) |
-| 배포한 AI 서비스 | AI Playlist Creator | [열기](https://ai-playlist-creator-eight.vercel.app) | [GitHub](https://github.com/buc89l2nb41/AiPlaylistCreator) |
-| 배포한 AI 서비스 | PersonaChat | [열기](https://persona-chat-gamma.vercel.app) | [클라이언트](https://github.com/buc89l2nb41/PersonaChat) · [서버](https://github.com/buc89l2nb41/PersonaChatServer) |
-| 브라우저 자동화 연습 | Apple Game Solver | — | [GitHub](https://github.com/buc89l2nb41/AppleGameSolver) |
-| 브라우저 자동화 연습 | Count The Fingers Solver | — | [GitHub](https://github.com/buc89l2nb41/CountTheFingerSolver) |
-
 ---
 
 ## 저장소 구조
@@ -47,14 +37,14 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 첫 화면 (히어로, 도구, 주요 작업, 기타, 연락) |
+| `index.html` | 첫 화면 (히어로, 도구, 주요 작업, 연락) |
 | `work.html` | 케이스 스터디 한 개 (`work.html?p=stepcut`, `work.html?p=makerhub` 등) |
 | `projects.js` | 문구 데이터. `window.profile`과 `window.projects` |
-| `site.js` | 도구·작업 차례, 기타 묶음, 두 페이지 그리기 |
+| `site.js` | 도구·작업 차례, 두 페이지 그리기 |
 | `site.css` | 스타일 |
 | `assets/` | 스크린샷 |
 
-문구를 고칠 때는 `projects.js`만 바꾸면 됩니다. 주요 작업은 `problem` / `did` / `result`와 케이스 스터디 칸(`oneLine`, `metrics`, `didTitles` 등), 기타 작업은 `summary`를 씁니다.
+문구를 고칠 때는 `projects.js`만 바꾸면 됩니다. 도구와 주요 작업은 `problem` / `did` / `result`와 케이스 스터디 칸(`oneLine`, `metrics`, `didTitles` 등)을 씁니다.
 
 ## 자동 검사와 배포 (GitHub Actions)
 

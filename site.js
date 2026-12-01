@@ -15,7 +15,6 @@
   // 주요 작업의 차례.
   const ORDER = [
     "Beat Mapper",
-    "Deck Lab",
     "Prompt Editor",
     "Prompt Asset Forge",
     "Low Poly Cultivar",

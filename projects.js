@@ -310,6 +310,7 @@ window.projects = [
   },
   {
     title: "Deck Lab",
+    hidden: true,
     slug: "decklab",
     category: "DECKBUILDER · BALANCE SIM",
     since: "2026.11",

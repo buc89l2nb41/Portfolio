@@ -24,7 +24,7 @@
     - `hidden: true`면 사이트에 안 나옵니다. `repo`가 없는 항목도 안 나옵니다.
 - `site.js` — 두 페이지를 그립니다 (`body[data-page]`가 `home`/`work`).
   - `TOOLS`: 도구(직접 켜 두고 쓰는 프로그램) 차례 (지금: MakerHub → RemoteDesk → StepCut). 번호는 T01~. `TOOLS_LEAD`가 그 구역의 첫 문장. 주요 작업과 같은 줄 모양이고, 화면 기록이 없으면 오른쪽에 "들어 있는 것"(didTitles) 목록이 나옵니다.
-  - `ORDER`: 주요 작업 차례, 번호 01~ (지금: Claude로 만든 Beat Mapper → Deck Lab이 먼저, 그 뒤 Prompt Editor → Prompt Asset Forge → Low Poly Cultivar → GrowRoll → Godot NNUE Prompt Chess → SpriteGen → GGPO Webgame).
+  - `ORDER`: 주요 작업 차례, 번호 01~ (지금: Claude로 만든 Beat Mapper가 먼저, 그 뒤 Prompt Editor → Prompt Asset Forge → Low Poly Cultivar → GrowRoll → Godot NNUE Prompt Chess → SpriteGen → GGPO Webgame).
   - 첫 화면 순서: 히어로 → Tools → Selected Works(둘 다 같은 틀: 번호·분류·연도 → 제목 → 한 줄 → 숫자 → 버튼 → 큰 화면 + 썸네일) → Contact. (Others 구역은 없앴습니다.)
   - 케이스 스터디 순서(도구와 주요 작업 모두): 메타줄 → 제목·한 줄·스택·버튼 → 대표 화면(없으면 생략) → Role/Since/Platform/Repo → Background → Approach(Point 카드) → Result(큰 숫자 + 결과 문단) → Gallery → Next(도구 다음 주요 작업 차례).
   - 미디어: `youtube`가 있으면 영상을 먼저(첫 화면에서는 썸네일을 누르면 재생), 그 뒤에 `images`.
@@ -40,7 +40,7 @@
 - Pages Source는 "GitHub Actions"여야 합니다 (레포 Settings, 사람이 직접 바꿈).
 
 ## 숨긴 작업 (`hidden: true`)
-FBNeo Agent, AgentPlay, ModelToSprite, Cadillacs Capture, DiffusionGen (레포 비공개 → `repo: null`), Pocketbase Board (공개지만 목적과 무관). 예전 기타 작업 5개(TranslationChat, AI Playlist Creator, PersonaChat, Apple Game Solver, Count The Fingers Solver)도 Others 구역을 없애며 숨겼습니다.
+FBNeo Agent, AgentPlay, ModelToSprite, Cadillacs Capture, DiffusionGen (레포 비공개 → `repo: null`), Pocketbase Board (공개지만 목적과 무관), Deck Lab (사이트에서 빼 달라는 요청). 예전 기타 작업 5개(TranslationChat, AI Playlist Creator, PersonaChat, Apple Game Solver, Count The Fingers Solver)도 Others 구역을 없애며 숨겼습니다.
 
 ## 규칙
 - 문구는 쉬운 존댓말("~합니다"). 수치는 실제로 잰 것만. 과장 금지. 한계는 결과 칸에 1~2문장.

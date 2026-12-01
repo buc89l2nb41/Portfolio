@@ -8,6 +8,7 @@
  *   short: 짧은 이름 (지금은 안 씀).
  *   game: true 면 데모 버튼이 "플레이"로 나옵니다.
  *   links: GitHub 링크를 여러 개 보여 줄 때 [{ label, href }].
+ *   plugin: MakerHub 플러그인이면 { tools(도구 수), runtime, paid(유료 도구 수) }.
  *   주요 작업(케이스 스터디)만 쓰는 칸:
  *     slug(work.html?p=… 주소), category(작은 분류), since(레포를 만든 달), platform,
  *     oneLine(굵은 한 줄 정의), metrics[{ value, label, note }](실제로 잰 숫자만, 2~4개),
@@ -123,6 +124,7 @@ window.projects = [
   },
   {
     title: "Low Poly Cultivar",
+    plugin: { tools: 2, runtime: "Node.js" },
     slug: "lowpoly",
     category: "MESH OPTIMIZER",
     since: "2026.07",
@@ -222,6 +224,7 @@ window.projects = [
   },
   {
     title: "SpriteGen",
+    plugin: { tools: 3, runtime: "Node.js", paid: 1 },
     slug: "spritegen",
     category: "SPRITE PIPELINE",
     since: "2026.11",
@@ -402,6 +405,158 @@ window.projects = [
     demo: null,
     youtube: null,
     images: ["./assets/remotedesk/phone.png", "./assets/remotedesk/pc.png"],
+  },
+
+  // MakerHub 플러그인 — 허브에 붙여 쓰는 제작 도구 (site.js PLUGINS)
+  {
+    title: "Rigsmith",
+    slug: "rigsmith",
+    category: "RIGGED CHARACTER BUILDER",
+    since: "2026.11",
+    platform: "웹 툴 · CLI · MakerHub 플러그인",
+    oneLine: "뼈대 틀에 도형을 붙이면 웨이트까지 계산된 움직이는 캐릭터를 GLB와 스프라이트 시트로 내보내는 툴",
+    plugin: { tools: 7, runtime: "Node.js" },
+    metrics: [
+      { value: "302,060→40,000", label: "GLB로 내보낸 삼각형 수", note: "기본 체형 · 손가락 틈 18곳 유지" },
+      { value: "−30%→−18%", label: "팔꿈치 120° 굽힘 부피 변화", note: "관절 보조 본 · LBS · 체형 3가지" },
+      { value: "15/15", label: "틀 5가지 × 표면 3가지 전체 검사", note: "웨이트 합 · 새기 0 · 결정성" },
+      { value: "3/3", label: "문장 요청에서 첫 설계가 검사 통과", note: "Claude Code + MCP" },
+    ],
+    didTitles: ["도형으로 몸 만들기", "거리로 구하는 웨이트와 검사기", "GLB와 스프라이트 시트", "같은 뼈대, 세 가지 표면", "에이전트가 쓰는 설계 JSON"],
+    problem:
+      "게임 캐릭터는 모델링이 끝나도 본을 심고 웨이트를 칠해야 움직입니다. 웨이트가 나쁘면 관절이 찌그러지고, 손으로 고치는 데 오래 걸립니다. 그래서 도형으로 몸을 만들면 웨이트까지 계산되고, 검사를 통과한 것만 내보내는 툴을 만들었습니다.",
+    did: [
+      "사람형 뼈대에 키, 부위 길이, 어깨 폭, 손가락(다섯 개 × 세 마디)을 cm 단위 슬라이더로 정하고, SDF 도형을 반죽처럼 녹여 붙입니다. 뱀·촉수, 문어, 거미·네발, 물고기, 가지 같은 비사람형 틀 5가지도 있습니다.",
+      "도형까지의 거리로 웨이트를 구하고, 팔꿈치·무릎은 관절 면으로 나눕니다. 검사기가 웨이트 합, 관계없는 부위로 새는 웨이트, 몸 밖 본을 보고 통과·반려와 고칠 이유를 돌려줍니다.",
+      "SDF를 메시로 바꾸고 면을 줄인 뒤 웨이트·정점색과 걷기·숨쉬기 클립을 구워 GLB 두 판(관절 보조 본 있음·없음)으로 냅니다. 같은 메시를 8방향에서 그려 2D 게임용 스프라이트 시트도 만듭니다. 같은 설계 파일이면 언제나 같은 파일이 나옵니다.",
+      "표면은 클레이, 부품마다 본에 붙인 각진 조각, 3,000 삼각형으로 줄인 한 덩어리 중에서 고릅니다. 뼈대·웨이트 기준·움직임은 세 가지가 같습니다.",
+      "캐릭터 하나가 설계 JSON 하나입니다. Claude Code가 MCP로 설계를 쓰고, 검사를 통과한 것만 저장합니다. MakerHub에 붙이면 검사, 그림, GLB, 스프라이트 시트, 생성 메시 리깅 같은 도구 7개를 허브에서 씁니다.",
+    ],
+    result:
+      "기본 체형은 메시 9.9초, 면 줄이기 4.1초로 302,060 삼각형을 40,000으로 줄였고, 손가락 틈 18곳이 모두 남았습니다. Blender 5.1에서 다시 불러 웨이트 합 오차 0과 정점당 본 4개 이하를 확인했습니다. 팔꿈치 120° 굽힘의 부피 변화는 관절 보조 본으로 −29.4~−30.1%에서 −18.1~−18.8%로 줄었습니다. 문장 요청 3개로 설계를 쓰게 했을 때 세 개 모두 첫 초안이 검사를 통과했습니다. 한계: 게임 엔진 표준 스키닝(LBS)이라 깊게 굽힌 관절은 여전히 줄어들고, 사실풍 표면은 아직 없습니다. 그림은 자동 입력(Playwright)으로 조작해 찍은 실제 화면입니다.",
+    stack: ["TypeScript", "WebGL2", "SDF", "Vite", "MCP", "Blender"],
+    repo: "https://github.com/buc89l2nb41/Rigsmith",
+    demo: null,
+    youtube: null,
+    images: [
+      "./assets/rigsmith/templates.png",
+      "./assets/rigsmith/clay.png",
+      "./assets/rigsmith/weights.png",
+      "./assets/rigsmith/styles.png",
+      "./assets/rigsmith/sprites.png",
+      "./assets/rigsmith/lbs-dqs.png",
+      "./assets/rigsmith/check.png",
+    ],
+  },
+  {
+    title: "SC1MapToEngine",
+    slug: "sc1map",
+    category: "USE-MAP ANALYZER",
+    since: "2026.12",
+    platform: "로컬 웹 앱 · CLI · MakerHub 플러그인",
+    oneLine: "스타1 유즈맵 파일을 읽어 트리거를 한국어로 풀고, 기획서와 발표 자료로 만들어 질문에 답하는 도구",
+    plugin: { tools: 9, runtime: "Python" },
+    metrics: [
+      { value: "0.4초", label: "맵 하나 분석부터 기획서까지", note: "트리거 71개 · 유닛 1,100개 예시 맵" },
+      { value: "0.04초", label: "질문 하나에 답하기", note: "AI 없이 분석 결과로" },
+      { value: "0개", label: "외부 라이브러리", note: "MPQ 압축 풀기까지 직접 구현" },
+    ],
+    didTitles: ["맵 파일 직접 읽기", "트리거를 한국어 문장으로", "시스템 단위 기획서와 발표 자료", "근거가 붙는 답", "에이전트가 쓰는 참고 자료"],
+    problem:
+      "스타1 유즈맵에는 RPG, 디펜스, 협동 특수부대처럼 지금 게임에도 쓸 만한 재미 구조가 많습니다. 그런데 그 구조는 전부 트리거 안에 있어서, 맵 에디터로 하나씩 열어 보면 맵이 어떻게 돌아가는지 알기까지 오래 걸립니다. 보호된 맵은 로케이션 이름까지 지워져 있습니다.",
+    did: [
+      "`.scm`/`.scx` 맵 파일(MPQ)의 암호·압축 풀기부터 `scenario.chk` 섹션 읽기까지 외부 라이브러리 없이 파이썬으로 구현했습니다. 스타크래프트가 설치돼 있지 않아도 맵 파일만 있으면 됩니다.",
+      "모든 트리거를 \"조건 → 행동\" 한국어 문장으로 풀고, 맵 에디터 문법 원문도 같이 볼 수 있게 했습니다. 로케이션의 역할(적 생성 지점, 회복 범위, 순간이동 출발 등)은 트리거에서 추정합니다.",
+      "승패, 경제, 적 웨이브, 회복 같은 시스템 단위로 묶어 기획서 문서, 배치도 그림, 슬라이드, JSON을 만듭니다. 앱 화면에서 개요, 맵, 트리거, 유닛, 문서, 발표 자료 탭으로 봅니다.",
+      "\"회복은 어디서?\"처럼 물으면 AI 없이 분석 결과로 답하고, 근거가 되는 트리거 번호(T)와 로케이션 번호(L)를 붙입니다.",
+      "같은 기능을 MCP 도구 9개로 열어, MakerHub의 에이전트가 새 게임을 기획할 때 분석한 맵을 참고 자료로 묻고 읽게 했습니다.",
+    ],
+    result:
+      "예시 맵(189KB, 트리거 71개, 배치 유닛 1,100개, 로케이션 50개)은 파일 열기 0.10초, 분석 0.14초, 결과 쓰기 0.19초로 약 0.4초에 끝났고, 질문 하나는 0.04초에 답했습니다(5번 돌린 중앙값). 한계: 지형은 타일 그림 대신 타일 종류별 색으로만 그리고, 메모리를 고치는 EUD 트리거는 개수만 셉니다. 맵 보호를 푸는 도구가 아니며, 그림은 공개 유즈맵을 분석한 화면입니다.",
+    stack: ["Python", "MPQ", "HTML", "MCP"],
+    repo: "https://github.com/buc89l2nb41/SC1MapToEngine",
+    demo: null,
+    youtube: null,
+    images: ["./assets/sc1map/map.png", "./assets/sc1map/overview.png", "./assets/sc1map/triggers.png", "./assets/sc1map/deck.png"],
+  },
+
+  {
+    title: "MapSmith",
+    slug: "mapsmith",
+    category: "CONVERSATIONAL MAP BUILDER",
+    since: "2026.12",
+    platform: "로컬 웹 에디터 · CLI · MakerHub 플러그인",
+    oneLine: "말로 고치면 에이전트가 부품 단위로 게임 맵을 짓고, 게임 규칙으로 검사한 뒤 엔진에 넣을 묶음으로 굽는 도우미",
+    plugin: { tools: 20, runtime: "Node.js" },
+    metrics: [
+      { value: "37→24", label: "굽기 전후 그리기 호출", note: "정적 메시 12 + 인스턴스 묶음 12" },
+      { value: "0.1 cm", label: "언리얼 5.4로 가져온 뒤 최대 위치 차이", note: "정적 메시 12/12 · 인스턴스 66/66 · 서는 자리 64/64" },
+      { value: "6/6", label: "다리 폭을 2.8 m로 줄인 뒤 맵 모양 검사", note: "MakerHub 에이전트 창에서 말 4번" },
+      { value: "129/129", label: "자체 시험 통과", note: "npm test" },
+    ],
+    didTitles: ["부품으로 된 장면 파일", "말로 고치고 바로 보기", "게임 규칙으로 맵 모양 재기", "엔진에 넣을 묶음으로 굽기", "사람이 확정하는 따라하기"],
+    problem:
+      "게임 맵은 블록아웃, 다듬기, 최적화, 엔진에 넣기를 오가며 여러 번 고칩니다. \"다리 좀 좁혀 줘\" 같은 말 한마디도 사람이 툴을 열어 직접 옮겨야 하고, 고친 뒤 캐릭터가 지나갈 수 있는지는 게임에 넣어 봐야 압니다. 그래서 말로 고치면 에이전트가 장면을 바꾸고, 게임 규칙으로 바로 재고, 엔진에 넣을 파일까지 굽는 도우미를 만들었습니다.",
+    did: [
+      "맵 하나가 장면 파일(JSON) 하나입니다. 화구 링, 용암, 다리, 곶, 흩뿌리기, 스폰 같은 부품과 값, 나무·바위 생성기 값, 카메라 각도, 결정 기록이 들어 있고, 같은 파일이면 브라우저와 Node에서 같은 해시가 나옵니다.",
+      "에이전트가 MCP 도구나 MakerHub 플러그인 도구로 장면을 고치면 열린 에디터가 바로 바뀌고 그림을 돌려받습니다. 되돌리기도 도구로 합니다. 지금 부품으로 안 되는 지형은 에이전트가 부품 생성기를 새로 쓰고, 검사를 통과해야 등록됩니다.",
+      "지은 메시를 직접 재서 걷는 면 경사, 다리 위 캐릭터 둘 나란히 서기, 스폰 자리, 떨어지는 곳 아래 바닥 없음, 에셋 규칙, 삼각형 예산을 검사합니다. 실패하면 어느 부품의 어디인지 가리킵니다.",
+      "재질별로 합치고, 같은 오브젝트는 인스턴스로 묶고, LOD 3단계와 플레이어가 닿는 곳만 남긴 콜리전, 팔레트 텍스처 한 장으로 굽습니다. 묶음에 맞아야 할 숫자를 적어 두면 언리얼 어댑터가 가져온 뒤 다시 재서 비교합니다.",
+      "새 맵은 컨셉 듣기 → 블록아웃 → 다듬기 → 굽기 순서로 안내합니다. 단계를 넘기는 확정은 사람 말을 그대로 남겨야 하고 에이전트가 스스로 넘기지 못합니다. 답과 결정, 버린 안이 파일에 남아 대화가 끊겨도 이어집니다.",
+    ],
+    result:
+      "첫 맵인 칼데라(용암 분화구 위 다리 두 개)는 그리기 호출이 37에서 24로 줄었고, 삼각형은 LOD0/1/2가 77,804 / 69,901 / 43,910입니다. 언리얼 5.4로 가져온 뒤 정적 메시 12/12, 인스턴스 66/66, 서는 자리 64/64가 맞았고 위치 차이는 최대 0.1 cm였습니다. MakerHub 에이전트 창에서 말 4번(그리기·검사·고치기·굽기)으로 다리 폭을 2.8 m로 줄이고도 맵 모양 검사 6/6을 통과했습니다. 한계: 언리얼 비교는 11월 30일 묶음으로 잰 것이라 12월 1일 묶음으로는 다시 재지 않았고, 부품은 아직 칼데라에 필요한 종류뿐입니다.",
+    stack: ["JavaScript", "Node.js", "Three.js", "MCP", "Unreal Engine 5.4"],
+    repo: "https://github.com/buc89l2nb41/MapSmith",
+    demo: null,
+    youtube: null,
+    images: [
+      "./assets/mapsmith/caldera_editor.jpg",
+      "./assets/mapsmith/brief_flow.jpg",
+      "./assets/mapsmith/unreal_import.jpg",
+      "./assets/mapsmith/bake_compare.jpg",
+      "./assets/mapsmith/makerhub_agent.jpg",
+      "./assets/mapsmith/sketch_compare.jpg",
+    ],
+  },
+
+  {
+    title: "FXSmith",
+    slug: "fxsmith",
+    category: "GAME VFX MAKER",
+    since: "2026.12",
+    platform: "로컬 웹 에디터 · CLI · MakerHub 플러그인",
+    oneLine: "완성 부품을 노드로 잇거나 말로 조합해 게임 이펙트를 만들고, 어느 엔진에서나 쓰는 플립북으로 내보내는 도구",
+    plugin: { tools: 4, runtime: "Node.js" },
+    metrics: [
+      { value: "19/19", label: "새 프로세스에서 다시 구운 예시의 픽셀 해시 일치", note: "같은 시드 → 같은 결과" },
+      { value: "2.5~3.4 ms", label: "만들기 도우미 9칸을 한 번 그리는 CPU 시간", note: "폭발 · 모닥불 · 마법 오라" },
+      { value: "12/12", label: "Blender로 구운 실사 폭발의 연기 검사", note: "해상도 64 · 48프레임" },
+      { value: "74/74", label: "자체 시험 통과", note: "npm test" },
+    ],
+    didTitles: ["완성 부품을 잇는 노드 그래프", "고르며 만드는 4단계 도우미", "재서 판정하는 검사기", "엔진에 상관없는 플립북", "에이전트가 쓰는 도구"],
+    problem:
+      "언리얼 나이아가라로 이펙트를 직접 만들면 모양과 색, 특히 불이 어색했습니다. 엔진 안에서는 고치고 확인하는 데 시간이 오래 걸리고, 잘 됐는지도 눈으로만 판단하게 됩니다. 그래서 엔진 밖에서 모양과 타이밍을 먼저 맞추고, 결과를 검사기로 재서 통과한 것만 엔진에 넣는 도구를 만들었습니다.",
+    did: [
+      "타격, 폭발, 불, 번개, 얼음, 마법진, 비·눈 같은 이펙트를 완성 부품(섬광, 충격파, 불꽃, 불똥, 연기 등)을 노드로 이어 만듭니다. 브라우저(WebGL2)에서 실시간으로 움직이고, 고치기 전(A)과 후(B)를 나란히 봅니다.",
+      "용어를 몰라도 쓰도록 종류 고르기 → 마음에 드는 것 고르기 → 손잡이로 다듬기 → 검사하고 내보내기 4단계 도우미를 만들었습니다. 가운데 것 주변에 한두 가지만 바꾼 변형 8개를 보여 주고, 크기·세기·빠르기·색·거칠기 다섯 손잡이가 안쪽 값 여러 개를 함께 움직입니다.",
+      "검사기가 텍스처 크기, 가장자리 잘림, 실루엣 선명도, 작은 크기 대비, 루프 이음새, 입자 수를 재서 통과·실패와 고칠 곳을 알려 줍니다. 같은 시드로 두 번 구워 해시가 같은지도 봅니다.",
+      "결과는 플립북 PNG와 JSON으로 내보내 엔진에 상관없이 씁니다. 언리얼 5.4에는 어댑터로 카드 형태로 넣어 확인했고, 실사 연기는 Blender로 구워 씁니다.",
+      "에이전트용 MCP 도구 16개로 노드 그래프를 고치고 검사합니다. MakerHub에 붙이면 부품 목록, 조합, 굽기, 검사 도구 4개를 허브에서 쓰고, 모두 무료입니다.",
+    ],
+    result:
+      "새 프로세스에서 다시 구운 예시 19개의 픽셀 해시가 19/19 같았고, 도우미가 9칸을 한 번 그리는 데 CPU로 2.5~3.4 ms 걸렸습니다. Blender 연기(해상도 64, 48프레임)는 계산 94.9초, Cycles 렌더 24장 68.7초였고, 실사 폭발은 연기 검사 12/12를 통과했습니다. 자체 시험 74개가 모두 통과했습니다. 한계: 실사 연기는 색·거칠기 손잡이를 돌려도 다시 굽지 않고, 그림 입자는 아직 언리얼에서 확인하지 않았습니다. Windows 10, RTX 2060 SUPER 한 대에서만 확인했습니다.",
+    stack: ["JavaScript", "WebGL2", "Three.js", "Node.js", "MCP", "Blender", "Unreal Engine 5.4"],
+    repo: "https://github.com/buc89l2nb41/FXSmith",
+    demo: null,
+    youtube: null,
+    images: [
+      "./assets/fxsmith/editor_campfire_check.png",
+      "./assets/fxsmith/maker_step2_leaves.png",
+      "./assets/fxsmith/maker_step3_blender_explosion.png",
+      "./assets/fxsmith/editor_node_graph.png",
+      "./assets/fxsmith/unreal_cards.png",
+    ],
   },
 
   // 예전 기타 작업 — 지금은 사이트에 안 나옵니다 (hidden)

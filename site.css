@@ -620,59 +620,12 @@ ul {
   text-shadow: 0 1px 4px #000;
 }
 
-/* ---------- 기타 ---------- */
-.others {
-  padding: clamp(80px, 10vw, 144px) 0;
-}
-
+/* ---------- 구역 첫 문장 ---------- */
 .lead {
   max-width: 40em;
   font-size: 1.1rem;
   color: var(--on-paper-soft);
   margin-bottom: 48px;
-}
-
-.other-group {
-  margin-top: 40px;
-}
-
-.other-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  gap: 12px 32px;
-  align-items: baseline;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line-paper);
-}
-
-.other-group .label {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line-paper);
-}
-
-.other-row h3 {
-  font-size: 1.3rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.other-row p {
-  color: var(--on-paper-soft);
-}
-
-.other-links {
-  display: flex;
-  gap: 16px;
-  white-space: nowrap;
-}
-
-.other-links a {
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-}
-
-.other-links a:hover {
-  color: var(--accent);
 }
 
 /* ---------- 연락 ---------- */
@@ -977,10 +930,6 @@ ul {
 
   .hero {
     padding-top: 80px;
-  }
-
-  .other-row {
-    grid-template-columns: 1fr;
   }
 
   .gallery {

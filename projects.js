@@ -2,7 +2,7 @@
  * window.profile: 첫 화면에 나오는 역할·연락처. 값이 없는 칸은 화면에 안 나옵니다.
  * window.projects: 작업 목록.
  *   도구·주요 작업 → problem(배경) / did[](한 일) / result(결과·한계)
- *   기타 작업 → summary(한두 문장)
+ *   예전 기타 작업 → summary(한두 문장). 지금은 모두 hidden입니다.
  *   hidden: true 면 사이트에 안 나옵니다. 비공개 레포는 repo를 null로 둡니다.
  *   문구 속 `글자`는 코드 글꼴로 나옵니다.
  *   short: 짧은 이름 (지금은 안 씀).
@@ -403,9 +403,10 @@ window.projects = [
     images: ["./assets/remotedesk/phone.png", "./assets/remotedesk/pc.png"],
   },
 
-  // 기타 — 한두 문장만
+  // 예전 기타 작업 — 지금은 사이트에 안 나옵니다 (hidden)
   {
     title: "TranslationChat",
+    hidden: true,
     summary:
       "여러 언어로 보낸 말을 받는 사람의 언어로 번역해 주는 채팅입니다. 번역은 서버(Fastify)에서 Gemini API가 맡고, 한 번 번역한 문장은 서버에 저장해 다시 씁니다. Render 무료 플랜이라 첫 접속이 느릴 수 있습니다.",
     stack: ["JavaScript", "Fastify", "Gemini API"],
@@ -414,6 +415,7 @@ window.projects = [
   },
   {
     title: "AI Playlist Creator",
+    hidden: true,
     summary:
       "원하는 분위기를 말하면 Gemini API로 곡 목록을 만들어 주는 웹입니다. Gemini 키가 있어야 목록이 만들어집니다.",
     stack: ["JavaScript", "Gemini API"],
@@ -422,6 +424,7 @@ window.projects = [
   },
   {
     title: "PersonaChat",
+    hidden: true,
     summary:
       "정해 둔 성격으로 대화하는 채팅입니다. 화면은 Vercel에 올렸고, 답을 만드는 대화 서버(Bun · Hono)는 따로 만들었습니다.",
     stack: ["TypeScript", "Bun", "Hono"],
@@ -434,6 +437,7 @@ window.projects = [
   },
   {
     title: "Apple Game Solver",
+    hidden: true,
     summary:
       "사과 게임 화면의 숫자 칸을 읽고, 합이 10이 되는 칸을 찾아 지우는 프로그램입니다. Playwright로 브라우저를 처음 조작해 본 작업입니다.",
     stack: ["JavaScript", "Playwright"],
@@ -442,6 +446,7 @@ window.projects = [
   },
   {
     title: "Count The Fingers Solver",
+    hidden: true,
     summary:
       "손가락 개수 퀴즈를 읽고 답을 눌러 주는 프로그램입니다. Apple Game Solver와 같은 시기에 Playwright 연습으로 만들었습니다.",
     stack: ["JavaScript", "Playwright"],

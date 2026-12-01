@@ -1,5 +1,5 @@
 /* 화면을 그립니다. 문구는 projects.js에만 있습니다.
- * body[data-page="home"]  → index.html (첫 화면, 작업 목록, 기타, 연락)
+ * body[data-page="home"]  → index.html (첫 화면, 도구, 작업 목록, 연락)
  * body[data-page="work"]  → work.html?p=<slug> (케이스 스터디 한 개)
  */
 (function () {
@@ -24,12 +24,6 @@
     "SpriteGen",
     "GGPO Webgame",
   ];
-  const OTHER_GROUPS = [
-    { label: "배포한 AI 서비스", titles: ["TranslationChat", "AI Playlist Creator", "PersonaChat"] },
-    { label: "브라우저 자동화 연습", titles: ["Apple Game Solver", "Count The Fingers Solver"] },
-  ];
-  const OTHER_LEAD =
-    "주요 작업에 넣지 않은 것들입니다. 배포해 둔 AI 서비스와, 처음 바이브코딩을 익히며 만든 브라우저 자동화를 한 줄씩 적었습니다.";
   const ROLE = "기획 · 설계 · 개발 (혼자)";
 
   const byTitle = (title) => all.find((project) => project.title === title);
@@ -37,7 +31,6 @@
   const tools = pick(TOOLS);
   const works = pick(ORDER);
   const cases = [...tools, ...works]; // 케이스 스터디 페이지가 있는 것 전부 (Next Case 차례)
-  const otherTitles = OTHER_GROUPS.flatMap((group) => group.titles);
   const isTool = (project) => tools.includes(project);
 
   /* ---------- 공용 ---------- */
@@ -62,7 +55,7 @@
 
   // 문구 속 다른 작업 이름은 그 작업으로 가는 링크로, `글자`는 코드 글꼴로 바꿉니다.
   function linkedText(text, currentTitle) {
-    const targets = [...cases.map((project) => project.title), ...otherTitles]
+    const targets = cases.map((project) => project.title)
       .filter((title) => title !== currentTitle && byTitle(title))
       .sort((a, b) => b.length - a.length);
     const pattern = targets.length ? new RegExp(targets.map(escapeRegExp).join("|"), "g") : null;
@@ -73,8 +66,7 @@
       for (const match of part.matchAll(pattern)) {
         html += esc(part.slice(last, match.index));
         const target = byTitle(match[0]);
-        const href = target.slug ? workHref(target) : "./index.html#others";
-        html += `<a class="ref" href="${href}">${esc(match[0])}</a>`;
+        html += `<a class="ref" href="${workHref(target)}">${esc(match[0])}</a>`;
         last = match.index + match[0].length;
       }
       return html + esc(part.slice(last));
@@ -164,7 +156,6 @@
       <nav class="nav-links" aria-label="섹션">
         <a href="${base}#tools">Tools</a>
         <a href="${base}#works">Works</a>
-        <a href="${base}#others">Others</a>
         <a href="${base}#contact">Contact</a>
       </nav>
       ${github}
@@ -224,7 +215,6 @@
   /* ---------- 첫 화면 ---------- */
 
   function heroMarkup() {
-    const shown = all.length;
     const headline = profile.headline || "";
     // 헤드라인의 마지막 어절 두 개를 강조색으로.
     const words = headline.split(" ");
@@ -235,7 +225,7 @@
       <div class="meta-row mono">
         <span>Portfolio ©${new Date().getFullYear()}</span>
         <span>${esc(profile.role || "")}</span>
-        <span>도구 ${tools.length} · 주요 작업 ${works.length} · 기타 ${shown - cases.length}</span>
+        <span>도구 ${tools.length} · 주요 작업 ${works.length}</span>
         <span>모두 공개 레포</span>
       </div>
       <h1 class="hero-word display">AI TOOLING<br />PORTFOLIO</h1>
@@ -288,45 +278,6 @@
     </article>`;
   }
 
-  function othersMarkup() {
-    const groups = OTHER_GROUPS.map((group) => ({
-      label: group.label,
-      items: group.titles.map(byTitle).filter(Boolean),
-    })).filter((group) => group.items.length);
-    const rows = groups
-      .map(
-        (group) => `<div class="other-group">
-        <p class="label mono">( ${esc(group.label)} )</p>
-        ${group.items
-          .map(
-            (p) => `<div class="other-row reveal">
-            <h3>${esc(p.title)}</h3>
-            <p>${linkedText(String(p.summary || "").replace(/\s+/g, " ").trim(), p.title)}</p>
-            <div class="other-links mono">
-              ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">열기 ↗</a>` : ""}
-              ${(p.links && p.links.length ? p.links : [{ label: "GitHub", href: p.repo }])
-                .map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`)
-                .join("")}
-            </div>
-          </div>`,
-          )
-          .join("")}
-      </div>`,
-      )
-      .join("");
-    const count = groups.reduce((n, g) => n + g.items.length, 0);
-    return `<section class="others zone-paper" id="others">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title display">Others</h2>
-          <span class="mono muted">( ${count} Items )</span>
-        </div>
-        <p class="lead">${esc(OTHER_LEAD)}</p>
-        ${rows}
-      </div>
-    </section>`;
-  }
-
   function contactMarkup() {
     const github = profile.github || "";
     const handle = github.replace(/^https?:\/\/(www\.)?/, "");
@@ -369,7 +320,6 @@
           ${works.map(workRowMarkup).join("")}
         </div>
       </section>
-      ${othersMarkup()}
       ${contactMarkup()}
     </main>`;
     wireMedia(root);

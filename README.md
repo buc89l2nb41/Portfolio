@@ -15,6 +15,19 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 | T2 | **RemoteDesk** | 휴대폰 브라우저로 내 Windows PC 화면을 보고, 터치패드와 버튼 키보드로 조작합니다 (Tailscale, 중계 서버 없음) | [GitHub](https://github.com/buc89l2nb41/RemoteDesk) |
 | T3 | **StepCut** | 시나리오대로 웹 앱을 조작·녹화하고, 에이전트가 MCP 도구로 데모 영상을 편집해 완성합니다 | [GitHub](https://github.com/buc89l2nb41/StepCut) |
 
+## MakerHub 플러그인 (허브에 붙여 쓰는 제작 도구)
+
+첫 화면에서는 MakerHub 바로 아래에 카드로 모읍니다. 5·6번은 주요 작업에도 있어서 그 케이스 스터디로 이어집니다.
+
+| # | 플러그인 | 한 줄 | 허브 도구 | 레포 |
+| --- | --- | --- | --- | --- |
+| P1 | **Rigsmith** | 뼈대 틀에 도형을 붙이면 웨이트까지 계산된 캐릭터를 GLB와 스프라이트 시트로 내보냅니다 | 7개 | [GitHub](https://github.com/buc89l2nb41/Rigsmith) |
+| P2 | **SC1MapToEngine** | 스타1 유즈맵의 트리거를 한국어로 풀어 기획서·발표 자료로 만들고 질문에 답합니다 | 9개 | [GitHub](https://github.com/buc89l2nb41/SC1MapToEngine) |
+| P3 | **MapSmith** | 말로 고치면 에이전트가 부품 단위로 게임 맵을 짓고, 게임 규칙으로 검사한 뒤 엔진에 넣을 묶음으로 굽습니다 | 20개 | [GitHub](https://github.com/buc89l2nb41/MapSmith) |
+| P4 | **FXSmith** | 완성 부품을 노드로 잇거나 말로 조합해 게임 이펙트를 만들고 플립북으로 내보냅니다 | 4개 | [GitHub](https://github.com/buc89l2nb41/FXSmith) |
+| P5 | **Low Poly Cultivar** | 주요 작업 4번 | 2개 | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
+| P6 | **SpriteGen** | 주요 작업 7번 | 3개 (유료 1) | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
+
 ## 주요 작업 (사이트의 순서)
 
 | # | 작업 | 한 줄 | 확인 방법 | 레포 |
@@ -36,10 +49,10 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 첫 화면 (히어로, 도구, 주요 작업, 연락) |
-| `work.html` | 케이스 스터디 한 개 (`work.html?p=stepcut`, `work.html?p=makerhub` 등) |
+| `index.html` | 첫 화면 (히어로, 도구와 MakerHub 플러그인, 주요 작업, 연락) |
+| `work.html` | 케이스 스터디 한 개 (`work.html?p=stepcut`, `work.html?p=makerhub`, `work.html?p=rigsmith` 등) |
 | `projects.js` | 문구 데이터. `window.profile`과 `window.projects` |
-| `site.js` | 도구·작업 차례, 두 페이지 그리기 |
+| `site.js` | 도구·플러그인·작업 차례, 두 페이지 그리기 |
 | `site.css` | 스타일 |
 | `assets/` | 스크린샷 |
 

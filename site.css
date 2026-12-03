@@ -354,6 +354,103 @@ ul {
   letter-spacing: -0.02em;
 }
 
+.work-note {
+  margin: 14px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  color: var(--on-ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 도구 → 게임 연결 */
+.made {
+  padding: 0 0 clamp(56px, 8vw, 110px);
+}
+
+.made-title {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.made-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-paper);
+}
+
+.made-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.made-tools a {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.made-tools a:hover {
+  color: var(--accent);
+}
+
+.made-tools span {
+  color: var(--on-paper-soft);
+  font-size: 14px;
+}
+
+.made-arrow {
+  color: var(--accent);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.made-game {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  text-decoration: none;
+}
+
+.made-game img {
+  width: 168px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+}
+
+.made-game:hover span {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .made-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .made-arrow {
+    transform: rotate(90deg);
+    justify-self: start;
+  }
+
+  .made-game img {
+    width: 128px;
+  }
+}
+
 /* 숫자 */
 .metrics {
   display: grid;
@@ -1472,7 +1569,8 @@ code {
   overflow: hidden;
 }
 
-.plugin-img img {
+.plugin-img img,
+.plugin-img video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1480,19 +1578,8 @@ code {
   transition: transform 0.4s ease;
 }
 
-.plugin-card:hover .plugin-img img {
+.plugin-card:hover .plugin-img :is(img, video) {
   transform: scale(1.04);
-}
-
-.plugin-also {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(17, 18, 20, 0.82);
-  color: var(--on-ink);
-  font-size: 10.5px;
 }
 
 .plugin-body {
@@ -1547,6 +1634,11 @@ code {
   color: var(--on-ink-soft);
 }
 
+.plugin-facts .is-used {
+  border-color: var(--accent);
+  color: var(--on-ink);
+}
+
 .plugin-go {
   color: var(--on-ink);
   padding-top: 4px;
@@ -1557,22 +1649,27 @@ code {
   color: var(--accent);
 }
 
-/* 도구 줄의 "MakerHub Plugin" 표시 */
-.tag {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 1px 8px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 10.5px;
-  vertical-align: 1px;
+/* 마지막 줄에 카드가 하나만 남으면 가로로 길게 폅니다 */
+@media (min-width: 1101px) {
+  .plugin-card:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .plugin-card:last-child:nth-child(3n + 1) .plugin-img {
+    flex: 0 0 calc((100% - 28px) / 3);
+  }
 }
 
-.tag:hover {
-  background: var(--accent);
-  color: #fff;
+@media (min-width: 561px) and (max-width: 1100px) {
+  .plugin-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .plugin-card:last-child:nth-child(odd) .plugin-img {
+    flex: 0 0 calc((100% - 14px) / 2);
+  }
 }
 
 @media (max-width: 1100px) {

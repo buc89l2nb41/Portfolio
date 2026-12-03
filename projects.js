@@ -8,7 +8,9 @@
  *   short: 짧은 이름 (지금은 안 씀).
  *   game: true 면 데모 버튼이 "플레이"로 나옵니다.
  *   links: GitHub 링크를 여러 개 보여 줄 때 [{ label, href }].
- *   plugin: MakerHub 플러그인이면 { tools(도구 수), runtime, paid(유료 도구 수) }.
+ *   madeWith: 게임에 쓴 내 도구 { "도구 이름": "만든 것" }. 첫 화면의 연결 표와 양쪽 케이스 스터디에 나옵니다.
+ *   note: 한 줄 설명 아래에 나오는 안내 문장 (선택).
+ *   plugin: MakerHub 플러그인이면 { tools(도구 수), runtime, paid(유료 도구 수), line(카드 한 줄, 없으면 oneLine) }.
  *   케이스 스터디만 쓰는 칸:
  *     slug(work.html?p=… 주소), category(작은 분류), since(레포를 만든 달), platform,
  *     oneLine(굵은 한 줄 정의), metrics[{ value, label, note }](실제로 잰 숫자만, 2~4개),
@@ -18,9 +20,9 @@
 window.profile = {
   name: null,
   role: "AI 개발 자동화 · 툴링",
-  headline: "AI에게 에디터 작업과 에셋 제작을 맡기는 도구를 만듭니다",
+  headline: "AI로 제작 도구를 만들고, 그 도구로 게임을 만듭니다",
   intro:
-    "AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사람의 확인을 한 번 거치게 합니다.",
+    "스프라이트, 맵, 이펙트, 3D 소품을 만드는 도구를 직접 만들어 실제 게임에 씁니다. AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.",
   github: "https://github.com/buc89l2nb41",
   email: null,
 };
@@ -68,6 +70,7 @@ window.projects = [
     since: "2026.11",
     platform: "로컬 웹 UI · CLI · MCP 서버",
     oneLine: "시나리오대로 웹 앱을 조작·녹화하고, 에이전트가 MCP 도구로 데모 영상을 완성하는 도구",
+    note: "이 사이트의 SpriteGen 영상(44.5초)을 StepCut으로 찍고 편집했습니다.",
     metrics: [
       { value: "4분 44초", label: "명령 한 번에서 완성 영상까지" },
       { value: "0번", label: "재촬영" },
@@ -98,6 +101,7 @@ window.projects = [
   },
   {
     title: "Prompt Asset Forge",
+    plugin: { tools: 2, runtime: "Python", line: "그림 한 장을 이 PC의 Trellis 2로 3D 모델(GLB)로 바꾸는 도구" },
     slug: "assetforge",
     category: "3D ASSET BATCH",
     since: "2026.07",
@@ -162,8 +166,9 @@ window.projects = [
     slug: "growroll",
     category: "3D WEB GAME",
     since: "2026.07",
-    platform: "웹 브라우저",
+    platform: "웹 브라우저 · 휴대폰",
     oneLine: "Prompt Asset Forge와 Low Poly Cultivar로 만든 소품이 들어간 3D 웹 게임",
+    madeWith: { "Prompt Asset Forge": "정원 소품 39개", "Low Poly Cultivar": "소품 용량 줄이기" },
     metrics: [
       { value: "460,865→99,577", label: "소품 39개 삼각형 합계" },
       { value: "88.7MB→1.7MB", label: "소품 파일 크기 합계" },
@@ -173,7 +178,7 @@ window.projects = [
     problem:
       "굴려서 물건을 모아 커지는 3D 웹 게임입니다. 맵에 놓을 소품이 많이 필요했던 것이 Prompt Asset Forge와 Low Poly Cultivar를 만든 계기가 됐습니다.",
     did: [
-      "Three.js와 Rapier로 굴리고 붙이는 움직임을 만들고, 클라이언트를 Vercel에 배포했습니다.",
+      "Three.js와 Rapier로 굴리고 붙이는 움직임을 만들고, 클라이언트를 Vercel에 배포했습니다. 휴대폰에서는 화면 조이스틱으로 굴립니다.",
       "Node와 WebSocket으로 릴레이 서버를 만들어 같은 맵에서 서로의 덩어리를 보게 했습니다. 서버가 없어도 혼자 플레이할 수 있습니다.",
       "정원 소품 39개는 Prompt Asset Forge로 뽑고 Low Poly Cultivar로 줄여서 넣었습니다.",
     ],
@@ -232,7 +237,7 @@ window.projects = [
     platform: "로컬 웹 도구",
     oneLine: "기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만드는 도구",
     metrics: [
-      { value: "8칸", label: "동작별 스프라이트" },
+      { value: "150장", label: "GGPO Webgame에 들어간 프레임", note: "게임에 쓰는 167장 중" },
       { value: "3가지", label: "동작 지시 방식" },
     ],
     didTitles: ["기준 그림 고정, 영상에서 8칸", "동작을 정하는 세 가지 방법", "에이전트용 HTTP 규칙", "끊겨도 이어받기", "Claude에게 맡기는 보정"],
@@ -246,48 +251,49 @@ window.projects = [
       "생성된 영상에는 시키지 않은 동작이 섞이거나 발끝이 잘리기도 합니다. 보정을 누르면 도트와 색을 정리하고, Claude가 쓸 장면을 고르고 말로 요청한 부분을 고쳐 새 결과로 저장합니다.",
     ],
     result:
-      "같은 캐릭터로 동작별 8장 스프라이트와 시트를 만듭니다. 영상은 문장으로 만든 백열각을 보정하는 과정입니다. 생성은 촬영 전에 했고, Claude의 답은 실제 답을 다시 불러와 기다리는 시간을 줄였습니다. 보정은 Claude 앱에 맡기는 방식만 확인했고, 코드는 아직 공개 레포에 올리기 전입니다. 그림은 보정까지 마친 백열각과 그 15칸 시트, 영상참고 방식으로 만든 승룡권(왼쪽이 참고 영상, 오른쪽이 생성된 영상)입니다. 영상 모델이 동작을 일찍 끝내면 뒤쪽 칸이 거의 같은 그림이 되고, 중간에 캐릭터가 등을 돌리는 결과도 있습니다.",
+      "GGPO Webgame의 동작 25가지, 150장을 이 도구로 만들었습니다. 영상은 문장으로 만든 백열각을 보정하는 과정입니다. 생성은 촬영 전에 했고, Claude의 답은 실제 답을 다시 불러와 기다리는 시간을 줄였습니다. 보정은 Claude 앱에 맡기는 방식만 확인했고, 코드는 아직 공개 레포에 올리기 전입니다. 그림은 게임에 들어간 150장, 보정까지 마친 백열각과 그 15칸 시트, 영상참고 방식으로 만든 승룡권(왼쪽이 참고 영상, 오른쪽이 생성된 영상)입니다. 영상 모델이 동작을 일찍 끝내면 뒤쪽 칸이 거의 같은 그림이 되고, 중간에 캐릭터가 등을 돌리는 결과도 있습니다.",
     stack: ["TypeScript", "React", "Vite", "Three.js", "fal", "Kling 3", "ffmpeg", "sharp"],
     repo: "https://github.com/buc89l2nb41/SpriteGen",
     demo: null,
     youtube: null,
     video: { src: "./assets/spritegen/retouch.mp4", poster: "./assets/spritegen/retouch-poster.jpg" },
-    images: ["./assets/spritegen/hyakuretsu.gif", "./assets/spritegen/hyakuretsu-sheet.png", "./assets/spritegen/uppercut-reference.gif"],
+    images: ["./assets/ggpo/spritegen-frames.jpg", "./assets/spritegen/hyakuretsu.gif", "./assets/spritegen/hyakuretsu-sheet.png", "./assets/spritegen/uppercut-reference.gif"],
   },
   {
     title: "GGPO Webgame",
     slug: "ggpo",
     category: "FIGHTING GAME · AI SPRITES",
     since: "2026.06",
-    platform: "웹 브라우저",
-    oneLine: "기존 게임 캐릭터에게 없던 자세를 AI로 만들어 주고, 실제 대전에서 움직여 본 브라우저 격투 게임",
+    platform: "웹 브라우저 · 휴대폰",
+    oneLine: "SpriteGen으로 만든 동작 150장으로 움직이는 브라우저 격투 게임",
+    madeWith: { "SpriteGen": "동작 그림 150장", "FXSmith": "타격 이펙트" },
     metrics: [
-      { value: "130장", label: "AI로 새로 만든 동작 프레임", note: "게임에 쓰는 143장 중" },
-      { value: "81.2→17.4MB", label: "스프라이트 용량", note: "안 쓰는 파일 빼고 크기 맞춘 뒤" },
-      { value: "60FPS", label: "고정 게임 루프", note: "설정값" },
+      { value: "150장", label: "SpriteGen으로 만든 동작 프레임", note: "게임에 쓰는 167장 중" },
+      { value: "3가지", label: "커맨드 필살기", note: "승룡권 · 드롭킥 · 백열각" },
+      { value: "81.2→14.1MB", label: "스프라이트 용량", note: "안 쓰는 파일 빼고 크기 맞춘 뒤" },
     ],
-    didTitles: ["없던 자세를 AI로 만들기", "서로 다른 프레임을 한 캐릭터로", "커맨드 기술과 판정", "대전 무대와 온라인 연결"],
+    didTitles: ["원작에 없던 동작을 SpriteGen으로", "150장을 한 캐릭터로 맞추기", "커맨드 필살기와 타격감", "혼자서도, 휴대폰에서도, 온라인으로도"],
     game: true,
     problem:
-      "다른 장르의 게임 캐릭터를 격투 게임에 세우려면 승룡권처럼 원작에 없던 자세가 필요합니다. AI로 만든 동작이 그림으로만 그럴듯한지, 실제 게임에 넣어 움직여도 쓸 만한지 직접 보고 싶었습니다.",
+      "벨트스크롤 게임 캐릭터를 격투 게임에 세우려면 앉기나 승룡권처럼 원작에 없던 동작이 많이 필요합니다. 처음에 쓴 Stable Diffusion은 프레임마다 얼굴과 옷이 바뀌어 이어 붙일 수 없었습니다. 그래서 SpriteGen을 만들었고, 그 결과가 실제 게임에서 쓸 만한지 이 게임으로 확인했습니다.",
     did: [
-      "처음에 쓴 Stable Diffusion은 프레임마다 얼굴과 옷이 바뀌어 이어 붙일 수 없었습니다. 생성 도구를 바꿔 펀치·킥 콤보, 앉기, 점프, 피격 등 115장을 만들었고, 승룡권과 앉아 강킥 15장은 직접 만든 SpriteGen으로 동작 영상을 뽑아 잘랐습니다.",
-      "여러 번 나눠 만든 프레임은 크기가 제각각이라 동작이 바뀔 때마다 캐릭터가 커졌다 작아졌습니다. 게임이 실제로 쓰는 143장만 골라 같은 크기와 바닥선에 맞추고, 잡티와 가장자리의 회색 테두리를 지우는 스크립트를 만들었습니다.",
-      "→ ↓ ↘ + 펀치로 승룡권이 나가는 커맨드 입력과, 기술마다 발생·지속·후딜 프레임을 넣었습니다. 프레임별 히트박스는 따로 만든 편집기에서 손으로 맞춥니다.",
-      "층마다 다른 속도로 움직이는 언덕 골목 무대와 K.O.·승리 연출을 넣었습니다. 온라인 대전은 WebRTC로 두 브라우저를 잇고, 늦게 온 입력이 예측과 다르면 되돌려 다시 계산하는 롤백 방식을 AI 코딩 도구와 함께 배우며 붙였습니다.",
+      "걷기, 대시, 점프, 막기, 펀치와 킥, 피격, 다운과 기상, 승리 포즈, 필살기까지 동작 25가지를 SpriteGen으로 만들었습니다. 동작을 문장으로 적어 영상을 뽑고, 좋은 장면을 골라 보정한 뒤 게임에 넣었습니다.",
+      "게임이 실제로 쓰는 프레임만 골라 같은 크기와 바닥선에 맞추고, 잡티와 가장자리의 회색 테두리를 지우는 스크립트를 만들었습니다.",
+      "→ ↓ ↘ + 펀치로 승룡권, ↓ ↘ → + 공격으로 드롭킥, ↓ ↙ ← + 킥으로 백열각이 나갑니다. 백열각은 한 대라도 맞으면 6타가 모두 이어집니다. 기술마다 발생·지속·후딜 프레임이 있고, 맞을 때와 막을 때의 이펙트는 FXSmith로 만들어 도트로 바꿨습니다.",
+      "사람처럼 버튼만 누르는 컴퓨터 상대와 휴대폰 터치 조작을 넣었습니다. 온라인 대전은 WebRTC로 두 브라우저를 잇고, 늦게 온 입력이 예측과 다르면 되돌려 다시 계산하는 롤백 방식을 AI 코딩 도구와 함께 배우며 붙였습니다.",
     ],
     result:
-      "AI로 만든 동작 130장이 한 캐릭터로 이어져, 데모에서 LOCAL PLAY를 누르면 한 키보드로 둘이 대전할 수 있습니다. 한계: 캐릭터는 한 명뿐이고, 온라인 대전은 같은 PC의 브라우저 두 개로만 확인했습니다. 원작과 관계없는 비공식 작업이며, 화면은 배포된 게임을 자동 입력으로 플레이하며 찍었습니다.",
-    stack: ["TypeScript", "React", "Canvas", "SpriteGen", "Python", "WebRTC", "Socket.io"],
+      "데모에서 VS CPU를 누르면 혼자서 바로 대전할 수 있습니다. 게임에 쓰는 167장 중 150장이 SpriteGen으로 만든 그림이고, 나머지는 원작 도트 11장(대기, 드롭킥)과 그 전에 AI로 만든 6장입니다. 영상은 배포된 게임을 자동 입력으로 플레이하며 찍었습니다. 한계: 캐릭터는 한 명뿐이고, 온라인 대전은 같은 PC의 브라우저 두 개로만 확인했습니다. 원작과 관계없는 비공식 작업입니다.",
+    stack: ["TypeScript", "React", "Canvas", "SpriteGen", "FXSmith", "Python", "WebRTC", "Socket.io"],
     repo: "https://github.com/buc89l2nb41/GGPO_Webgame",
     demo: "https://ggpo-webgame.vercel.app",
     youtube: null,
+    video: { src: "./assets/ggpo/play.mp4", poster: "./assets/ggpo/play-poster.jpg" },
     images: [
-      "./assets/ggpo/play.gif",
-      "./assets/ggpo/rising-uppercut.jpg",
-      "./assets/ggpo/crouch-kick.jpg",
-      "./assets/ggpo/win.jpg",
-      "./assets/ggpo/stage.jpg",
+      "./assets/ggpo/spritegen-frames.jpg",
+      "./assets/ggpo/heavy-kick.jpg",
+      "./assets/ggpo/jump-kick.jpg",
+      "./assets/ggpo/uppercut.jpg",
     ],
   },
   {
@@ -328,34 +334,35 @@ window.projects = [
     since: "2026.12",
     platform: "웹 브라우저",
     oneLine: "직접 만들던 언리얼 파티 게임을 MakerHub에서 에이전트와 함께 웹으로 옮긴, 화산 위 통나무 밀치기 게임",
+    madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "화산 맵", "FXSmith": "불과 연기" },
     metrics: [
-      { value: "58.9fps", label: "봇 3명과 경기 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
-      { value: "0곳", label: "맵 충돌 판정의 구멍", note: "걷는 곳 1,605군데 검사" },
+      { value: "60fps", label: "봇 3명과 경기 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
+      { value: "4명", label: "한 방에서 하는 온라인 대전", note: "빈자리는 봇" },
       { value: "37→24", label: "맵 그리기 호출", note: "MapSmith로 굽기 전후" },
     ],
-    didTitles: ["언리얼 게임을 웹으로", "버튼 하나로 걷고 밀치기", "차오르는 용암과 날아오는 덩어리", "내가 만든 도구로 맵과 불"],
+    didTitles: ["언리얼 게임을 웹으로", "버튼 하나로 걷고 밀치기", "차오르는 용암과 번지는 불", "내가 만든 도구로 맵과 불", "최대 4명 온라인 대전"],
     game: true,
     problem:
       "언리얼 5.4로 만들던 파티 게임은 설치해야만 해 볼 수 있었습니다. 주소만 열면 바로 한 판 할 수 있게 웹으로 옮기고, 그동안 만든 제작 도구들이 실제 게임 하나를 만드는 데 쓸 만한지도 확인하고 싶었습니다.",
     did: [
       "MakerHub에서 프로젝트를 열고 에이전트에게 원본 언리얼 프로젝트를 읽기 전용 참고로 주었습니다. 에이전트가 규칙과 수치를 읽어 Three.js로 다시 만들었고, 저는 직접 플레이하며 캐릭터가 누워 다니거나 땅이 꺼지는 문제를 짚어 고치게 했습니다.",
-      "마우스를 누른 채 커서 쪽으로 걷고, 떼면 BONK로 상대를 밀칩니다. 오래 누를수록 셉니다. 봇 1명, 봇 3명, 같은 화면 2인으로 할 수 있고, 마지막까지 남은 통나무가 이깁니다.",
-      "용암은 5초부터 차올라 30초에 넘치고, 용암 덩어리는 시간이 갈수록 자주 날아옵니다. 떨어진 자리에는 불이 남아 밟으면 게이지가 찹니다. 시간 제한 없이도 판이 끝나도록 한 장치입니다.",
+      "마우스를 누른 채 커서 쪽으로 걷고, 떼면 BONK로 상대를 밀칩니다. 오래 누를수록 셉니다. 봇 1명이나 3명과 하고, 마지막까지 남은 통나무가 이깁니다.",
+      "용암은 5초부터 차올라 30초에 넘치고, 용암 덩어리는 시간이 갈수록 자주 날아옵니다. 떨어진 자리에는 불이 남아 밟으면 게이지가 차고, 절반을 넘으면 불이 번져 저절로 찹니다. 상대를 BONK로 맞히거나 벽에 부딪혀야 꺼집니다.",
       "화산 맵은 MapSmith로 짓고 검사해 구운 묶음을 그대로 읽고, 통나무에 붙는 불과 연기는 FXSmith로 구운 플립북을 씁니다.",
+      "온라인 대기실에서 이름을 정하고 빈자리를 봇으로 채울지 고릅니다. 각자 자기 통나무를 계산하고 중계 서버가 소식을 전합니다. 방장이 나가면 다음 사람이 봇과 승패를 이어받습니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 봇 3명과 하는 경기에서 평균 58.9fps가 나왔고, 맵은 걷는 곳 1,605군데를 검사해 충돌 구멍이 없었습니다. 한계: 온라인 대전은 없고, 처음 열 때 약 33MB를 받습니다. 경기 중 한 프레임이 100ms까지 걸린 순간도 있었습니다. 그림은 배포된 게임을 자동 입력으로 플레이하며 찍은 화면입니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 봇 3명과 하는 경기에서 평균 60fps가 나왔고, 배포된 게임에서 브라우저 두 개로 한 방에 들어가 온라인 경기가 시작되는 것을 확인했습니다. 한계: 처음 열 때 약 33MB를 받고, 온라인 대전은 서로 다른 네트워크에서 시험하지 않았습니다. 영상과 그림은 배포된 게임을 자동 입력으로 플레이하며 찍은 화면입니다.",
     stack: ["JavaScript", "Three.js", "Vite", "MakerHub", "MapSmith", "FXSmith"],
     repo: "https://github.com/buc89l2nb41/bonkfire",
     demo: "https://bonkfire.vercel.app",
     youtube: null,
+    video: { src: "./assets/bonkfire/play.mp4", poster: "./assets/bonkfire/play-poster.jpg" },
     images: [
-      "./assets/bonkfire/match.jpg",
+      "./assets/bonkfire/fire.jpg",
       "./assets/bonkfire/bonk.jpg",
-      "./assets/bonkfire/lava-blob.jpg",
-      "./assets/bonkfire/ground-fire.jpg",
-      "./assets/bonkfire/result.jpg",
-      "./assets/bonkfire/menu.jpg",
+      "./assets/bonkfire/overflow.jpg",
+      "./assets/bonkfire/online.jpg",
     ],
   },
   {
@@ -400,7 +407,7 @@ window.projects = [
     platform: "Windows 데스크톱 앱 (Tauri) · 브라우저 · 휴대폰",
     oneLine: "제작 도구를 MCP 플러그인으로 붙여 켜기 한 번으로 쓰고, AI 에이전트와 함께 게임 프로젝트를 다루는 로컬 작업대",
     metrics: [
-      { value: "2개", label: "MCP 플러그인으로 옮긴 도구", note: "Low Poly Cultivar · SpriteGen" },
+      { value: "7개", label: "직접 만들어 붙인 플러그인", note: "3D 모델 · 스프라이트 · 맵 · 이펙트" },
       { value: "2개", label: "안내서만 보고 바뀐 프로그램", note: "약속 검사 모두 통과" },
       { value: "12개", label: "창을 닫을 때 정리된 프로세스" },
     ],
@@ -410,13 +417,13 @@ window.projects = [
     did: [
       "도구는 자기 레포에 그대로 두고, 맨 위에 `makerhub-plugin.json` 하나와 stdio MCP 서버만 더하면 붙게 했습니다. 플러그인은 포트를 열지 않고 허브가 직접 켜고 끄므로 포트가 겹칠 일이 없습니다. TypeScript·Python 시작 틀과 약속 검사기를 같이 뒀습니다.",
       "도구가 알려 주는 입력 스키마로 입력 칸을 만들고, 실행하면 진행·취소·결과 그림을 보여 준 뒤 프로젝트 `assets/`에 버전을 붙여 가져옵니다. 돈이 나가는 도구는 예상 비용과 입력을 보여 주고, 사람이 승인해야 부릅니다.",
-      "Claude Code와 Cursor Agent CLI의 로그인을 그대로 쓰는 에이전트 창을 붙였습니다. Claude Code는 파일을 고칠 때마다 승인 카드를 거치고, Cursor Agent는 프로젝트 복사본에서 일한 뒤 바뀐 파일마다 승인한 것만 옮깁니다. 명령은 제안만 하고, 실행은 사람이 버튼으로 합니다.",
+      "Claude Code와 Cursor Agent CLI의 로그인을 그대로 쓰는 에이전트 창을 붙였습니다. Claude Code는 파일을 고칠 때마다 승인 카드를 거치고, Cursor Agent는 프로젝트 복사본에서 일한 뒤 바뀐 파일마다 승인한 것만 옮깁니다. 명령도 승인 카드에서 허락해야 터미널에서 실행됩니다. 자동 승인을 켜도 지우기나 배포 같은 위험한 명령은 계속 묻습니다.",
       "아트 프로필·장르·엔진을 고르면 기획 문서 틀, 에셋 폴더, 체크리스트를 채운 프로젝트를 만들고, 파일 트리·미리보기·PowerShell 터미널을 한 화면에 뒀습니다.",
-      "Tailscale 주소에만 따로 열고 QR로 휴대폰을 허락합니다. 휴대폰에서는 대화·승인·파일 보기·도구 켜기만 되고, 터미널과 설정은 막습니다.",
+      "Tailscale 주소에만 따로 열고 QR로 휴대폰을 허락합니다. 휴대폰에서 대화, 승인, 파일 보기, 도구 실행, 터미널을 이어서 씁니다.",
       "다른 프로그램 폴더의 AI 에이전트에게 주면 그 프로그램을 플러그인으로 바꾸는 안내서를 쓰고, Tauri로 설치 파일을 만들었습니다. 창을 닫으면 허브가 켠 도구도 함께 끝납니다.",
     ],
     result:
-      "Low Poly Cultivar와 SpriteGen을 MCP 플러그인으로 옮겨 허브에서 켜고 실행해 봤습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. 함께 보이는 그림은 Low Poly Cultivar 플러그인을 켜서 도구 목록이 나온 화면과, 그 도구를 시험용 모델로 실행해 결과 파일이 나온 화면입니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
+      "이 허브에서 에이전트와 함께 Bonkfire를 웹 게임으로 옮겨 배포했습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. 함께 보이는 그림은 Low Poly Cultivar 플러그인을 켜서 도구 목록이 나온 화면과, 그 도구를 시험용 모델로 실행해 결과 파일이 나온 화면입니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
     stack: ["Node.js", "Tauri", "Rust", "MCP (stdio)", "xterm.js", "node-pty", "Claude Code", "Cursor Agent CLI", "Tailscale"],
     repo: "https://github.com/buc89l2nb41/MakerHub",
     demo: null,

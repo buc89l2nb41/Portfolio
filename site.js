@@ -8,21 +8,20 @@
   const all = (window.projects || []).filter((project) => !project.hidden && project.repo);
   const profile = window.profile || {};
 
-  // 도구의 차례.
-  const TOOLS = [
-    "MakerHub",
-    "RemoteDesk",
-    "StepCut",
-    "Prompt Editor",
-    "Prompt Asset Forge",
-    "Low Poly Cultivar",
-    "SpriteGen",
-  ];
+  // 도구의 차례 (중요한 것부터).
+  const TOOLS = ["MakerHub", "Prompt Editor", "StepCut", "RemoteDesk"];
   const TOOLS_LEAD =
     "작업할 때 직접 쓰려고 만든 프로그램입니다. 에디터 작업, 3D 모델, 스프라이트, 데모 영상처럼 손이 많이 가는 일을 줄여 줍니다.";
   // MakerHub 플러그인: 허브에 붙여 쓰는 제작 도구. 첫 화면에서는 MakerHub 바로 아래에 카드로 모읍니다.
-  // 도구 목록에도 있는 것(Low Poly Cultivar, SpriteGen)은 카드만 두고 그 케이스 스터디로 이어 줍니다.
-  const PLUGINS = ["Rigsmith", "SC1MapToEngine", "MapSmith", "FXSmith", "Low Poly Cultivar", "SpriteGen"];
+  const PLUGINS = [
+    "Prompt Asset Forge",
+    "Low Poly Cultivar",
+    "SpriteGen",
+    "MapSmith",
+    "FXSmith",
+    "Rigsmith",
+    "SC1MapToEngine",
+  ];
   const PLUGINS_LEAD =
     "MakerHub에 붙여 쓰는 제작 도구입니다. 각자 자기 레포에서 따로 돌아가고, 설명 파일 하나와 MCP 서버만 더해 허브의 실행 화면과 에이전트가 같은 도구를 부릅니다.";
   // 게임의 차례 (화면이 화려한 것부터).
@@ -35,12 +34,10 @@
   const tools = pick(TOOLS);
   const games = pick(GAMES);
   const plugins = pick(PLUGINS);
-  const pluginPages = plugins.filter((project) => !tools.includes(project)); // 플러그인 차례로 케이스 스터디를 가진 것
   // 케이스 스터디 페이지가 있는 것 전부 (Next 차례). 플러그인은 MakerHub 바로 뒤에 둡니다.
-  const cases = [...tools.flatMap((t) => (t.title === "MakerHub" ? [t, ...pluginPages] : [t])), ...games];
+  const cases = [...tools.flatMap((t) => (t.title === "MakerHub" ? [t, ...plugins] : [t])), ...games];
   const isTool = (project) => tools.includes(project);
-  const isPlugin = (project) => plugins.includes(project);
-  const kindOf = (project) => (isTool(project) ? "tool" : pluginPages.includes(project) ? "plugin" : "game");
+  const kindOf = (project) => (isTool(project) ? "tool" : plugins.includes(project) ? "plugin" : "game");
   const KIND = {
     tool: { back: "Tools", label: "Tool", list: tools, prefix: "T", anchor: "t" },
     plugin: { back: "Plugins", label: "Plugin", list: plugins, prefix: "P", anchor: "p" },
@@ -69,7 +66,6 @@
     return `${kind.prefix}${pad(kind.list.indexOf(project) + 1)}`;
   };
   const anchorOf = (project) => `${KIND[kindOf(project)].anchor}-${project.slug}`;
-  const pluginNo = (project) => `P${pad(plugins.indexOf(project) + 1)}`;
 
   // 문구 속 다른 작업 이름은 그 작업으로 가는 링크로, `글자`는 코드 글꼴로 바꿉니다.
   function linkedText(text, currentTitle) {
@@ -93,6 +89,21 @@
       .split(/(`[^`]+`)/)
       .map((part) => (/^`[^`]+`$/.test(part) ? `<code>${esc(part.slice(1, -1))}</code>` : linkPart(part)))
       .join("");
+  }
+
+  const noteMarkup = (project) => (project.note ? `<p class="work-note">${linkedText(project.note, project.title)}</p>` : "");
+
+  // 게임 ↔ 도구 연결 (projects.js의 madeWith): [상대 작업, 만든 것]
+  const toolsOf = (game) => Object.entries(game.madeWith || {}).map(([title, what]) => [byTitle(title), what]).filter(([tool]) => tool);
+  const gamesOf = (tool) => games.filter((game) => (game.madeWith || {})[tool.title]).map((game) => [game, game.madeWith[tool.title]]);
+
+  function linksMarkup(project) {
+    const isGame = games.includes(project);
+    const links = isGame ? toolsOf(project) : gamesOf(project);
+    if (!links.length) return "";
+    return `<p class="work-note"><b>${isGame ? "만든 도구" : "쓰인 게임"}</b> ${links
+      .map(([other, what]) => `<a class="ref" href="${workHref(other)}">${esc(other.title)}</a> (${esc(what)})`)
+      .join(" · ")}</p>`;
   }
 
   function youtubeId(url) {
@@ -380,7 +391,7 @@
         }),
       { threshold: 0.5 },
     );
-    document.querySelectorAll(".media-frame").forEach((frame) => {
+    document.querySelectorAll(".media-frame, .plugin-img").forEach((frame) => {
       if (!frame.querySelector("[data-video], video")) return;
       frame.addEventListener("pause", ({ target: video }) => {
         if (!video.dataset.away && !video.ended) video.dataset.held = "1";
@@ -493,6 +504,31 @@
     </nav>`;
   }
 
+  // 어떤 도구로 어떤 게임을 만들었는지.
+  function madeMarkup() {
+    const rows = games.filter((game) => toolsOf(game).length);
+    if (!rows.length) return "";
+    return `<section class="made zone-paper" id="made">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="made-title">직접 만든 도구로 만든 게임</h2>
+          <span class="mono muted">( Tools → Games )</span>
+        </div>
+        ${rows
+          .map(
+            (game) => `<div class="made-row reveal">
+            <ul class="made-tools">${toolsOf(game)
+              .map(([tool, what]) => `<li><a href="${workHref(tool)}">${esc(tool.title)}</a><span>${esc(what)}</span></li>`)
+              .join("")}</ul>
+            <span class="made-arrow" aria-hidden="true">→</span>
+            <a class="made-game" href="#${anchorOf(game)}"><img src="${esc(stillOf(mediaOf(game)[0]))}" alt="" loading="lazy" /><span class="display">${esc(game.title)}</span></a>
+          </div>`,
+          )
+          .join("")}
+      </div>
+    </section>`;
+  }
+
   function workRowMarkup(project, index) {
     const media = mediaOf(project);
     const thumbs =
@@ -514,15 +550,14 @@
         </div>`;
     return `<article class="work reveal" id="${anchorOf(project)}" data-media="${esc(project.slug)}">
       <div class="work-top mono">
-        <span><b class="accent">${caseNo(project)}</b> ${esc(project.category || "")} · ${esc(project.since || "")}${
-          isPlugin(project) ? ` <a class="tag" href="#${pluginAnchor(project)}">MakerHub Plugin ${pluginNo(project)}</a>` : ""
-        }</span>
+        <span><b class="accent">${caseNo(project)}</b> ${esc(project.category || "")} · ${esc(project.since || "")}</span>
         <span>${esc(project.platform || "")}</span>
       </div>
       <div class="work-grid">
         <div class="work-copy">
           <h3 class="work-title display"><a href="${workHref(project)}">${esc(project.title)}</a></h3>
           <p class="work-line">${esc(project.oneLine || "")}</p>
+          ${noteMarkup(project)}
           ${metricsMarkup(project, "metrics metrics-small")}
           <div class="pills">${pillButtons(project, { withCase: true })}</div>
         </div>
@@ -531,29 +566,32 @@
     </article>`;
   }
 
-  // 카드 위치: 자기 케이스 스터디가 있는 플러그인은 p-slug, 도구 목록에도 있는 것은 pc-slug.
-  const pluginAnchor = (project) => (kindOf(project) === "plugin" ? anchorOf(project) : `pc-${project.slug}`);
-
   function pluginsMarkup() {
     if (!plugins.length) return "";
     const cards = plugins
       .map((project) => {
         const first = mediaOf(project)[0];
-        const src = first ? stillOf(first) : "";
+        const src = first ? stillOf(first, "maxresdefault") : ""; // hqdefault는 위아래에 검은 띠가 있습니다
         const meta = project.plugin || {};
+        // 사이트에 둔 영상이 있으면 카드가 화면에 들어올 때 틉니다 (playInView).
+        const still = project.video
+          ? `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" aria-label="${esc(project.title)} 영상" muted loop playsinline preload="none"></video>`
+          : src
+            ? `<img src="${esc(src)}" alt="${esc(project.title)} 화면" loading="lazy" />`
+            : "";
         const facts = [
+          ...gamesOf(project).map(([game]) => `${game.title}에 사용`),
           meta.tools ? `도구 ${meta.tools}개` : "",
           meta.runtime || "",
           meta.paid ? `유료 ${meta.paid}개 (승인 후 실행)` : "모두 무료",
         ].filter(Boolean);
-        const also = isTool(project) ? `<span class="plugin-also mono">도구 ${caseNo(project)}</span>` : "";
-        return `<a class="plugin-card reveal" id="${pluginAnchor(project)}" href="${workHref(project)}">
-          <span class="plugin-img">${src ? `<img src="${esc(src)}" alt="${esc(project.title)} 화면" loading="lazy" />` : ""}${also}</span>
+        return `<a class="plugin-card reveal" id="${anchorOf(project)}" href="${workHref(project)}">
+          <span class="plugin-img">${still}</span>
           <span class="plugin-body">
-            <span class="plugin-top mono"><b class="accent">${pluginNo(project)}</b><span>${esc(project.since || "")}</span></span>
+            <span class="plugin-top mono"><b class="accent">${caseNo(project)}</b><span>${esc(project.since || "")}</span></span>
             <span class="plugin-name">${esc(project.title)}</span>
-            <span class="plugin-line">${esc(project.oneLine || "")}</span>
-            <span class="plugin-facts mono">${facts.map((f) => `<span>${esc(f)}</span>`).join("")}</span>
+            <span class="plugin-line">${esc(meta.line || project.oneLine || "")}</span>
+            <span class="plugin-facts mono">${facts.map((f) => `<span${f.endsWith("에 사용") ? ' class="is-used"' : ""}>${esc(f)}</span>`).join("")}</span>
             <span class="plugin-go mono">케이스 스터디 →</span>
           </span>
         </a>`;
@@ -595,6 +633,7 @@
     ])}
     <main id="main">
       ${heroMarkup()}
+      ${madeMarkup()}
       <section class="works zone-ink" id="tools">
         <div class="wrap">
           <div class="section-head">
@@ -672,9 +711,7 @@
         <div class="wrap">
           <div class="meta-row mono">
             <a href="./index.html#${anchorOf(project)}">← ${KIND[kindOf(project)].back}</a>
-            <span>${KIND[kindOf(project)].label} <b class="accent">${caseNo(project)}</b> / ${pad(KIND[kindOf(project)].list.length)}${
-              isPlugin(project) && isTool(project) ? ` · MakerHub Plugin ${pluginNo(project)}` : ""
-            }</span>
+            <span>${KIND[kindOf(project)].label} <b class="accent">${caseNo(project)}</b> / ${pad(KIND[kindOf(project)].list.length)}</span>
             <span>${esc(project.category || "")}</span>
             <span>${esc(project.since || "")}</span>
           </div>
@@ -682,6 +719,8 @@
           <div class="case-intro">
             <p class="case-line"><span class="dot"></span>${esc(project.oneLine || "")}</p>
             <div>
+              ${linksMarkup(project)}
+              ${noteMarkup(project)}
               <ul class="chips mono">${(project.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
               <div class="pills">${pillButtons(project)}</div>
             </div>

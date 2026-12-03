@@ -139,7 +139,7 @@
   }
 
   function videoTag(item, autoplay) {
-    return `<video src="${esc(item.src)}" poster="${esc(item.poster)}" controls playsinline preload="${autoplay ? "auto" : "none"}"${autoplay ? " autoplay" : ""}></video>`;
+    return `<video src="${esc(item.src)}" poster="${esc(item.poster)}" controls muted playsinline preload="${autoplay ? "auto" : "none"}"${autoplay ? " autoplay" : ""}></video>`;
   }
 
   function pillButtons(project, { withCase } = {}) {
@@ -343,10 +343,52 @@
         const project = all.find((p) => p.slug === block.dataset.media);
         const item = mediaOf(project)[Number(thumb.dataset.thumb)];
         const frame = block.querySelector(".media-frame");
+        const old = frame.querySelector("video");
+        if (old) {
+          old.removeAttribute("src"); // 내려받던 연결을 끊습니다
+          old.load();
+        }
         frame.classList.remove("is-video");
-        frame.innerHTML = mediaMarkup(item, project.title, true);
+        frame.innerHTML = item.type === "video" ? videoTag(item, true) : mediaMarkup(item, project.title, true);
+        frame.classList.toggle("is-video", item.type === "video");
         block.querySelectorAll("[data-thumb]").forEach((b) => b.classList.toggle("is-on", b === thumb));
       }
+    });
+  }
+
+  // 사이트에 둔 영상은 그 칸이 화면에 들어오면 소리 없이 틀고, 벗어나면 멈춥니다. 직접 멈춘 영상은 다시 틀지 않습니다.
+  function playInView() {
+    // 소리 없이 나오고 멈춤 버튼이 있어서, 애니메이션을 꺼 둔 PC에서도 재생합니다
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ target: frame, isIntersecting }) => {
+          const clip = frame.querySelector("[data-video]");
+          if (isIntersecting && clip) {
+            frame.innerHTML = videoTag({ src: clip.dataset.video, poster: clip.dataset.poster });
+            frame.classList.add("is-video");
+          }
+          const video = frame.querySelector("video");
+          if (!video) return;
+          if (isIntersecting) {
+            if (video.dataset.held) return;
+            video.muted = true;
+            video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.dataset.away = "1";
+            video.pause();
+          }
+        }),
+      { threshold: 0.5 },
+    );
+    document.querySelectorAll(".media-frame").forEach((frame) => {
+      if (!frame.querySelector("[data-video], video")) return;
+      frame.addEventListener("pause", ({ target: video }) => {
+        if (!video.dataset.away && !video.ended) video.dataset.held = "1";
+        delete video.dataset.away;
+      }, true);
+      frame.addEventListener("play", ({ target: video }) => delete video.dataset.held, true);
+      io.observe(frame);
     });
   }
 
@@ -579,6 +621,7 @@
     wireLightbox();
     wireScroll();
     revealOnScroll();
+    playInView();
     countUp();
     if (location.hash) {
       const target = document.querySelector(location.hash);
@@ -745,6 +788,7 @@
     });
     wireScroll();
     revealOnScroll();
+    playInView();
     countUp();
     window.scrollTo(0, 0);
   }

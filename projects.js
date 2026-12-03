@@ -245,13 +245,13 @@ window.projects = [
       "생성된 영상에는 시키지 않은 동작이 섞이거나 발끝이 잘리기도 합니다. 보정을 누르면 도트와 색을 정리하고, Claude가 쓸 장면을 고르고 말로 요청한 부분을 고쳐 새 결과로 저장합니다.",
     ],
     result:
-      "같은 캐릭터로 동작별 8장 스프라이트와 시트를 만듭니다. 영상은 문장으로 만든 백열각을 보정하는 과정입니다. 생성은 촬영 전에 했고, Claude의 답은 실제 답을 다시 불러와 기다리는 시간을 줄였습니다. 보정은 Claude 앱에 맡기는 방식만 확인했고, 코드는 아직 공개 레포에 올리기 전입니다. 그림은 영상참고 방식으로 만든 승룡권입니다. 회색 인형 참고 영상(왼쪽)과 생성된 영상(오른쪽)을 나란히 둔 것, 8칸을 이어 붙인 애니메이션, 그 시트, 그리고 다른 참고 영상으로 다시 만든 승룡권(#22) 순서입니다. 영상 모델이 동작을 일찍 끝내면 뒤쪽 칸이 거의 같은 그림이 되고, #22처럼 중간에 캐릭터가 등을 돌리거나 배경이 남는 결과도 있습니다.",
+      "같은 캐릭터로 동작별 8장 스프라이트와 시트를 만듭니다. 영상은 문장으로 만든 백열각을 보정하는 과정입니다. 생성은 촬영 전에 했고, Claude의 답은 실제 답을 다시 불러와 기다리는 시간을 줄였습니다. 보정은 Claude 앱에 맡기는 방식만 확인했고, 코드는 아직 공개 레포에 올리기 전입니다. 그림은 보정까지 마친 백열각과 그 15칸 시트, 영상참고 방식으로 만든 승룡권(왼쪽이 참고 영상, 오른쪽이 생성된 영상)입니다. 영상 모델이 동작을 일찍 끝내면 뒤쪽 칸이 거의 같은 그림이 되고, 중간에 캐릭터가 등을 돌리는 결과도 있습니다.",
     stack: ["TypeScript", "React", "Vite", "Three.js", "fal", "Kling 3", "ffmpeg", "sharp"],
     repo: "https://github.com/buc89l2nb41/SpriteGen",
     demo: null,
     youtube: null,
     video: { src: "./assets/spritegen/retouch.mp4", poster: "./assets/spritegen/retouch-poster.jpg" },
-    images: ["./assets/spritegen/uppercut-reference.gif", "./assets/spritegen/uppercut.gif", "./assets/spritegen/uppercut-sheet.png", "./assets/spritegen/uppercut-22.gif"],
+    images: ["./assets/spritegen/hyakuretsu.gif", "./assets/spritegen/hyakuretsu-sheet.png", "./assets/spritegen/uppercut-reference.gif"],
   },
   {
     title: "GGPO Webgame",

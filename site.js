@@ -106,8 +106,15 @@
     const list = [];
     const video = youtubeId(project.youtube);
     if (video) list.push({ type: "youtube", id: video });
+    if (project.video) list.push({ type: "video", ...project.video });
     (project.images || []).forEach((src) => list.push({ type: "image", src }));
     return list;
+  }
+
+  // 작은 칸에 쓸 정지 그림
+  function stillOf(item, size = "hqdefault") {
+    if (item.type === "youtube") return `https://i.ytimg.com/vi/${item.id}/${size}.jpg`;
+    return item.type === "video" ? item.poster : item.src;
   }
 
   function mediaMarkup(item, title, eager) {
@@ -118,11 +125,21 @@
         <span class="yt-play" aria-hidden="true"></span>
       </button>`;
     }
+    if (item.type === "video") {
+      return `<button type="button" class="yt" data-video="${esc(item.src)}" data-poster="${esc(item.poster)}" aria-label="${esc(title)} 영상 재생">
+        <img src="${esc(item.poster)}" alt="${esc(title)} 영상" loading="${eager ? "eager" : "lazy"}" />
+        <span class="yt-play" aria-hidden="true"></span>
+      </button>`;
+    }
     return `<img src="${esc(item.src)}" alt="${esc(title)} 화면" loading="${eager ? "eager" : "lazy"}" />`;
   }
 
   function ytFrame(id) {
     return `<iframe src="https://www.youtube.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1" title="영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  }
+
+  function videoTag(item, autoplay) {
+    return `<video src="${esc(item.src)}" poster="${esc(item.poster)}" controls playsinline preload="${autoplay ? "auto" : "none"}"${autoplay ? " autoplay" : ""}></video>`;
   }
 
   function pillButtons(project, { withCase } = {}) {
@@ -312,6 +329,14 @@
         frame.classList.add("is-video");
         return;
       }
+      const clip = event.target.closest("[data-video]");
+      if (clip) {
+        const frame = clip.parentElement;
+        frame.innerHTML = videoTag({ src: clip.dataset.video, poster: clip.dataset.poster }, true);
+        frame.classList.add("is-video");
+        frame.firstElementChild.focus();
+        return;
+      }
       const thumb = event.target.closest("[data-thumb]");
       if (thumb) {
         const block = thumb.closest("[data-media]");
@@ -414,7 +439,7 @@
       .map((project) => {
         const first = mediaOf(project)[0];
         if (!first) return "";
-        const src = first.type === "youtube" ? `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg` : first.src;
+        const src = stillOf(first);
         return `<a class="tile" href="#${anchorOf(project)}">
           <span class="tile-img"><img src="${esc(src)}" alt="" loading="lazy" /></span>
           <span class="tile-cap mono"><b class="accent">${caseNo(project)}</b> ${esc(project.title)}</span>
@@ -433,9 +458,9 @@
       media.length > 1
         ? `<div class="thumbs">${media
             .map((item, i) => {
-              const src = item.type === "youtube" ? `https://i.ytimg.com/vi/${item.id}/default.jpg` : item.src;
+              const src = stillOf(item, "default");
               return `<button type="button" class="thumb${i ? "" : " is-on"}" data-thumb="${i}" aria-label="${i + 1}번째 화면">
-                <img src="${esc(src)}" alt="" loading="lazy" />${item.type === "youtube" ? `<span class="thumb-yt">▶</span>` : ""}</button>`;
+                <img src="${esc(src)}" alt="" loading="lazy" />${item.type === "image" ? "" : `<span class="thumb-yt">▶</span>`}</button>`;
             })
             .join("")}</div>`
         : "";
@@ -473,7 +498,7 @@
     const cards = plugins
       .map((project) => {
         const first = mediaOf(project)[0];
-        const src = first ? (first.type === "youtube" ? `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg` : first.src) : "";
+        const src = first ? stillOf(first) : "";
         const meta = project.plugin || {};
         const facts = [
           meta.tools ? `도구 ${meta.tools}개` : "",
@@ -618,7 +643,7 @@
               <div class="pills">${pillButtons(project)}</div>
             </div>
           </div>
-          ${hero ? `<div class="case-media media-frame" data-case-hero>${hero.type === "youtube" ? ytFrame(hero.id).replace("autoplay=1", "autoplay=0") : mediaMarkup(hero, project.title, true)}</div>` : ""}
+          ${hero ? `<div class="case-media media-frame" data-case-hero>${hero.type === "youtube" ? ytFrame(hero.id).replace("autoplay=1", "autoplay=0") : hero.type === "video" ? videoTag(hero) : mediaMarkup(hero, project.title, true)}</div>` : ""}
           <dl class="detail">
             <div><dt class="mono">Role</dt><dd>${esc(ROLE)}</dd></div>
             <div><dt class="mono">Since</dt><dd>${esc(project.since || "")}</dd></div>
@@ -714,7 +739,7 @@
     addEventListener("keydown", (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (document.documentElement.classList.contains("lb-open")) return;
-      if (event.target.closest && event.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (event.target.closest && event.target.closest("input, textarea, select, video, [contenteditable]")) return;
       if (event.key === "ArrowLeft") location.href = workHref(prev);
       else if (event.key === "ArrowRight") location.href = workHref(next);
     });

@@ -312,6 +312,43 @@ window.projects = [
     images: ["./assets/beatmapper/mode-cards.png", "./assets/beatmapper/lane6-play.png", "./assets/beatmapper/ninja-play.png", "./assets/beatmapper/path-play.png", "./assets/beatmapper/drum-play.png", "./assets/beatmapper/analysis.png", "./assets/beatmapper/results.png"],
   },
   {
+    title: "Bonkfire",
+    slug: "bonkfire",
+    category: "PARTY GAME · WEB PORT",
+    since: "2026.12",
+    platform: "웹 브라우저",
+    oneLine: "직접 만들던 언리얼 파티 게임을 MakerHub에서 에이전트와 함께 웹으로 옮긴, 화산 위 통나무 밀치기 게임",
+    metrics: [
+      { value: "58.9fps", label: "봇 3명과 경기 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
+      { value: "0곳", label: "맵 충돌 판정의 구멍", note: "걷는 곳 1,605군데 검사" },
+      { value: "37→24", label: "맵 그리기 호출", note: "MapSmith로 굽기 전후" },
+    ],
+    didTitles: ["언리얼 게임을 웹으로", "버튼 하나로 걷고 밀치기", "차오르는 용암과 날아오는 덩어리", "내가 만든 도구로 맵과 불"],
+    game: true,
+    problem:
+      "언리얼 5.4로 만들던 파티 게임은 설치해야만 해 볼 수 있었습니다. 주소만 열면 바로 한 판 할 수 있게 웹으로 옮기고, 그동안 만든 제작 도구들이 실제 게임 하나를 만드는 데 쓸 만한지도 확인하고 싶었습니다.",
+    did: [
+      "MakerHub에서 프로젝트를 열고 에이전트에게 원본 언리얼 프로젝트를 읽기 전용 참고로 주었습니다. 에이전트가 규칙과 수치를 읽어 Three.js로 다시 만들었고, 저는 직접 플레이하며 캐릭터가 누워 다니거나 땅이 꺼지는 문제를 짚어 고치게 했습니다.",
+      "마우스를 누른 채 커서 쪽으로 걷고, 떼면 BONK로 상대를 밀칩니다. 오래 누를수록 셉니다. 봇 1명, 봇 3명, 같은 화면 2인으로 할 수 있고, 마지막까지 남은 통나무가 이깁니다.",
+      "용암은 5초부터 차올라 30초에 넘치고, 용암 덩어리는 시간이 갈수록 자주 날아옵니다. 떨어진 자리에는 불이 남아 밟으면 게이지가 찹니다. 시간 제한 없이도 판이 끝나도록 한 장치입니다.",
+      "화산 맵은 MapSmith로 짓고 검사해 구운 묶음을 그대로 읽고, 통나무에 붙는 불과 연기는 FXSmith로 구운 플립북을 씁니다.",
+    ],
+    result:
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 봇 3명과 하는 경기에서 평균 58.9fps가 나왔고, 맵은 걷는 곳 1,605군데를 검사해 충돌 구멍이 없었습니다. 한계: 온라인 대전은 없고, 처음 열 때 약 33MB를 받습니다. 경기 중 한 프레임이 100ms까지 걸린 순간도 있었습니다. 그림은 배포된 게임을 자동 입력으로 플레이하며 찍은 화면입니다.",
+    stack: ["JavaScript", "Three.js", "Vite", "MakerHub", "MapSmith", "FXSmith"],
+    repo: "https://github.com/buc89l2nb41/bonkfire",
+    demo: "https://bonkfire.vercel.app",
+    youtube: null,
+    images: [
+      "./assets/bonkfire/match.jpg",
+      "./assets/bonkfire/bonk.jpg",
+      "./assets/bonkfire/lava-blob.jpg",
+      "./assets/bonkfire/ground-fire.jpg",
+      "./assets/bonkfire/result.jpg",
+      "./assets/bonkfire/menu.jpg",
+    ],
+  },
+  {
     title: "Deck Lab",
     hidden: true,
     slug: "decklab",

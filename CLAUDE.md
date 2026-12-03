@@ -28,7 +28,7 @@
   - `ORDER`: 주요 작업 차례, 번호 01~ (지금: Claude로 만든 Beat Mapper가 먼저, 그 뒤 Bonkfire → Prompt Editor → Prompt Asset Forge → Low Poly Cultivar → GrowRoll → Godot NNUE Prompt Chess → SpriteGen → GGPO Webgame).
   - 첫 화면 순서: 히어로(+작업 화면 띠) → Tools(MakerHub 아래에 플러그인 카드) → Selected Works(둘 다 같은 틀: 번호·분류·연도 → 제목 → 한 줄 → 숫자 → 버튼 → 큰 화면 + 썸네일) → Contact. (Others 구역은 없앴습니다.)
   - 케이스 스터디 순서(도구와 주요 작업 모두): 메타줄 → 제목·한 줄·스택·버튼 → 대표 화면(없으면 생략) → Role/Since/Platform/Repo → Background → Approach(Point 카드) → Result(큰 숫자 + 결과 문단) → Gallery → Next(도구 다음 주요 작업 차례).
-  - 미디어: `youtube`가 있으면 영상을 먼저(첫 화면에서는 썸네일을 누르면 재생), 그 뒤에 `images`.
+  - 미디어: `youtube`나 `video`(`{src, poster}`, `assets/`에 둔 mp4)가 있으면 영상을 먼저(첫 화면에서는 썸네일을 누르면 재생), 그 뒤에 `images`.
   - 문구 속 다른 작업 이름은 자동으로 그 케이스 스터디로 가는 링크가 되고, `글자`는 코드 글꼴로 나옵니다.
 - `site.css` — 스타일. 종이색/먹색 두 톤 + 강조색(`--accent`) 하나. 제목 Inter Tight, 본문 Pretendard, 라벨 JetBrains Mono(한글은 Pretendard). 1100px 이하에서 한 단, 720px 이하에서 위 메뉴를 숨깁니다.
 - `assets/` — 실제 스크린샷만 둡니다 (`prompteditor/`, `stepcut/`, `lowpoly/`, `growroll/`, `chess/`, `spritegen/`, `ggpo/`, `beatmapper/`, `decklab/`, `makerhub/`, `remotedesk/`, `rigsmith/`, `sc1map/`, `mapsmith/`, `fxsmith/`, `bonkfire/`).

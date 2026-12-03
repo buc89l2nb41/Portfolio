@@ -61,7 +61,7 @@ try {
 const projects = sandbox.window.projects || [];
 
 for (const project of projects) {
-  for (const image of project.images || []) {
+  for (const image of [...(project.images || []), ...(project.video ? [project.video.src, project.video.poster] : [])]) {
     if (!existsSync(join(root, image))) problems.push(`${project.title}: 이미지가 없습니다 → ${image}`);
   }
 }

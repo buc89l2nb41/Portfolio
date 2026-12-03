@@ -1557,7 +1557,7 @@ code {
   color: var(--accent);
 }
 
-/* 주요 작업 줄의 "MakerHub Plugin" 표시 */
+/* 도구 줄의 "MakerHub Plugin" 표시 */
 .tag {
   display: inline-block;
   margin-left: 8px;

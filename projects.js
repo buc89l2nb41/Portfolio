@@ -1,7 +1,7 @@
 /* 사이트 문구.
  * window.profile: 첫 화면에 나오는 역할·연락처. 값이 없는 칸은 화면에 안 나옵니다.
  * window.projects: 작업 목록.
- *   도구·주요 작업 → problem(배경) / did[](한 일) / result(결과·한계)
+ *   도구·게임 → problem(배경) / did[](한 일) / result(결과·한계)
  *   예전 기타 작업 → summary(한두 문장). 지금은 모두 hidden입니다.
  *   hidden: true 면 사이트에 안 나옵니다. 비공개 레포는 repo를 null로 둡니다.
  *   문구 속 `글자`는 코드 글꼴로 나옵니다.
@@ -9,7 +9,7 @@
  *   game: true 면 데모 버튼이 "플레이"로 나옵니다.
  *   links: GitHub 링크를 여러 개 보여 줄 때 [{ label, href }].
  *   plugin: MakerHub 플러그인이면 { tools(도구 수), runtime, paid(유료 도구 수) }.
- *   주요 작업(케이스 스터디)만 쓰는 칸:
+ *   케이스 스터디만 쓰는 칸:
  *     slug(work.html?p=… 주소), category(작은 분류), since(레포를 만든 달), platform,
  *     oneLine(굵은 한 줄 정의), metrics[{ value, label, note }](실제로 잰 숫자만, 2~4개),
  *     didTitles[](did 각 항목의 짧은 제목, did와 개수가 같아야 합니다).
@@ -191,6 +191,7 @@ window.projects = [
   },
   {
     title: "Godot NNUE Prompt Chess",
+    hidden: true,
     slug: "chess",
     category: "LLM GATE · CHESS",
     since: "2026.07",

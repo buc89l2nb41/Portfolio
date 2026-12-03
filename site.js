@@ -8,44 +8,43 @@
   const all = (window.projects || []).filter((project) => !project.hidden && project.repo);
   const profile = window.profile || {};
 
-  // 도구: 직접 켜 두고 쓰는 프로그램. 주요 작업과 따로 묶습니다.
-  const TOOLS = ["MakerHub", "RemoteDesk", "StepCut"];
-  const TOOLS_LEAD =
-    "직접 켜 두고 쓰는 프로그램입니다. 제작 도구를 한곳에 붙여 쓰고, 휴대폰으로 PC를 이어서 다루고, 데모 영상을 에이전트에게 맡깁니다.";
-  // MakerHub 플러그인: 허브에 붙여 쓰는 제작 도구. 첫 화면에서는 MakerHub 바로 아래에 카드로 모읍니다.
-  // 주요 작업에도 있는 것(Low Poly Cultivar, SpriteGen)은 카드만 두고 그 케이스 스터디로 이어 줍니다.
-  const PLUGINS = ["Rigsmith", "SC1MapToEngine", "MapSmith", "FXSmith", "Low Poly Cultivar", "SpriteGen"];
-  const PLUGINS_LEAD =
-    "MakerHub에 붙여 쓰는 제작 도구입니다. 각자 자기 레포에서 따로 돌아가고, 설명 파일 하나와 MCP 서버만 더해 허브의 실행 화면과 에이전트가 같은 도구를 부릅니다.";
-  // 주요 작업의 차례.
-  const ORDER = [
-    "Beat Mapper",
-    "Bonkfire",
+  // 도구의 차례.
+  const TOOLS = [
+    "MakerHub",
+    "RemoteDesk",
+    "StepCut",
     "Prompt Editor",
     "Prompt Asset Forge",
     "Low Poly Cultivar",
-    "GrowRoll",
-    "Godot NNUE Prompt Chess",
     "SpriteGen",
-    "GGPO Webgame",
   ];
+  const TOOLS_LEAD =
+    "작업할 때 직접 쓰려고 만든 프로그램입니다. 에디터 작업, 3D 모델, 스프라이트, 데모 영상처럼 손이 많이 가는 일을 줄여 줍니다.";
+  // MakerHub 플러그인: 허브에 붙여 쓰는 제작 도구. 첫 화면에서는 MakerHub 바로 아래에 카드로 모읍니다.
+  // 도구 목록에도 있는 것(Low Poly Cultivar, SpriteGen)은 카드만 두고 그 케이스 스터디로 이어 줍니다.
+  const PLUGINS = ["Rigsmith", "SC1MapToEngine", "MapSmith", "FXSmith", "Low Poly Cultivar", "SpriteGen"];
+  const PLUGINS_LEAD =
+    "MakerHub에 붙여 쓰는 제작 도구입니다. 각자 자기 레포에서 따로 돌아가고, 설명 파일 하나와 MCP 서버만 더해 허브의 실행 화면과 에이전트가 같은 도구를 부릅니다.";
+  // 게임의 차례 (화면이 화려한 것부터).
+  const GAMES = ["Bonkfire", "GGPO Webgame", "GrowRoll", "Beat Mapper"];
+  const GAMES_LEAD = "직접 만든 게임입니다. 모두 브라우저에서 바로 플레이할 수 있습니다.";
   const ROLE = "기획 · 설계 · 개발 (혼자)";
 
   const byTitle = (title) => all.find((project) => project.title === title);
   const pick = (titles) => titles.map(byTitle).filter((project) => project && project.slug);
   const tools = pick(TOOLS);
-  const works = pick(ORDER);
+  const games = pick(GAMES);
   const plugins = pick(PLUGINS);
-  const pluginPages = plugins.filter((project) => !works.includes(project)); // 플러그인 차례로 케이스 스터디를 가진 것
+  const pluginPages = plugins.filter((project) => !tools.includes(project)); // 플러그인 차례로 케이스 스터디를 가진 것
   // 케이스 스터디 페이지가 있는 것 전부 (Next 차례). 플러그인은 MakerHub 바로 뒤에 둡니다.
-  const cases = [...tools.flatMap((t) => (t.title === "MakerHub" ? [t, ...pluginPages] : [t])), ...works];
+  const cases = [...tools.flatMap((t) => (t.title === "MakerHub" ? [t, ...pluginPages] : [t])), ...games];
   const isTool = (project) => tools.includes(project);
   const isPlugin = (project) => plugins.includes(project);
-  const kindOf = (project) => (isTool(project) ? "tool" : pluginPages.includes(project) ? "plugin" : "work");
+  const kindOf = (project) => (isTool(project) ? "tool" : pluginPages.includes(project) ? "plugin" : "game");
   const KIND = {
     tool: { back: "Tools", label: "Tool", list: tools, prefix: "T", anchor: "t" },
     plugin: { back: "Plugins", label: "Plugin", list: plugins, prefix: "P", anchor: "p" },
-    work: { back: "Works", label: "Case", list: works, prefix: "", anchor: "w" },
+    game: { back: "Games", label: "Game", list: games, prefix: "G", anchor: "g" },
   };
 
   /* ---------- 공용 ---------- */
@@ -64,7 +63,7 @@
 
   const pad = (n) => String(n).padStart(2, "0");
   const workHref = (project) => `./work.html?p=${encodeURIComponent(project.slug)}`;
-  // 도구는 T01~, 플러그인은 P01~, 주요 작업은 01~.
+  // 도구는 T01~, 플러그인은 P01~, 게임은 G01~.
   const caseNo = (project) => {
     const kind = KIND[kindOf(project)];
     return `${kind.prefix}${pad(kind.list.indexOf(project) + 1)}`;
@@ -456,7 +455,7 @@
       <div class="meta-row mono">
         <span>Portfolio ©${new Date().getFullYear()}</span>
         <span>${esc(profile.role || "")}</span>
-        <span>도구 ${tools.length} · 플러그인 ${plugins.length} · 주요 작업 ${works.length}</span>
+        <span>도구 ${tools.length} · 플러그인 ${plugins.length} · 게임 ${games.length}</span>
         <span>모두 공개 레포</span>
       </div>
       <h1 class="hero-word display" aria-label="AI Tooling Portfolio"><span class="rise"><span>AI TOOLING</span></span><span class="rise"><span>PORTFOLIO</span></span></h1>
@@ -467,7 +466,7 @@
           <div class="hero-anchors mono">
             <a class="accent" href="#tools">( Tools ↓ )</a>
             <a href="#plugins">( Plugins ↓ )</a>
-            <a href="#works">( Works ↓ )</a>
+            <a href="#games">( Games ↓ )</a>
           </div>
         </div>
       </div>
@@ -532,7 +531,7 @@
     </article>`;
   }
 
-  // 카드 위치: 자기 케이스 스터디가 있는 플러그인은 p-slug, 주요 작업에도 있는 것은 pc-slug.
+  // 카드 위치: 자기 케이스 스터디가 있는 플러그인은 p-slug, 도구 목록에도 있는 것은 pc-slug.
   const pluginAnchor = (project) => (kindOf(project) === "plugin" ? anchorOf(project) : `pc-${project.slug}`);
 
   function pluginsMarkup() {
@@ -547,7 +546,7 @@
           meta.runtime || "",
           meta.paid ? `유료 ${meta.paid}개 (승인 후 실행)` : "모두 무료",
         ].filter(Boolean);
-        const also = kindOf(project) === "work" ? `<span class="plugin-also mono">주요 작업 ${caseNo(project)}</span>` : "";
+        const also = isTool(project) ? `<span class="plugin-also mono">도구 ${caseNo(project)}</span>` : "";
         return `<a class="plugin-card reveal" id="${pluginAnchor(project)}" href="${workHref(project)}">
           <span class="plugin-img">${src ? `<img src="${esc(src)}" alt="${esc(project.title)} 화면" loading="lazy" />` : ""}${also}</span>
           <span class="plugin-body">
@@ -591,7 +590,7 @@
   function renderHome(root) {
     root.innerHTML = `${headerMarkup("home", [
       ["tools", "Tools"],
-      ["works", "Works"],
+      ["games", "Games"],
       ["contact", "Contact"],
     ])}
     <main id="main">
@@ -606,13 +605,14 @@
           ${tools.map((t, i) => workRowMarkup(t, i) + (t.title === "MakerHub" ? pluginsMarkup() : "")).join("")}
         </div>
       </section>
-      <section class="works works-next zone-ink" id="works">
+      <section class="works works-next zone-ink" id="games">
         <div class="wrap">
           <div class="section-head">
-            <h2 class="section-title display">Selected<br />Works</h2>
-            <span class="mono muted">( ${works.length} Case Studies )</span>
+            <h2 class="section-title display">Games</h2>
+            <span class="mono muted">( ${games.length} Games )</span>
           </div>
-          ${works.map(workRowMarkup).join("")}
+          <p class="lead lead-ink">${esc(GAMES_LEAD)}</p>
+          ${games.map(workRowMarkup).join("")}
         </div>
       </section>
       ${contactMarkup()}
@@ -640,7 +640,7 @@
     const slug = new URLSearchParams(location.search).get("p");
     const index = cases.findIndex((project) => project.slug === slug);
     if (index < 0) {
-      location.replace("./index.html#works");
+      location.replace("./index.html#tools");
       return;
     }
     const project = cases[index];
@@ -673,7 +673,7 @@
           <div class="meta-row mono">
             <a href="./index.html#${anchorOf(project)}">← ${KIND[kindOf(project)].back}</a>
             <span>${KIND[kindOf(project)].label} <b class="accent">${caseNo(project)}</b> / ${pad(KIND[kindOf(project)].list.length)}${
-              isPlugin(project) && kindOf(project) === "work" ? ` · MakerHub Plugin ${pluginNo(project)}` : ""
+              isPlugin(project) && isTool(project) ? ` · MakerHub Plugin ${pluginNo(project)}` : ""
             }</span>
             <span>${esc(project.category || "")}</span>
             <span>${esc(project.since || "")}</span>

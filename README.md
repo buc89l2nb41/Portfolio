@@ -25,21 +25,22 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 | P2 | **SC1MapToEngine** | 스타1 유즈맵의 트리거를 한국어로 풀어 기획서·발표 자료로 만들고 질문에 답합니다 | 9개 | [GitHub](https://github.com/buc89l2nb41/SC1MapToEngine) |
 | P3 | **MapSmith** | 말로 고치면 에이전트가 부품 단위로 게임 맵을 짓고, 게임 규칙으로 검사한 뒤 엔진에 넣을 묶음으로 굽습니다 | 20개 | [GitHub](https://github.com/buc89l2nb41/MapSmith) |
 | P4 | **FXSmith** | 완성 부품을 노드로 잇거나 말로 조합해 게임 이펙트를 만들고 플립북으로 내보냅니다 | 4개 | [GitHub](https://github.com/buc89l2nb41/FXSmith) |
-| P5 | **Low Poly Cultivar** | 주요 작업 4번 | 2개 | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
-| P6 | **SpriteGen** | 주요 작업 7번 | 3개 (유료 1) | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
+| P5 | **Low Poly Cultivar** | 주요 작업 5번 | 2개 | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
+| P6 | **SpriteGen** | 주요 작업 8번 | 3개 (유료 1) | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
 
 ## 주요 작업 (사이트의 순서)
 
 | # | 작업 | 한 줄 | 확인 방법 | 레포 |
 | --- | --- | --- | --- | --- |
 | 1 | **Beat Mapper** | 음악 파일에서 비트를 찾아 리듬 게임 레벨을 만들고 일곱 가지 방식으로 바로 플레이합니다. 휴대폰 터치도 됩니다 (AI 모델 없이 신호 처리만) | [플레이](https://beat-mapper-opal.vercel.app) | [GitHub](https://github.com/buc89l2nb41/BeatMapper) |
-| 2 | **Prompt Editor** | 언리얼 에디터 패널에서 문장으로 지시하면 AI가 MCP 도구로 에디터를 다룹니다 | [영상](https://www.youtube.com/watch?v=ukDAZP5qFCc) | [GitHub](https://github.com/buc89l2nb41/UnrealPromptEditor) |
-| 3 | **Prompt Asset Forge** | 테마 한 줄로 프롬프트 → PNG → GLB를 한꺼번에 만듭니다 | [영상](https://www.youtube.com/watch?v=a6JBpMLviHk) | [GitHub](https://github.com/buc89l2nb41/PromptAssetForge) |
-| 4 | **Low Poly Cultivar** | 무거운 메시를 여러 설정으로 줄이고 네 방향 유사도로 고릅니다 | [영상](https://www.youtube.com/watch?v=5jGktxpn7FM) | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
-| 5 | **GrowRoll** | 위 도구로 만든 소품이 들어간 3D 웹 게임입니다 | [플레이](https://grow-roll-client.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrowRoll) |
-| 6 | **Godot NNUE Prompt Chess** | 에이전트와 채팅하며 두는 체스입니다. AI의 수·추천 수·연습 포지션을 Stockfish 후보와 규칙으로 거릅니다 | 게임 화면 · 게이트 테스트 84건 | [GitHub](https://github.com/buc89l2nb41/GodotNnuePromptChess) |
-| 7 | **SpriteGen** | 기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만듭니다 | 승룡권 애니메이션 · 시트 | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
-| 8 | **GGPO Webgame** | AI로 뽑은 스프라이트를 넣은 브라우저 격투 게임 프로토타입입니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
+| 2 | **Bonkfire** | 언리얼로 만들던 파티 게임을 MakerHub에서 에이전트와 함께 웹으로 옮겼습니다. 맵은 MapSmith, 불은 FXSmith로 만들었습니다 | [플레이](https://bonkfire.vercel.app) | [GitHub](https://github.com/buc89l2nb41/bonkfire) |
+| 3 | **Prompt Editor** | 언리얼 에디터 패널에서 문장으로 지시하면 AI가 MCP 도구로 에디터를 다룹니다 | [영상](https://www.youtube.com/watch?v=ukDAZP5qFCc) | [GitHub](https://github.com/buc89l2nb41/UnrealPromptEditor) |
+| 4 | **Prompt Asset Forge** | 테마 한 줄로 프롬프트 → PNG → GLB를 한꺼번에 만듭니다 | [영상](https://www.youtube.com/watch?v=a6JBpMLviHk) | [GitHub](https://github.com/buc89l2nb41/PromptAssetForge) |
+| 5 | **Low Poly Cultivar** | 무거운 메시를 여러 설정으로 줄이고 네 방향 유사도로 고릅니다 | [영상](https://www.youtube.com/watch?v=5jGktxpn7FM) | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
+| 6 | **GrowRoll** | 위 도구로 만든 소품이 들어간 3D 웹 게임입니다 | [플레이](https://grow-roll-client.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrowRoll) |
+| 7 | **Godot NNUE Prompt Chess** | 에이전트와 채팅하며 두는 체스입니다. AI의 수·추천 수·연습 포지션을 Stockfish 후보와 규칙으로 거릅니다 | 게임 화면 · 게이트 테스트 84건 | [GitHub](https://github.com/buc89l2nb41/GodotNnuePromptChess) |
+| 8 | **SpriteGen** | 기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만듭니다 | 승룡권 애니메이션 · 시트 | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
+| 9 | **GGPO Webgame** | AI로 뽑은 스프라이트를 넣은 브라우저 격투 게임 프로토타입입니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
 
 ---
 

@@ -40,7 +40,7 @@ AI가 손댈 곳은 도구로 열어 두고, 결과는 엔진 규칙이나 사�
 | 6 | **GrowRoll** | 위 도구로 만든 소품이 들어간 3D 웹 게임입니다 | [플레이](https://grow-roll-client.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrowRoll) |
 | 7 | **Godot NNUE Prompt Chess** | 에이전트와 채팅하며 두는 체스입니다. AI의 수·추천 수·연습 포지션을 Stockfish 후보와 규칙으로 거릅니다 | 게임 화면 · 게이트 테스트 84건 | [GitHub](https://github.com/buc89l2nb41/GodotNnuePromptChess) |
 | 8 | **SpriteGen** | 기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만듭니다 | 승룡권 애니메이션 · 시트 | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
-| 9 | **GGPO Webgame** | AI로 뽑은 스프라이트를 넣은 브라우저 격투 게임 프로토타입입니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
+| 9 | **GGPO Webgame** | 기존 게임 캐릭터에게 없던 자세를 AI로 만들어 주고, 실제 대전에서 움직여 본 브라우저 격투 게임입니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
 
 ---
 

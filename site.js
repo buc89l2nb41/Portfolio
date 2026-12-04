@@ -440,6 +440,22 @@
   function playInView() {
     // 소리 없이 나오고 멈춤 버튼이 있어서, 애니메이션을 꺼 둔 PC에서도 재생합니다
     if (!("IntersectionObserver" in window)) return;
+    const start = (video) => {
+      video.muted = true;
+      video.play().catch((error) => {
+        if (error.name === "NotAllowedError") video.dataset.waiting = "1";
+      });
+    };
+    // 휴대폰 절전 모드가 자동 재생을 막으면 화면을 한 번 누를 때 틀고, 다른 앱에 다녀와서 멈춘 영상은 돌아오면 다시 틉니다
+    const resume = (event) => {
+      if (document.hidden) return;
+      document.querySelectorAll("video[data-waiting]").forEach((video) => {
+        if (video !== event.target) start(video); // 영상을 직접 누르면 영상의 재생 버튼에 맡깁니다
+      });
+    };
+    document.addEventListener("touchend", resume); // 아이폰은 빈 곳을 누르면 click이 오지 않습니다
+    document.addEventListener("click", resume);
+    document.addEventListener("visibilitychange", resume);
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ target: frame, isIntersecting }) => {
@@ -452,9 +468,10 @@
           if (!video) return;
           if (isIntersecting) {
             if (video.dataset.held) return;
-            video.muted = true;
-            video.play().catch(() => {});
-          } else if (!video.paused) {
+            start(video);
+          } else {
+            delete video.dataset.waiting;
+            if (video.paused) return;
             video.dataset.away = "1";
             video.pause();
           }
@@ -464,10 +481,13 @@
     document.querySelectorAll(".media-frame, .plugin-img").forEach((frame) => {
       if (!frame.querySelector("[data-video], video")) return;
       frame.addEventListener("pause", ({ target: video }) => {
-        if (!video.dataset.away && !video.ended) video.dataset.held = "1";
+        if (!video.dataset.away && !video.ended) video.dataset[document.hidden ? "waiting" : "held"] = "1";
         delete video.dataset.away;
       }, true);
-      frame.addEventListener("play", ({ target: video }) => delete video.dataset.held, true);
+      frame.addEventListener("play", ({ target: video }) => {
+        delete video.dataset.held;
+        delete video.dataset.waiting;
+      }, true);
       io.observe(frame);
     });
   }

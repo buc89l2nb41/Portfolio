@@ -256,7 +256,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/SpriteGen",
     demo: null,
     youtube: null,
-    video: { src: "./assets/spritegen/retouch.mp4", poster: "./assets/spritegen/retouch-poster.jpg" },
+    video: { src: "./assets/spritegen/retouch.mp4?v=2", poster: "./assets/spritegen/retouch-poster.jpg" },
     images: ["./assets/ggpo/spritegen-frames.jpg", "./assets/spritegen/hyakuretsu.gif", "./assets/spritegen/hyakuretsu-sheet.png", "./assets/spritegen/uppercut-reference.gif"],
   },
   {

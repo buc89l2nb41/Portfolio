@@ -678,12 +678,18 @@ ul {
   gap: 8px;
   margin-top: 10px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.thumbs::-webkit-scrollbar {
+  display: none;
 }
 
 .thumb {
   position: relative;
-  flex: 0 0 88px;
+  /* 개수가 많으면 한 줄에 다 들어가게 줄어들고, 좁은 화면에서는 밀어서 봅니다 */
+  flex: 0 1 88px;
+  min-width: 48px;
   height: 56px;
   padding: 0;
   border: 1px solid var(--line-ink);

@@ -144,8 +144,8 @@
     return `<img src="${esc(item.src)}" alt="${esc(title)} 화면" loading="${eager ? "eager" : "lazy"}" />`;
   }
 
-  function ytFrame(id) {
-    return `<iframe src="https://www.youtube.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1" title="영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  function ytFrame(id, muted) {
+    return `<iframe src="https://www.youtube.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${muted ? "&mute=1" : ""}" title="영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   }
 
   function videoTag(item, autoplay) {
@@ -319,6 +319,86 @@
     </footer>`;
   }
 
+  /* 영상이 끝나면 그림을 하나씩 보여 주고 다시 영상으로 돌아갑니다. */
+  const STILL_MS = 4000;
+
+  // auto: 차례로 넘기는 중. 사람이 고른 그림은 넘기지 않고 그대로 둡니다.
+  function showMedia(frame, project, at, auto) {
+    const item = mediaOf(project)[at];
+    clearTimeout(frame.nextTimer);
+    frame.mediaAt = at;
+    const old = frame.querySelector("video");
+    if (old) {
+      old.removeAttribute("src"); // 내려받던 연결을 끊습니다
+      old.load();
+    }
+    if (item.type === "video") frame.innerHTML = videoTag(item, true);
+    else if (item.type === "youtube" && auto) frame.innerHTML = ytFrame(item.id, true);
+    else frame.innerHTML = mediaMarkup(item, project.title, true);
+    // 넘기는 동안에는 칸 높이가 바뀌지 않게 영상 비율을 유지합니다
+    frame.classList.toggle("is-video", !!auto || item.type === "video");
+    frame
+      .closest("[data-media]")
+      .querySelectorAll("[data-thumb]")
+      .forEach((b) => b.classList.toggle("is-on", Number(b.dataset.thumb) === at));
+    if (auto && item.type === "image") advance(frame, project, STILL_MS);
+  }
+
+  function preloadNext(frame, project) {
+    const media = mediaOf(project);
+    const item = media[((frame.mediaAt || 0) + 1) % media.length];
+    if (item.type === "image") new Image().src = item.src;
+  }
+
+  function advance(frame, project, wait) {
+    const count = mediaOf(project).length;
+    if (count < 2) return;
+    clearTimeout(frame.nextTimer);
+    preloadNext(frame, project);
+    frame.nextTimer = setTimeout(() => {
+      const box = frame.getBoundingClientRect();
+      const middle = (box.top + box.bottom) / 2;
+      const away = document.hidden || middle < 0 || middle > innerHeight;
+      // 안 보이거나, 전체 화면이거나, 그림을 크게 보는 중이면 기다립니다
+      if (away || document.fullscreenElement || document.documentElement.classList.contains("lb-open")) {
+        advance(frame, project, 1000);
+        return;
+      }
+      showMedia(frame, project, ((frame.mediaAt || 0) + 1) % count, true);
+    }, wait);
+  }
+
+  function cycleMedia() {
+    const projectOf = (frame) => all.find((p) => p.slug === frame.closest("[data-media]").dataset.media);
+    document.querySelectorAll("[data-media] .media-frame").forEach((frame) => {
+      const project = projectOf(frame);
+      frame.addEventListener("ended", () => advance(frame, project, 0), true);
+      frame.addEventListener("play", () => {
+        clearTimeout(frame.nextTimer);
+        preloadNext(frame, project);
+      }, true);
+    });
+    // 유튜브는 재생 상태를 메시지로 알려 줍니다 (0 = 끝남). 먼저 듣겠다고 알려야 보내 줍니다.
+    const YT = "https://www.youtube.com";
+    document.addEventListener("load", ({ target }) => {
+      if (target.tagName !== "IFRAME" || !target.closest(".media-frame")) return;
+      target.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), YT);
+    }, true);
+    addEventListener("message", (event) => {
+      if (event.origin !== YT) return;
+      const iframe = [...document.querySelectorAll(".media-frame iframe")].find((f) => f.contentWindow === event.source);
+      if (!iframe) return;
+      let data = {};
+      try {
+        data = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+      const frame = iframe.parentElement;
+      if (data.info && data.info.playerState === 0) advance(frame, projectOf(frame), 0);
+    });
+  }
+
   function wireMedia(root) {
     root.addEventListener("click", (event) => {
       // 큰 화면의 그림을 누르면 그 작업의 그림을 크게 봅니다.
@@ -351,17 +431,7 @@
       if (thumb) {
         const block = thumb.closest("[data-media]");
         const project = all.find((p) => p.slug === block.dataset.media);
-        const item = mediaOf(project)[Number(thumb.dataset.thumb)];
-        const frame = block.querySelector(".media-frame");
-        const old = frame.querySelector("video");
-        if (old) {
-          old.removeAttribute("src"); // 내려받던 연결을 끊습니다
-          old.load();
-        }
-        frame.classList.remove("is-video");
-        frame.innerHTML = item.type === "video" ? videoTag(item, true) : mediaMarkup(item, project.title, true);
-        frame.classList.toggle("is-video", item.type === "video");
-        block.querySelectorAll("[data-thumb]").forEach((b) => b.classList.toggle("is-on", b === thumb));
+        showMedia(block.querySelector(".media-frame"), project, Number(thumb.dataset.thumb));
       }
     });
   }
@@ -529,21 +599,22 @@
     </section>`;
   }
 
+  // 큰 화면 아래에서 영상과 그림을 고르는 줄 (첫 화면과 케이스 스터디가 같이 씁니다)
+  function thumbsMarkup(media) {
+    if (media.length < 2) return "";
+    return `<div class="thumbs">${media
+      .map(
+        (item, i) => `<button type="button" class="thumb${i ? "" : " is-on"}" data-thumb="${i}" aria-label="${i + 1}번째 화면">
+          <img src="${esc(stillOf(item, "default"))}" alt="" loading="lazy" />${item.type === "image" ? "" : `<span class="thumb-yt">▶</span>`}</button>`,
+      )
+      .join("")}</div>`;
+  }
+
   function workRowMarkup(project, index) {
     const media = mediaOf(project);
-    const thumbs =
-      media.length > 1
-        ? `<div class="thumbs">${media
-            .map((item, i) => {
-              const src = stillOf(item, "default");
-              return `<button type="button" class="thumb${i ? "" : " is-on"}" data-thumb="${i}" aria-label="${i + 1}번째 화면">
-                <img src="${esc(src)}" alt="" loading="lazy" />${item.type === "image" ? "" : `<span class="thumb-yt">▶</span>`}</button>`;
-            })
-            .join("")}</div>`
-        : "";
     // 화면 기록이 없으면 "들어 있는 것" 목록을 대신 보여 줍니다.
     const side = media.length
-      ? `<div class="media-frame">${mediaMarkup(media[0], project.title, index < 2)}</div>${thumbs}`
+      ? `<div class="media-frame">${mediaMarkup(media[0], project.title, index < 2)}</div>${thumbsMarkup(media)}`
       : `<div class="feat-box">
           <p class="label mono">( 들어 있는 것 )</p>
           <ol class="feat">${(project.didTitles || []).map((t, i) => `<li><span class="mono">${pad(i + 1)}</span>${esc(t)}</li>`).join("")}</ol>
@@ -661,6 +732,7 @@
     wireScroll();
     revealOnScroll();
     playInView();
+    cycleMedia();
     countUp();
     if (location.hash) {
       const target = document.querySelector(location.hash);
@@ -725,7 +797,7 @@
               <div class="pills">${pillButtons(project)}</div>
             </div>
           </div>
-          ${hero ? `<div class="case-media media-frame" data-case-hero>${hero.type === "youtube" ? ytFrame(hero.id).replace("autoplay=1", "autoplay=0") : hero.type === "video" ? videoTag(hero) : mediaMarkup(hero, project.title, true)}</div>` : ""}
+          ${hero ? `<div data-media="${esc(project.slug)}"><div class="case-media media-frame">${hero.type === "youtube" ? ytFrame(hero.id).replace("autoplay=1", "autoplay=0") : hero.type === "video" ? videoTag(hero) : mediaMarkup(hero, project.title, true)}</div>${thumbsMarkup(media)}</div>` : ""}
           <dl class="detail">
             <div><dt class="mono">Role</dt><dd>${esc(ROLE)}</dd></div>
             <div><dt class="mono">Since</dt><dd>${esc(project.since || "")}</dd></div>
@@ -809,10 +881,10 @@
       </section>
     </main>`;
     wireLightbox();
+    wireMedia(root);
     root.addEventListener("click", (event) => {
       const shot = event.target.closest("[data-pic]");
-      const still = event.target.closest("[data-case-hero] > img");
-      const src = shot ? shot.dataset.pic : still ? still.getAttribute("src") : null;
+      const src = shot && shot.dataset.pic;
       if (!src || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
       openLightbox(pics, Math.max(0, pics.findIndex((item) => item.src === src)));
@@ -828,6 +900,7 @@
     wireScroll();
     revealOnScroll();
     playInView();
+    cycleMedia();
     countUp();
     window.scrollTo(0, 0);
   }

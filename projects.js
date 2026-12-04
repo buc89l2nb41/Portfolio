@@ -316,16 +316,17 @@ window.projects = [
     did: [
       "음악 파일을 브라우저에 끌어다 놓으면 Web Worker에서 온셋(spectral flux)을 찾고, 자기상관과 Viterbi로 시간에 따라 변하는 템포를 잡은 뒤 동적 계획법으로 비트를 정합니다. 서버나 API 키는 쓰지 않고, 같은 파일은 언제나 같은 레벨이 됩니다.",
       "비트 근처의 온셋만 난이도별로 골라 노트로 놓고, 그 순간 가장 센 주파수 대역으로 노트의 줄을 정합니다. 소리가 이어지는 곳은 롱노트, 센 소리가 겹치는 곳은 동시 노트가 되고, 키 하나로 하는 모드는 당김음과 마디별 세기를 따로 반영한 악보를 만듭니다.",
-      "원형 궤도 3키·1키, 세로 낙하 4키, 두 음 드럼, 박자 징검다리, 마우스로 노트를 베는 리듬 닌자, 원근 6레인까지 일곱 가지 방식으로 플레이합니다. 대기 화면에서는 모드마다 데모 곡을 실제 게임 화면으로 자동 플레이하는 카드를 보고 고릅니다. 휴대폰·태블릿에서는 화면 아래 누름 칸을 터치해 모든 모드를 할 수 있습니다. 판정은 오디오 출력 시계 기준 ms 오차로 하고, 결과 화면에 오차 분포와 오프셋 보정을 넣었습니다.",
+      "원형 궤도 3키·1키, 세로 낙하 4키, 두 음 드럼, 박자 징검다리, 마우스로 노트를 베는 리듬 닌자, 원근 6레인까지 일곱 가지 방식으로 플레이합니다. 대기 화면에서는 모드마다 데모 곡을 실제 게임 화면으로 자동 플레이하는 카드를 보고 고릅니다. 휴대폰·태블릿에서는 화면 아래 건반 모양 누름 칸을 터치하고, 리듬 닌자는 손가락으로 그어 벱니다. 판정은 오디오 출력 시계 기준 ms 오차로 하고, 결과 화면에 오차 분포와 오프셋 보정을 넣었습니다.",
       "비트 위치를 아는 합성 트랙 8개를 코드로 만들어 정확도와 속도를 재는 검증 스크립트를 만들고, 단순한 에너지 임계값 방식과 비교했습니다.",
     ],
     result:
-      "합성 트랙 7곡 평균으로 온셋 F 99.9%(±50ms), 비트 F 99.5%(±70ms), 템포 오차 0.49%였고, 대조군은 각각 86.0%, 59.0%, 19.53%였습니다. 51.5초 데모 곡을 Chrome Web Worker에서 324ms에 분석했습니다. 함께 보이는 그림은 모드 고르기 카드, 원근 6레인, 리듬 닌자, 박자 징검다리, 두 음 드럼, 분석 화면, 결과 화면이며, 모두 지금 버전에서 자동 입력으로 플레이하며 찍었습니다. 휴대폰 터치는 휴대폰 크기 화면에서 흉내 낸 터치로만 확인했습니다. 이 숫자는 깨끗한 합성 트랙에서 잰 것이라 실제 음악에서의 정확도는 재지 않았고, 드럼 없는 느린 곡에서는 온셋 F가 40.6%로 떨어졌습니다.",
+      "합성 트랙 7곡 평균으로 온셋 F 99.9%(±50ms), 비트 F 99.5%(±70ms), 템포 오차 0.49%였고, 대조군은 각각 86.0%, 59.0%, 19.53%였습니다. 51.5초 데모 곡을 Chrome Web Worker에서 324ms에 분석했습니다. 영상은 코드로 만든 데모 곡을 끌어다 놓아 분석하고, 그 곡으로 일곱 모드를 자동 입력으로 차례로 플레이한 화면입니다. 영상 속 분석 시간은 녹화하면서 잰 값이라 조금 깁니다. 함께 보이는 그림은 모드 고르기 카드, 휴대폰 크기 화면의 네 모드, 원근 6레인, 리듬 닌자, 박자 징검다리, 두 음 드럼, 분석 화면, 결과 화면이며, 모두 자동 입력으로 플레이하며 찍었습니다. 휴대폰 터치는 휴대폰 크기 화면에서 흉내 낸 터치로만 확인했습니다. 이 숫자는 깨끗한 합성 트랙에서 잰 것이라 실제 음악에서의 정확도는 재지 않았고, 드럼 없는 느린 곡에서는 온셋 F가 40.6%로 떨어졌습니다.",
     stack: ["TypeScript", "Vite", "Web Audio API", "Canvas 2D", "Web Worker", "Playwright", "ffmpeg"],
     repo: "https://github.com/buc89l2nb41/BeatMapper",
     demo: "https://beat-mapper-opal.vercel.app",
     youtube: null,
-    images: ["./assets/beatmapper/mode-cards.png", "./assets/beatmapper/lane6-play.png", "./assets/beatmapper/ninja-play.png", "./assets/beatmapper/path-play.png", "./assets/beatmapper/drum-play.png", "./assets/beatmapper/analysis.png", "./assets/beatmapper/results.png"],
+    video: { src: "./assets/beatmapper/play.mp4?v=2", poster: "./assets/beatmapper/play-poster.jpg?v=2" },
+    images: ["./assets/beatmapper/mode-cards.png", "./assets/beatmapper/phone-play.png", "./assets/beatmapper/lane6-play.png", "./assets/beatmapper/ninja-play.png", "./assets/beatmapper/path-play.png", "./assets/beatmapper/drum-play.png", "./assets/beatmapper/analysis.png", "./assets/beatmapper/results.png"],
   },
   {
     title: "Bonkfire",

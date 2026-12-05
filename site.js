@@ -8,18 +8,18 @@
   const all = (window.projects || []).filter((project) => !project.hidden && project.repo);
   const profile = window.profile || {};
 
-  // 도구의 차례 (중요한 것부터).
-  const TOOLS = ["MakerHub", "Prompt Editor", "StepCut", "RemoteDesk"];
+  // 도구의 차례 (중요한 것부터. 아직 실제 작업에 쓰지 않은 것은 맨 뒤).
+  const TOOLS = ["MakerHub", "StepCut", "RemoteDesk", "Prompt Editor"];
   const TOOLS_LEAD =
     "작업할 때 직접 쓰려고 만든 프로그램입니다. 에디터 작업, 3D 모델, 스프라이트, 데모 영상처럼 손이 많이 가는 일을 줄여 줍니다.";
   // MakerHub 플러그인: 허브에 붙여 쓰는 제작 도구. 첫 화면에서는 MakerHub 바로 아래에 카드로 모읍니다.
   const PLUGINS = [
-    "Prompt Asset Forge",
-    "Low Poly Cultivar",
     "SpriteGen",
     "MapSmith",
     "FXSmith",
     "Rigsmith",
+    "Prompt Asset Forge",
+    "Low Poly Cultivar",
     "SC1MapToEngine",
   ];
   const PLUGINS_LEAD =

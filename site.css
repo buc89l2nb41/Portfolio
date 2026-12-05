@@ -596,7 +596,7 @@ ul {
 /* 미디어 */
 .media-frame {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--ink-2);
   border: 1px solid var(--line-ink);
   border-radius: 6px;
@@ -1570,7 +1570,7 @@ code {
 .plugin-img {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--ink-2);
   overflow: hidden;
 }

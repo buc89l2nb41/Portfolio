@@ -13,7 +13,7 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | --- | --- |
 | **Bonkfire** | MakerHub (에이전트와 함께 개발) · MapSmith (화산 맵) · FXSmith (불과 연기) |
 | **GGPO Webgame** | SpriteGen (동작 그림 150장) · FXSmith (타격 이펙트) |
-| **GrowRoll** | Prompt Asset Forge (정원 소품 39개) · Low Poly Cultivar (소품 용량 줄이기) |
+| **GrowRoll** | MakerHub (에이전트와 함께 개발) · MapSmith (도시 맵과 물건 47종) · Rigsmith (쇠똥구리 뼈대와 동작) · FXSmith (붙을 때 나오는 이펙트) |
 
 ## 도구
 
@@ -44,7 +44,7 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | --- | --- | --- | --- | --- |
 | G1 | **Bonkfire** | 언리얼로 만들던 파티 게임을 MakerHub에서 에이전트와 함께 웹으로 옮겼습니다. 맵은 MapSmith, 불은 FXSmith로 만들었습니다. 최대 4명 온라인 대전이 됩니다 | [플레이](https://bonkfire.vercel.app) | [GitHub](https://github.com/buc89l2nb41/bonkfire) |
 | G2 | **GGPO Webgame** | SpriteGen으로 만든 동작 150장으로 움직이는 브라우저 격투 게임입니다. 컴퓨터 상대, 온라인 대전, 휴대폰 터치가 됩니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
-| G3 | **GrowRoll** | 위 도구로 만든 소품이 들어간 3D 웹 게임입니다 | [플레이](https://grow-roll-client.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrowRoll) |
+| G3 | **GrowRoll** | 쇠똥구리가 동전부터 빌딩까지 3분 안에 굴려 붙이는 3D 게임입니다. 맵은 MapSmith, 쇠똥구리는 Rigsmith, 이펙트는 FXSmith로 만들었습니다. 최대 8명이 온라인으로 같이 굴립니다 | [플레이](https://grow-roll-client.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrowRoll) |
 | G4 | **Beat Mapper** | 음악 파일에서 비트를 찾아 리듬 게임 레벨을 만들고 일곱 가지 방식으로 바로 플레이합니다. 휴대폰 터치도 됩니다 (AI 모델 없이 신호 처리만) | [플레이](https://beat-mapper-opal.vercel.app) | [GitHub](https://github.com/buc89l2nb41/BeatMapper) |
 
 ---

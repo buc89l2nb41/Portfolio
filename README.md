@@ -20,9 +20,9 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | # | 도구 | 한 줄 | 확인 방법 | 레포 |
 | --- | --- | --- | --- | --- |
 | T1 | **MakerHub** | 제작 도구를 MCP 플러그인으로 붙여 켜기 한 번으로 쓰고, AI 에이전트와 함께 게임 프로젝트를 다루는 로컬 작업대입니다 | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=makerhub) | [GitHub](https://github.com/buc89l2nb41/MakerHub) |
-| T2 | **Prompt Editor** | 언리얼 에디터 패널에서 문장으로 지시하면 AI가 MCP 도구로 에디터를 다룹니다 | [영상](https://www.youtube.com/watch?v=ukDAZP5qFCc) | [GitHub](https://github.com/buc89l2nb41/UnrealPromptEditor) |
-| T3 | **StepCut** | 시나리오대로 웹 앱을 조작·녹화하고, 에이전트가 MCP 도구로 데모 영상을 편집해 완성합니다 | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=stepcut) | [GitHub](https://github.com/buc89l2nb41/StepCut) |
-| T4 | **RemoteDesk** | 휴대폰 브라우저로 내 Windows PC 화면을 보고, 터치패드와 버튼 키보드로 조작합니다 (Tailscale, 중계 서버 없음) | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=remotedesk) | [GitHub](https://github.com/buc89l2nb41/RemoteDesk) |
+| T2 | **StepCut** | 시나리오대로 웹 앱을 조작·녹화하고, 에이전트가 MCP 도구로 데모 영상을 편집해 완성합니다 | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=stepcut) | [GitHub](https://github.com/buc89l2nb41/StepCut) |
+| T3 | **RemoteDesk** | 휴대폰 브라우저로 내 Windows PC 화면을 보고, 터치패드와 버튼 키보드로 조작합니다 (Tailscale, 중계 서버 없음) | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=remotedesk) | [GitHub](https://github.com/buc89l2nb41/RemoteDesk) |
+| T4 | **Prompt Editor** | 언리얼 에디터 패널에서 문장으로 지시하면 AI가 MCP 도구로 에디터를 다룹니다 | [영상](https://www.youtube.com/watch?v=ukDAZP5qFCc) | [GitHub](https://github.com/buc89l2nb41/UnrealPromptEditor) |
 
 ## MakerHub 플러그인 (허브에 붙여 쓰는 제작 도구)
 
@@ -30,12 +30,12 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 
 | # | 플러그인 | 한 줄 | 허브 도구 | 레포 |
 | --- | --- | --- | --- | --- |
-| P1 | **Prompt Asset Forge** | 테마 한 줄로 프롬프트 → PNG → GLB를 한꺼번에 만듭니다 ([영상](https://www.youtube.com/watch?v=a6JBpMLviHk)) | 2개 | [GitHub](https://github.com/buc89l2nb41/PromptAssetForge) |
-| P2 | **Low Poly Cultivar** | 무거운 메시를 여러 설정으로 줄이고 네 방향 유사도로 고릅니다 ([영상](https://www.youtube.com/watch?v=5jGktxpn7FM)) | 2개 | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
-| P3 | **SpriteGen** | 기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만듭니다 ([보정 영상](https://buc89l2nb41.github.io/Portfolio/work.html?p=spritegen) · 백열각 애니메이션) | 3개 (유료 1) | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
-| P4 | **MapSmith** | 말로 고치면 에이전트가 부품 단위로 게임 맵을 짓고, 게임 규칙으로 검사한 뒤 엔진에 넣을 묶음으로 굽습니다 | 20개 | [GitHub](https://github.com/buc89l2nb41/MapSmith) |
-| P5 | **FXSmith** | 완성 부품을 노드로 잇거나 말로 조합해 게임 이펙트를 만들고 플립북으로 내보냅니다 | 4개 | [GitHub](https://github.com/buc89l2nb41/FXSmith) |
-| P6 | **Rigsmith** | 뼈대 틀에 도형을 붙이면 웨이트까지 계산된 캐릭터를 GLB와 스프라이트 시트로 내보냅니다 | 7개 | [GitHub](https://github.com/buc89l2nb41/Rigsmith) |
+| P1 | **SpriteGen** | 기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만듭니다 ([보정 영상](https://buc89l2nb41.github.io/Portfolio/work.html?p=spritegen) · 백열각 애니메이션) | 3개 (유료 1) | [GitHub](https://github.com/buc89l2nb41/SpriteGen) |
+| P2 | **MapSmith** | 말로 고치면 에이전트가 부품 단위로 게임 맵을 짓고, 게임 규칙으로 검사한 뒤 엔진에 넣을 묶음으로 굽습니다 | 25개 | [GitHub](https://github.com/buc89l2nb41/MapSmith) |
+| P3 | **FXSmith** | 말로 부탁하면 게임 이펙트를 만들고, 손잡이로 다듬어 플립북으로 내보냅니다 | 8개 | [GitHub](https://github.com/buc89l2nb41/FXSmith) |
+| P4 | **Rigsmith** | 뼈대 틀에 도형을 붙이면 웨이트까지 계산된 캐릭터를 GLB와 스프라이트 시트로 내보냅니다 | 7개 | [GitHub](https://github.com/buc89l2nb41/Rigsmith) |
+| P5 | **Prompt Asset Forge** | 테마 한 줄로 프롬프트 → PNG → GLB를 한꺼번에 만듭니다 ([영상](https://buc89l2nb41.github.io/Portfolio/work.html?p=assetforge)) | 2개 | [GitHub](https://github.com/buc89l2nb41/PromptAssetForge) |
+| P6 | **Low Poly Cultivar** | 무거운 메시를 여러 설정으로 줄이고 네 방향 유사도로 고릅니다 ([영상](https://buc89l2nb41.github.io/Portfolio/work.html?p=lowpoly)) | 2개 | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
 | P7 | **SC1MapToEngine** | 스타1 유즈맵의 트리거를 한국어로 풀어 기획서·발표 자료로 만들고 질문에 답합니다 | 9개 | [GitHub](https://github.com/buc89l2nb41/SC1MapToEngine) |
 
 ## 게임

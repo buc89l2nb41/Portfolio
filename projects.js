@@ -191,12 +191,12 @@ window.projects = [
       "Node와 WebSocket 서버로 한 방에 8명까지 같이 굴립니다. 모르는 사람과 하거나 방 번호로 친구를 부르고, 더 큰 공으로 들이받을 수 있습니다. 서버가 없으면 혼자 굴립니다. 휴대폰에서는 화면 조이스틱을 씁니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 도시에 놓인 물건은 11,491개이고, 한 판 내내 평균 60fps가 나왔습니다. 브라우저 세 개로 한 방에 들어가 순위가 함께 바뀌는 것도 확인했습니다. 영상은 배포된 게임에서 혼자 굴리기 한 판을 자동 입력(W 키, 막히면 뒤로 물러나 마우스 끌기로 방향 바꾸기)으로 굴려 찍었고, 4배 빠르게 보여 줍니다. 4cm에서 시작해 18.7m까지 커졌습니다. 함께 보이는 그림은 플레이 화면, MapSmith에서 연 도시 맵, 도감, 친구 방, 휴대폰 크기 화면입니다. 한계: 실제 휴대폰에서 속도를 재지 않았고, 두 명이 같은 큰 물건을 거의 동시에 붙이면 둘 다 가져갑니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 도시에 놓인 물건은 11,491개이고, 한 판 내내 평균 60fps가 나왔습니다. 브라우저 세 개로 한 방에 들어가 순위가 함께 바뀌는 것도 확인했습니다. 영상은 배포된 게임에서 혼자 굴리기 한 판을 자동 입력(W 키, 막히면 뒤로 물러나 마우스 끌기로 방향 바꾸기)으로 굴려 찍었습니다. 4cm에서 시작해 18.7m까지 커졌습니다. 함께 보이는 그림은 플레이 화면, MapSmith에서 연 도시 맵, 도감, 친구 방, 휴대폰 크기 화면입니다. 한계: 실제 휴대폰에서 속도를 재지 않았고, 두 명이 같은 큰 물건을 거의 동시에 붙이면 둘 다 가져갑니다.",
     stack: ["TypeScript", "Three.js", "Vite", "Node", "WebSocket", "MakerHub", "MapSmith", "Rigsmith", "FXSmith"],
     repo: "https://github.com/buc89l2nb41/GrowRoll",
     demo: "https://grow-roll-client.vercel.app",
     youtube: null,
-    video: { src: "./assets/growroll/play.mp4?v=4", poster: "./assets/growroll/play-poster.jpg?v=4" },
+    video: { src: "./assets/growroll/play.mp4?v=5", poster: "./assets/growroll/play-poster.jpg?v=5" },
     images: [
       "./assets/growroll/play.jpg",
       "./assets/growroll/mapsmith.jpg",
@@ -372,7 +372,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/bonkfire",
     demo: "https://bonkfire.vercel.app",
     youtube: null,
-    video: { src: "./assets/bonkfire/play.mp4?v=4", poster: "./assets/bonkfire/play-poster.jpg?v=4" },
+    video: { src: "./assets/bonkfire/play.mp4?v=5", poster: "./assets/bonkfire/play-poster.jpg?v=5" },
     images: [
       "./assets/bonkfire/play.jpg",
       "./assets/bonkfire/guide.jpg",

@@ -191,12 +191,12 @@ window.projects = [
       "Node와 WebSocket 서버로 한 방에 8명까지 같이 굴립니다. 모르는 사람과 하거나 방 번호로 친구를 부르고, 더 큰 공으로 들이받을 수 있습니다. 서버가 없으면 혼자 굴립니다. 휴대폰에서는 화면 조이스틱을 씁니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 도시에 놓인 물건은 11,491개이고, 한 판 내내 평균 60fps가 나왔습니다. 브라우저 세 개로 한 방에 들어가 순위가 함께 바뀌는 것도 확인했습니다. 영상은 배포된 게임에서 혼자 굴리기 한 판을 자동 키 입력으로 굴려 찍었고, 4배 빠르게 보여 줍니다. 함께 보이는 그림은 플레이 화면, MapSmith에서 연 도시 맵, 도감, 친구 방, 휴대폰 크기 화면입니다. 한계: 실제 휴대폰에서 속도를 재지 않았고, 두 명이 같은 큰 물건을 거의 동시에 붙이면 둘 다 가져갑니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 도시에 놓인 물건은 11,491개이고, 한 판 내내 평균 60fps가 나왔습니다. 브라우저 세 개로 한 방에 들어가 순위가 함께 바뀌는 것도 확인했습니다. 영상은 배포된 게임에서 혼자 굴리기 한 판을 자동 입력(W 키, 막히면 뒤로 물러나 마우스 끌기로 방향 바꾸기)으로 굴려 찍었고, 4배 빠르게 보여 줍니다. 4cm에서 시작해 18.7m까지 커졌습니다. 함께 보이는 그림은 플레이 화면, MapSmith에서 연 도시 맵, 도감, 친구 방, 휴대폰 크기 화면입니다. 한계: 실제 휴대폰에서 속도를 재지 않았고, 두 명이 같은 큰 물건을 거의 동시에 붙이면 둘 다 가져갑니다.",
     stack: ["TypeScript", "Three.js", "Vite", "Node", "WebSocket", "MakerHub", "MapSmith", "Rigsmith", "FXSmith"],
     repo: "https://github.com/buc89l2nb41/GrowRoll",
     demo: "https://grow-roll-client.vercel.app",
     youtube: null,
-    video: { src: "./assets/growroll/play.mp4?v=3", poster: "./assets/growroll/play-poster.jpg?v=3" },
+    video: { src: "./assets/growroll/play.mp4?v=4", poster: "./assets/growroll/play-poster.jpg?v=4" },
     images: [
       "./assets/growroll/play.jpg",
       "./assets/growroll/mapsmith.jpg",
@@ -295,12 +295,12 @@ window.projects = [
       "사람처럼 버튼만 누르는 컴퓨터 상대와 휴대폰 터치 조작을 넣었습니다. 온라인 대전은 WebRTC로 두 브라우저를 잇고, 늦게 온 입력이 예측과 다르면 되돌려 다시 계산하는 롤백 방식을 AI 코딩 도구와 함께 배우며 붙였습니다.",
     ],
     result:
-      "데모에서 VS CPU를 누르면 혼자서 바로 대전할 수 있습니다. 게임에 쓰는 167장 중 150장이 SpriteGen으로 만든 그림이고, 나머지는 원작 도트 11장(대기, 드롭킥)과 그 전에 AI로 만든 6장입니다. 영상은 배포된 게임을 자동 입력으로 플레이하며 찍었습니다. 함께 보이는 그림은 플레이 화면, 기술표, 개발할 때 쓰는 판정 상자 편집기, 휴대폰 크기 화면, 메뉴, 동작 그림 모음입니다. 한계: 캐릭터는 한 명뿐이고, 온라인 대전은 같은 PC의 브라우저 두 개로만 확인했습니다. 원작과 관계없는 비공식 작업입니다.",
+      "데모에서 VS CPU를 누르면 혼자서 바로 대전할 수 있습니다. 게임에 쓰는 167장 중 150장이 SpriteGen으로 만든 그림이고, 나머지는 원작 도트 11장(대기, 드롭킥)과 그 전에 AI로 만든 6장입니다. 영상은 배포된 게임을 자동 입력으로 플레이하며 찍었고, 승룡권과 백열각이 나옵니다. 함께 보이는 그림은 플레이 화면, 기술표, 개발할 때 쓰는 판정 상자 편집기, 휴대폰 크기 화면, 메뉴, 동작 그림 모음입니다. 한계: 캐릭터는 한 명뿐이고, 온라인 대전은 같은 PC의 브라우저 두 개로만 확인했습니다. 원작과 관계없는 비공식 작업입니다.",
     stack: ["TypeScript", "React", "Canvas", "SpriteGen", "FXSmith", "Python", "WebRTC", "Socket.io"],
     repo: "https://github.com/buc89l2nb41/GGPO_Webgame",
     demo: "https://ggpo-webgame.vercel.app",
     youtube: null,
-    video: { src: "./assets/ggpo/play.mp4?v=3", poster: "./assets/ggpo/play-poster.jpg?v=3" },
+    video: { src: "./assets/ggpo/play.mp4?v=4", poster: "./assets/ggpo/play-poster.jpg?v=4" },
     images: [
       "./assets/ggpo/heavy-kick.jpg",
       "./assets/ggpo/moves.jpg",
@@ -339,7 +339,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/BeatMapper",
     demo: "https://beat-mapper-opal.vercel.app",
     youtube: null,
-    video: { src: "./assets/beatmapper/play.mp4?v=3", poster: "./assets/beatmapper/play-poster.jpg?v=3" },
+    video: { src: "./assets/beatmapper/play.mp4?v=4", poster: "./assets/beatmapper/play-poster.jpg?v=4" },
     images: ["./assets/beatmapper/lane6-play.png", "./assets/beatmapper/settings.jpg", "./assets/beatmapper/mode-cards.png", "./assets/beatmapper/phone-play.png", "./assets/beatmapper/results.png"],
   },
   {
@@ -372,7 +372,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/bonkfire",
     demo: "https://bonkfire.vercel.app",
     youtube: null,
-    video: { src: "./assets/bonkfire/play.mp4?v=3", poster: "./assets/bonkfire/play-poster.jpg?v=3" },
+    video: { src: "./assets/bonkfire/play.mp4?v=4", poster: "./assets/bonkfire/play-poster.jpg?v=4" },
     images: [
       "./assets/bonkfire/play.jpg",
       "./assets/bonkfire/guide.jpg",
@@ -635,7 +635,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/FXSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/fxsmith/demo.mp4?v=3", poster: "./assets/fxsmith/demo-poster.jpg?v=3" },
+    video: { src: "./assets/fxsmith/demo.mp4?v=4", poster: "./assets/fxsmith/demo-poster.jpg?v=4" },
     images: [
       "./assets/fxsmith/library.jpg",
       "./assets/fxsmith/pixel.jpg",

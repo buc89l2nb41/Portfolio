@@ -124,7 +124,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/PromptAssetForge",
     demo: null,
     youtube: null,
-    video: { src: "./assets/assetforge/demo.mp4", poster: "./assets/assetforge/demo-poster.jpg" },
+    video: { src: "./assets/assetforge/demo.mp4?v=3", poster: "./assets/assetforge/demo-poster.jpg?v=3" },
     images: [
       "./assets/assetforge/library.jpg",
       "./assets/assetforge/list.jpg",
@@ -160,7 +160,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/LowPolyCultivar",
     demo: null,
     youtube: null,
-    video: { src: "./assets/lowpoly/demo.mp4", poster: "./assets/lowpoly/demo-poster.jpg" },
+    video: { src: "./assets/lowpoly/demo.mp4?v=3", poster: "./assets/lowpoly/demo-poster.jpg?v=3" },
     images: [
       "./assets/lowpoly/result.jpg",
       "./assets/lowpoly/faces.jpg",
@@ -191,12 +191,12 @@ window.projects = [
       "Node와 WebSocket 서버로 한 방에 8명까지 같이 굴립니다. 모르는 사람과 하거나 방 번호로 친구를 부르고, 더 큰 공으로 들이받을 수 있습니다. 서버가 없으면 혼자 굴립니다. 휴대폰에서는 화면 조이스틱을 씁니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 도시에 놓인 물건은 11,491개이고, 한 판 내내 평균 60fps가 나왔습니다. 브라우저 세 개로 한 방에 들어가 순위가 함께 바뀌는 것도 확인했습니다. 영상은 게임을 자동 입력으로 한 판 플레이하고 여러 구간을 골라 이은 화면입니다. 함께 보이는 그림은 플레이 화면, MapSmith에서 연 도시 맵, 도감, 친구 방, 휴대폰 크기 화면입니다. 한계: 실제 휴대폰에서 속도를 재지 않았고, 두 명이 같은 큰 물건을 거의 동시에 붙이면 둘 다 가져갑니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 도시에 놓인 물건은 11,491개이고, 한 판 내내 평균 60fps가 나왔습니다. 브라우저 세 개로 한 방에 들어가 순위가 함께 바뀌는 것도 확인했습니다. 영상은 배포된 게임에서 혼자 굴리기 한 판을 자동 키 입력으로 굴려 찍었고, 4배 빠르게 보여 줍니다. 함께 보이는 그림은 플레이 화면, MapSmith에서 연 도시 맵, 도감, 친구 방, 휴대폰 크기 화면입니다. 한계: 실제 휴대폰에서 속도를 재지 않았고, 두 명이 같은 큰 물건을 거의 동시에 붙이면 둘 다 가져갑니다.",
     stack: ["TypeScript", "Three.js", "Vite", "Node", "WebSocket", "MakerHub", "MapSmith", "Rigsmith", "FXSmith"],
     repo: "https://github.com/buc89l2nb41/GrowRoll",
     demo: "https://grow-roll-client.vercel.app",
     youtube: null,
-    video: { src: "./assets/growroll/play.mp4", poster: "./assets/growroll/play-poster.jpg" },
+    video: { src: "./assets/growroll/play.mp4?v=3", poster: "./assets/growroll/play-poster.jpg?v=3" },
     images: [
       "./assets/growroll/play.jpg",
       "./assets/growroll/mapsmith.jpg",
@@ -300,7 +300,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/GGPO_Webgame",
     demo: "https://ggpo-webgame.vercel.app",
     youtube: null,
-    video: { src: "./assets/ggpo/play.mp4", poster: "./assets/ggpo/play-poster.jpg" },
+    video: { src: "./assets/ggpo/play.mp4?v=3", poster: "./assets/ggpo/play-poster.jpg?v=3" },
     images: [
       "./assets/ggpo/heavy-kick.jpg",
       "./assets/ggpo/moves.jpg",
@@ -334,12 +334,12 @@ window.projects = [
       "비트 위치를 아는 합성 트랙 8개를 코드로 만들어 정확도와 속도를 재는 검증 스크립트를 만들고, 단순한 에너지 임계값 방식과 비교했습니다.",
     ],
     result:
-      "합성 트랙 7곡 평균으로 온셋 F 99.9%(±50ms), 비트 F 99.5%(±70ms), 템포 오차 0.49%였고, 대조군은 각각 86.0%, 59.0%, 19.53%였습니다. 51.5초 데모 곡을 Chrome Web Worker에서 324ms에 분석했습니다. 영상은 코드로 만든 데모 곡을 끌어다 놓아 분석하고, 그 곡으로 일곱 모드를 자동 입력으로 차례로 플레이한 화면입니다. 영상 속 분석 시간은 녹화하면서 잰 값이라 조금 깁니다. 함께 보이는 그림은 원근 6레인 플레이 화면, 키 설정, 모드 고르기 카드, 휴대폰 크기 화면의 네 모드, 결과 화면입니다. 휴대폰 터치는 휴대폰 크기 화면에서 흉내 낸 터치로만 확인했습니다. 이 숫자는 깨끗한 합성 트랙에서 잰 것이라 실제 음악에서의 정확도는 재지 않았고, 드럼 없는 느린 곡에서는 온셋 F가 40.6%로 떨어졌습니다.",
+      "합성 트랙 7곡 평균으로 온셋 F 99.9%(±50ms), 비트 F 99.5%(±70ms), 템포 오차 0.49%였고, 대조군은 각각 86.0%, 59.0%, 19.53%였습니다. 51.5초 데모 곡을 Chrome Web Worker에서 324ms에 분석했습니다. 영상은 코드로 만든 데모 곡을 골라 분석하고, 그 곡으로 일곱 모드를 자동 입력으로 차례로 플레이한 화면입니다. 영상 속 분석 시간은 녹화하면서 잰 값이라 조금 깁니다. 함께 보이는 그림은 원근 6레인 플레이 화면, 키 설정, 모드 고르기 카드, 휴대폰 크기 화면의 네 모드, 결과 화면입니다. 휴대폰 터치는 휴대폰 크기 화면에서 흉내 낸 터치로만 확인했습니다. 이 숫자는 깨끗한 합성 트랙에서 잰 것이라 실제 음악에서의 정확도는 재지 않았고, 드럼 없는 느린 곡에서는 온셋 F가 40.6%로 떨어졌습니다.",
     stack: ["TypeScript", "Vite", "Web Audio API", "Canvas 2D", "Web Worker", "Playwright", "ffmpeg"],
     repo: "https://github.com/buc89l2nb41/BeatMapper",
     demo: "https://beat-mapper-opal.vercel.app",
     youtube: null,
-    video: { src: "./assets/beatmapper/play.mp4?v=2", poster: "./assets/beatmapper/play-poster.jpg?v=2" },
+    video: { src: "./assets/beatmapper/play.mp4?v=3", poster: "./assets/beatmapper/play-poster.jpg?v=3" },
     images: ["./assets/beatmapper/lane6-play.png", "./assets/beatmapper/settings.jpg", "./assets/beatmapper/mode-cards.png", "./assets/beatmapper/phone-play.png", "./assets/beatmapper/results.png"],
   },
   {
@@ -367,12 +367,12 @@ window.projects = [
       "온라인 대기실에서 이름을 정하고 빈자리를 봇으로 채울지 고릅니다. 각자 자기 통나무를 계산하고 중계 서버가 소식을 전합니다. 방장이 나가면 다음 사람이 봇과 승패를 이어받습니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 봇 3명과 하는 경기에서 평균 60fps가 나왔고, 배포된 게임에서 브라우저 두 개로 한 방에 들어가 온라인 경기가 시작되는 것을 확인했습니다. 한계: 처음 열 때 약 33MB를 받고, 온라인 대전은 서로 다른 네트워크에서 시험하지 않았습니다. 영상과 그림은 배포된 게임에서 찍었고, 영상은 땅의 불 모양을 바꾸기 전 버전입니다. 그림은 플레이 화면, 게임 방법, 온라인 대기실, 결과 화면, 메뉴입니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 봇 3명과 하는 경기에서 평균 60fps가 나왔고, 배포된 게임에서 브라우저 두 개로 한 방에 들어가 온라인 경기가 시작되는 것을 확인했습니다. 한계: 처음 열 때 약 33MB를 받고, 온라인 대전은 서로 다른 네트워크에서 시험하지 않았습니다. 영상과 그림은 배포된 게임에서 찍었습니다. 그림은 플레이 화면, 게임 방법, 온라인 대기실, 결과 화면, 메뉴입니다.",
     stack: ["JavaScript", "Three.js", "Vite", "MakerHub", "MapSmith", "FXSmith"],
     repo: "https://github.com/buc89l2nb41/bonkfire",
     demo: "https://bonkfire.vercel.app",
     youtube: null,
-    video: { src: "./assets/bonkfire/play.mp4?v=2", poster: "./assets/bonkfire/play-poster.jpg?v=2" },
+    video: { src: "./assets/bonkfire/play.mp4?v=3", poster: "./assets/bonkfire/play-poster.jpg?v=3" },
     images: [
       "./assets/bonkfire/play.jpg",
       "./assets/bonkfire/guide.jpg",
@@ -439,12 +439,12 @@ window.projects = [
       "다른 프로그램 폴더의 AI 에이전트에게 주면 그 프로그램을 플러그인으로 바꾸는 안내서를 쓰고, Tauri로 설치 파일을 만들었습니다. 창을 닫으면 허브가 켠 도구도 함께 끝납니다.",
     ],
     result:
-      "이 허브에서 에이전트와 함께 Bonkfire를 웹 게임으로 옮겼고, GrowRoll을 도시를 굴리는 게임으로 다시 만들었습니다. 둘 다 배포했습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. 영상은 FXSmith 플러그인을 켜서 이펙트를 굽고, GrowRoll을 만들 때 에이전트와 실제로 나눈 대화 일부를 여는 화면입니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
+      "이 허브에서 에이전트와 함께 Bonkfire를 웹 게임으로 옮겼고, GrowRoll을 도시를 굴리는 게임으로 다시 만들었습니다. 둘 다 배포했습니다. 다른 프로그램 두 개는 그 폴더의 AI 에이전트가 안내서만 보고 플러그인으로 바꿨고, 둘 다 약속 검사를 모두 통과했습니다. 데스크톱 앱 창을 닫았을 때 허브가 켠 프로세스 12개가 모두 정리됐습니다. 영상은 FXSmith 플러그인을 켜서 이펙트를 굽고, GrowRoll을 만들 때 에이전트와 실제로 나눈 대화 일부를 연 뒤, 휴대폰에서 같은 프로젝트를 이어 쓰는 화면입니다. Windows에서만 확인했고, 설치 파일은 서명하지 않아 경고가 뜰 수 있으며 이 PC의 Node가 있어야 합니다.",
     stack: ["Node.js", "Tauri", "Rust", "MCP (stdio)", "xterm.js", "node-pty", "Claude Code", "Cursor Agent CLI", "Tailscale"],
     repo: "https://github.com/buc89l2nb41/MakerHub",
     demo: null,
     youtube: null,
-    video: { src: "./assets/makerhub/demo.mp4", poster: "./assets/makerhub/demo-poster.jpg" },
+    video: { src: "./assets/makerhub/demo.mp4?v=3", poster: "./assets/makerhub/demo-poster.jpg?v=3" },
     images: [
       "./assets/makerhub/plugins.jpg",
       "./assets/makerhub/agent.jpg",
@@ -514,7 +514,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/Rigsmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/rigsmith/demo.mp4", poster: "./assets/rigsmith/demo-poster.jpg" },
+    video: { src: "./assets/rigsmith/demo.mp4?v=3", poster: "./assets/rigsmith/demo-poster.jpg?v=3" },
     images: [
       "./assets/rigsmith/dung_beetle.jpg",
       "./assets/rigsmith/templates.png",
@@ -588,7 +588,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/MapSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/mapsmith/demo.mp4?v=2", poster: "./assets/mapsmith/demo-poster.jpg" },
+    video: { src: "./assets/mapsmith/demo.mp4?v=3", poster: "./assets/mapsmith/demo-poster.jpg?v=3" },
     images: [
       "./assets/mapsmith/oasis.jpg",
       "./assets/mapsmith/maps.jpg",
@@ -633,7 +633,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/FXSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/fxsmith/demo.mp4?v=2", poster: "./assets/fxsmith/demo-poster.jpg" },
+    video: { src: "./assets/fxsmith/demo.mp4?v=3", poster: "./assets/fxsmith/demo-poster.jpg?v=3" },
     images: [
       "./assets/fxsmith/library.jpg",
       "./assets/fxsmith/pixel.jpg",

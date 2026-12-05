@@ -475,11 +475,12 @@ window.projects = [
       "H.264로 바꾼 뒤 iPhone(iOS 16.7)에서는 화면이 까맣게 나왔습니다. 휴대폰의 오류를 PC 기록 파일에 남겨 보니 영상은 제대로 풀리는데 브라우저가 그리지 못하고 있었습니다. 풀린 화소를 꺼내 WebGL로 직접 그리게 해서 해결했습니다.",
     ],
     result:
-      "PC 안 시험(RTX 2060 SUPER, 720p, 선명도 60%)에서 마우스만 움직일 때 화면 한 장이 JPEG 86KB에서 H.264 1.9KB로 줄었습니다. 첫 장은 H.264도 JPEG와 크기가 비슷합니다. iPhone에서 화면이 잘 나오는 것을 확인했고, 1080p로 그리는 속도는 아직 재지 않았습니다. 첫 번째 그림은 PC의 Chrome을 휴대폰 크기로 열고 RemoteDesk에 연결해 찍은 마우스 탭, 키보드 탭, 설정 창입니다. 두 번째는 PC 쪽 창에서 QR을 만든 화면이고, 기기 이름, IP, QR은 모자이크했습니다. 주 모니터 하나만 보이고 소리는 없으며, 잠금 화면과 UAC 창은 조작할 수 없습니다.",
+      "PC 안 시험(RTX 2060 SUPER, 720p, 선명도 60%)에서 마우스만 움직일 때 화면 한 장이 JPEG 86KB에서 H.264 1.9KB로 줄었습니다. 첫 장은 H.264도 JPEG와 크기가 비슷합니다. iPhone에서 화면이 잘 나오는 것을 확인했고, 1080p로 그리는 속도는 아직 재지 않았습니다. 영상은 왼쪽에 휴대폰 화면, 오른쪽에 같은 순간의 실제 PC 화면을 나란히 놓았고, 작업표시줄은 모자이크했습니다. 첫 번째 그림은 PC의 Chrome을 휴대폰 크기로 열고 RemoteDesk에 연결해 찍은 마우스 탭, 키보드 탭, 설정 창입니다. 두 번째는 PC 쪽 창에서 QR을 만든 화면이고, 기기 이름, IP, QR은 모자이크했습니다. 주 모니터 하나만 보이고 소리는 없으며, 잠금 화면과 UAC 창은 조작할 수 없습니다.",
     stack: ["Rust", "Tauri", "DXGI", "Media Foundation", "WebSocket", "SendInput", "Tailscale", "JavaScript", "WebCodecs", "WebGL"],
     repo: "https://github.com/buc89l2nb41/RemoteDesk",
     demo: null,
     youtube: null,
+    video: { src: "./assets/remotedesk/demo.mp4?v=3", poster: "./assets/remotedesk/demo-poster.jpg?v=3" },
     images: ["./assets/remotedesk/phone.png", "./assets/remotedesk/pc.png"],
   },
 

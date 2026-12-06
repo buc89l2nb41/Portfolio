@@ -126,7 +126,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/PromptAssetForge",
     demo: null,
     youtube: null,
-    video: { src: "./assets/assetforge/demo.mp4?v=3", poster: "./assets/assetforge/demo-poster.jpg?v=3" },
+    video: { src: "./assets/assetforge/demo.mp4?v=4", poster: "./assets/assetforge/demo-poster.jpg?v=4" },
     images: [
       "./assets/assetforge/library.jpg",
       "./assets/assetforge/list.jpg",
@@ -162,7 +162,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/LowPolyCultivar",
     demo: null,
     youtube: null,
-    video: { src: "./assets/lowpoly/demo.mp4?v=3", poster: "./assets/lowpoly/demo-poster.jpg?v=3" },
+    video: { src: "./assets/lowpoly/demo.mp4?v=4", poster: "./assets/lowpoly/demo-poster.jpg?v=4" },
     images: [
       "./assets/lowpoly/result.jpg",
       "./assets/lowpoly/faces.jpg",
@@ -447,7 +447,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/MakerHub",
     demo: null,
     youtube: null,
-    video: { src: "./assets/makerhub/demo.mp4?v=3", poster: "./assets/makerhub/demo-poster.jpg?v=3" },
+    video: { src: "./assets/makerhub/demo.mp4?v=4", poster: "./assets/makerhub/demo-poster.jpg?v=4" },
     images: [
       "./assets/makerhub/plugins.jpg",
       "./assets/makerhub/agent.jpg",
@@ -483,7 +483,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/RemoteDesk",
     demo: null,
     youtube: null,
-    video: { src: "./assets/remotedesk/demo.mp4?v=3", poster: "./assets/remotedesk/demo-poster.jpg?v=3" },
+    video: { src: "./assets/remotedesk/demo.mp4?v=4", poster: "./assets/remotedesk/demo-poster.jpg?v=4" },
     images: ["./assets/remotedesk/phone.png", "./assets/remotedesk/pc.png"],
   },
 
@@ -518,7 +518,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/Rigsmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/rigsmith/demo.mp4?v=3", poster: "./assets/rigsmith/demo-poster.jpg?v=3" },
+    video: { src: "./assets/rigsmith/demo.mp4?v=4", poster: "./assets/rigsmith/demo-poster.jpg?v=4" },
     images: [
       "./assets/rigsmith/dung_beetle.jpg",
       "./assets/rigsmith/templates.png",
@@ -592,7 +592,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/MapSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/mapsmith/demo.mp4?v=3", poster: "./assets/mapsmith/demo-poster.jpg?v=3" },
+    video: { src: "./assets/mapsmith/demo.mp4?v=4", poster: "./assets/mapsmith/demo-poster.jpg?v=4" },
     images: [
       "./assets/mapsmith/oasis.jpg",
       "./assets/mapsmith/maps.jpg",
@@ -637,7 +637,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/FXSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/fxsmith/demo.mp4?v=4", poster: "./assets/fxsmith/demo-poster.jpg?v=4" },
+    video: { src: "./assets/fxsmith/demo.mp4?v=5", poster: "./assets/fxsmith/demo-poster.jpg?v=5" },
     images: [
       "./assets/fxsmith/library.jpg",
       "./assets/fxsmith/pixel.jpg",

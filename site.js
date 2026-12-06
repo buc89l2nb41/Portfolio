@@ -112,11 +112,17 @@
     return match ? match[1] : null;
   }
 
+  // 휴대폰에서는 같은 영상을 540p로 줄인 파일(이름 끝 -m.mp4)을 받습니다
+  const PHONE = matchMedia("(max-width: 720px)").matches;
+  function videoSrc(src) {
+    return PHONE ? src.replace(/\.mp4(?=\?|$)/, "-m.mp4") : src;
+  }
+
   function mediaOf(project) {
     const list = [];
     const video = youtubeId(project.youtube);
     if (video) list.push({ type: "youtube", id: video });
-    if (project.video) list.push({ type: "video", ...project.video });
+    if (project.video) list.push({ type: "video", ...project.video, src: videoSrc(project.video.src) });
     (project.images || []).forEach((src) => list.push({ type: "image", src }));
     return list;
   }
@@ -478,8 +484,27 @@
         }),
       { threshold: 0.5 },
     );
+    // 화면에 들어오기 한 화면 전부터 받아 두어, 들어왔을 때 바로 나오게 합니다 (첫 화면의 영상은 열자마자 받습니다)
+    const ahead = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ target: frame, isIntersecting }) => {
+          if (!isIntersecting) return;
+          ahead.unobserve(frame);
+          const clip = frame.querySelector("[data-video]");
+          if (clip) {
+            frame.innerHTML = videoTag({ src: clip.dataset.video, poster: clip.dataset.poster });
+            frame.classList.add("is-video");
+          }
+          const video = frame.querySelector("video");
+          if (!video || video.preload === "auto") return;
+          video.preload = "auto";
+          if (video.paused && video.readyState === 0) video.load();
+        }),
+      { rootMargin: "0px 0px 100% 0px" },
+    );
     document.querySelectorAll(".media-frame, .plugin-img").forEach((frame) => {
       if (!frame.querySelector("[data-video], video")) return;
+      ahead.observe(frame);
       frame.addEventListener("pause", ({ target: video }) => {
         if (!video.dataset.away && !video.ended) video.dataset[document.hidden ? "waiting" : "held"] = "1";
         delete video.dataset.away;
@@ -666,7 +691,7 @@
         const meta = project.plugin || {};
         // 사이트에 둔 영상이 있으면 카드가 화면에 들어올 때 틉니다 (playInView).
         const still = project.video
-          ? `<video src="${esc(project.video.src)}" poster="${esc(project.video.poster)}" aria-label="${esc(project.title)} 영상" muted loop playsinline preload="none"></video>`
+          ? `<video src="${esc(videoSrc(project.video.src))}" poster="${esc(project.video.poster)}" aria-label="${esc(project.title)} 영상" muted loop playsinline preload="none"></video>`
           : src
             ? `<img src="${esc(src)}" alt="${esc(project.title)} 화면" loading="lazy" />`
             : "";

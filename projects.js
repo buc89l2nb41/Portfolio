@@ -198,7 +198,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/GrowRoll",
     demo: "https://grow-roll-client.vercel.app",
     youtube: null,
-    video: { src: "./assets/growroll/play.mp4?v=5", poster: "./assets/growroll/play-poster.jpg?v=5" },
+    video: { src: "./assets/growroll/play.mp4?v=6", poster: "./assets/growroll/play-poster.jpg?v=5" },
     images: [
       "./assets/growroll/play.jpg",
       "./assets/growroll/mapsmith.jpg",
@@ -374,7 +374,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/bonkfire",
     demo: "https://bonkfire.vercel.app",
     youtube: null,
-    video: { src: "./assets/bonkfire/play.mp4?v=5", poster: "./assets/bonkfire/play-poster.jpg?v=5" },
+    video: { src: "./assets/bonkfire/play.mp4?v=6", poster: "./assets/bonkfire/play-poster.jpg?v=5" },
     images: [
       "./assets/bonkfire/play.jpg",
       "./assets/bonkfire/guide.jpg",

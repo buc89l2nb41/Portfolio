@@ -94,7 +94,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/StepCut",
     demo: null,
     youtube: null,
-    video: { src: "./assets/stepcut/demo.mp4?v=2", poster: "./assets/stepcut/demo-poster.jpg?v=2" },
+    video: { src: "./assets/stepcut/demo.mp4?v=3", poster: "./assets/stepcut/demo-poster.jpg?v=2" },
     images: [
       "./assets/stepcut/plan.jpg",
       "./assets/stepcut/editor.jpg",
@@ -162,7 +162,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/LowPolyCultivar",
     demo: null,
     youtube: null,
-    video: { src: "./assets/lowpoly/demo.mp4?v=4", poster: "./assets/lowpoly/demo-poster.jpg?v=4" },
+    video: { src: "./assets/lowpoly/demo.mp4?v=5", poster: "./assets/lowpoly/demo-poster.jpg?v=4" },
     images: [
       "./assets/lowpoly/result.jpg",
       "./assets/lowpoly/faces.jpg",

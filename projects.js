@@ -270,7 +270,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/SpriteGen",
     demo: null,
     youtube: null,
-    video: { src: "./assets/spritegen/retouch.mp4?v=2", poster: "./assets/spritegen/retouch-poster.jpg" },
+    video: { src: "./assets/spritegen/retouch.mp4?v=3", poster: "./assets/spritegen/retouch-poster.jpg" },
     images: ["./assets/ggpo/spritegen-frames.jpg", "./assets/spritegen/hyakuretsu.gif", "./assets/spritegen/hyakuretsu-sheet.png", "./assets/spritegen/uppercut-reference.gif"],
   },
   {
@@ -592,7 +592,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/MapSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/mapsmith/demo.mp4?v=4", poster: "./assets/mapsmith/demo-poster.jpg?v=4" },
+    video: { src: "./assets/mapsmith/demo.mp4?v=5", poster: "./assets/mapsmith/demo-poster.jpg?v=4" },
     images: [
       "./assets/mapsmith/oasis.jpg",
       "./assets/mapsmith/maps.jpg",
@@ -637,7 +637,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/FXSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/fxsmith/demo.mp4?v=5", poster: "./assets/fxsmith/demo-poster.jpg?v=5" },
+    video: { src: "./assets/fxsmith/demo.mp4?v=6", poster: "./assets/fxsmith/demo-poster.jpg?v=5" },
     images: [
       "./assets/fxsmith/library.jpg",
       "./assets/fxsmith/pixel.jpg",

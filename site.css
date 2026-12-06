@@ -624,6 +624,19 @@ ul {
   border: 0;
 }
 
+/* 자동으로 멈춘 영상은 감추고, 칸의 배경으로 깐 포스터를 보여 줍니다 (site.js playInView) */
+.media-frame:has(> video.is-resting),
+.plugin-img:has(> video.is-resting) {
+  background-size: cover;
+  background-position: center;
+}
+.plugin-img:has(> video.is-resting) {
+  background-position: center top;
+}
+video.is-resting {
+  opacity: 0;
+}
+
 .media-empty {
   display: grid;
   place-items: center;

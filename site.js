@@ -455,33 +455,71 @@
     // 휴대폰 절전 모드가 자동 재생을 막으면 화면을 한 번 누를 때 틀고, 다른 앱에 다녀와서 멈춘 영상은 돌아오면 다시 틉니다
     const resume = (event) => {
       if (document.hidden) return;
-      document.querySelectorAll("video[data-waiting]").forEach((video) => {
-        if (video !== event.target) start(video); // 영상을 직접 누르면 영상의 재생 버튼에 맡깁니다
-      });
+      const video = current && current.querySelector("video");
+      if (video && video.dataset.waiting && video !== event.target) start(video); // 영상을 직접 누르면 영상의 재생 버튼에 맡깁니다
     };
+    // 여러 영상을 함께 풀면 휴대폰이 느려지므로, 반쯤 이상 보이는 영상 중 화면 가운데에 가장 가까운 하나만 틉니다
+    const visible = new Set();
+    let current = null;
+    // 멈춘 영상은 중간 장면 대신 대표 그림(포스터)을 보여 줍니다
+    const stop = (frame) => {
+      const video = frame.querySelector("video");
+      if (!video) return;
+      delete video.dataset.waiting;
+      if (video.paused) return;
+      video.dataset.away = "1";
+      video.pause();
+      if (video.poster) frame.style.backgroundImage = `url("${video.poster}")`;
+      video.classList.add("is-resting");
+    };
+    const pick = () => {
+      const mid = innerHeight / 2;
+      let best = null;
+      let bestGap = Infinity;
+      visible.forEach((frame) => {
+        const box = frame.getBoundingClientRect();
+        const gap = Math.abs((box.top + box.bottom) / 2 - mid);
+        if (gap < bestGap) {
+          best = frame;
+          bestGap = gap;
+        }
+      });
+      // 같은 줄에 나란한 영상은 가운데까지 거리가 같으므로, 지금 나오는 영상을 그대로 둡니다
+      if (best === current) return;
+      if (current && visible.has(current)) {
+        const box = current.getBoundingClientRect();
+        if (Math.abs((box.top + box.bottom) / 2 - mid) - bestGap < 24) return;
+      }
+      if (current) stop(current);
+      current = best;
+      const video = best && best.querySelector("video");
+      if (video && !video.dataset.held) start(video);
+    };
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking || visible.size < 2) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        pick();
+      });
+    }, { passive: true });
     document.addEventListener("touchend", resume); // 아이폰은 빈 곳을 누르면 click이 오지 않습니다
     document.addEventListener("click", resume);
     document.addEventListener("visibilitychange", resume);
     const io = new IntersectionObserver(
-      (entries) =>
+      (entries) => {
         entries.forEach(({ target: frame, isIntersecting }) => {
           const clip = frame.querySelector("[data-video]");
           if (isIntersecting && clip) {
             frame.innerHTML = videoTag({ src: clip.dataset.video, poster: clip.dataset.poster });
             frame.classList.add("is-video");
           }
-          const video = frame.querySelector("video");
-          if (!video) return;
-          if (isIntersecting) {
-            if (video.dataset.held) return;
-            start(video);
-          } else {
-            delete video.dataset.waiting;
-            if (video.paused) return;
-            video.dataset.away = "1";
-            video.pause();
-          }
-        }),
+          if (isIntersecting) visible.add(frame);
+          else visible.delete(frame);
+        });
+        pick();
+      },
       { threshold: 0.5 },
     );
     // 화면에 들어오기 한 화면 전부터 받아 두어, 들어왔을 때 바로 나오게 합니다 (첫 화면의 영상은 열자마자 받습니다)
@@ -512,7 +550,31 @@
       frame.addEventListener("play", ({ target: video }) => {
         delete video.dataset.held;
         delete video.dataset.waiting;
+        video.classList.remove("is-resting");
+        // 직접 누른 영상이 나오면 다른 영상은 멈춥니다
+        if (current === frame) return;
+        if (current) stop(current);
+        current = frame;
       }, true);
+      // 플러그인 카드는 영상이 끝나면 같이 보이는 다음 카드가 이어서 틉니다 (혼자 보이면 처음부터 다시)
+      if (frame.classList.contains("plugin-img")) {
+        frame.addEventListener("ended", ({ target: video }) => {
+          if (current !== frame) return;
+          const shown = [...document.querySelectorAll(".plugin-img")].filter((f) => visible.has(f));
+          const next = shown[(shown.indexOf(frame) + 1) % shown.length] || frame;
+          if (next === frame) {
+            video.currentTime = 0;
+            start(video);
+            return;
+          }
+          video.currentTime = 0;
+          if (video.poster) frame.style.backgroundImage = `url("${video.poster}")`;
+          video.classList.add("is-resting");
+          current = next;
+          const after = next.querySelector("video");
+          if (after) start(after);
+        }, true);
+      }
       io.observe(frame);
     });
   }
@@ -691,7 +753,7 @@
         const meta = project.plugin || {};
         // 사이트에 둔 영상이 있으면 카드가 화면에 들어올 때 틉니다 (playInView).
         const still = project.video
-          ? `<video src="${esc(videoSrc(project.video.src))}" poster="${esc(project.video.poster)}" aria-label="${esc(project.title)} 영상" muted loop playsinline preload="none"></video>`
+          ? `<video src="${esc(videoSrc(project.video.src))}" poster="${esc(project.video.poster)}" aria-label="${esc(project.title)} 영상" muted playsinline preload="none"></video>`
           : src
             ? `<img src="${esc(src)}" alt="${esc(project.title)} 화면" loading="lazy" />`
             : "";

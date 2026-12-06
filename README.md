@@ -20,7 +20,7 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | # | 도구 | 한 줄 | 확인 방법 | 레포 |
 | --- | --- | --- | --- | --- |
 | T1 | **MakerHub** | 제작 도구를 MCP 플러그인으로 붙여 켜기 한 번으로 쓰고, AI 에이전트와 함께 게임 프로젝트를 다루는 로컬 작업대입니다 | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=makerhub) | [GitHub](https://github.com/buc89l2nb41/MakerHub) |
-| T2 | **StepCut** | 시나리오대로 웹 앱을 조작·녹화하고, 에이전트가 MCP 도구로 데모 영상을 편집해 완성합니다 | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=stepcut) | [GitHub](https://github.com/buc89l2nb41/StepCut) |
+| T2 | **StepCut** | 말로 부탁하면 에이전트가 앱 데모 영상을 찍고 편집해 완성합니다 | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=stepcut) | [GitHub](https://github.com/buc89l2nb41/StepCut) |
 | T3 | **RemoteDesk** | 휴대폰 브라우저로 내 Windows PC 화면을 보고, 터치패드와 버튼 키보드로 조작합니다 (Tailscale, 중계 서버 없음) | [케이스 스터디](https://buc89l2nb41.github.io/Portfolio/work.html?p=remotedesk) | [GitHub](https://github.com/buc89l2nb41/RemoteDesk) |
 | T4 | **Prompt Editor** | 언리얼 에디터 패널에서 문장으로 지시하면 AI가 MCP 도구로 에디터를 다룹니다 | [영상](https://www.youtube.com/watch?v=ukDAZP5qFCc) | [GitHub](https://github.com/buc89l2nb41/UnrealPromptEditor) |
 

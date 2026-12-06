@@ -69,7 +69,7 @@ window.projects = [
     category: "DEMO VIDEO AGENT",
     since: "2026.11",
     platform: "로컬 웹 UI · CLI · MCP 서버",
-    oneLine: "말로 부탁하면 앱 데모 영상을 찍고 편집해 주는 도구",
+    oneLine: "프롬프트 한 줄로 앱 데모 영상을 찍고 편집해 주는 도구",
     note: "이 사이트의 데모 영상 13편을 모두 StepCut으로 찍고 편집했습니다. 이 영상도 StepCut이 자기 화면을 찍은 것입니다.",
     metrics: [
       { value: "13편", label: "이 사이트의 데모 영상", note: "모두 StepCut으로 찍고 편집" },
@@ -94,7 +94,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/StepCut",
     demo: null,
     youtube: null,
-    video: { src: "./assets/stepcut/demo.mp4?v=3", poster: "./assets/stepcut/demo-poster.jpg?v=2" },
+    video: { src: "./assets/stepcut/demo.mp4?v=4", poster: "./assets/stepcut/demo-poster.jpg?v=2" },
     images: [
       "./assets/stepcut/plan.jpg",
       "./assets/stepcut/editor.jpg",
@@ -126,7 +126,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/PromptAssetForge",
     demo: null,
     youtube: null,
-    video: { src: "./assets/assetforge/demo.mp4?v=4", poster: "./assets/assetforge/demo-poster.jpg?v=4" },
+    video: { src: "./assets/assetforge/demo.mp4?v=5", poster: "./assets/assetforge/demo-poster.jpg?v=4" },
     images: [
       "./assets/assetforge/library.jpg",
       "./assets/assetforge/list.jpg",
@@ -162,7 +162,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/LowPolyCultivar",
     demo: null,
     youtube: null,
-    video: { src: "./assets/lowpoly/demo.mp4?v=5", poster: "./assets/lowpoly/demo-poster.jpg?v=4" },
+    video: { src: "./assets/lowpoly/demo.mp4?v=6", poster: "./assets/lowpoly/demo-poster.jpg?v=4" },
     images: [
       "./assets/lowpoly/result.jpg",
       "./assets/lowpoly/faces.jpg",
@@ -270,7 +270,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/SpriteGen",
     demo: null,
     youtube: null,
-    video: { src: "./assets/spritegen/retouch.mp4?v=3", poster: "./assets/spritegen/retouch-poster.jpg" },
+    video: { src: "./assets/spritegen/retouch.mp4?v=4", poster: "./assets/spritegen/retouch-poster.jpg" },
     images: ["./assets/ggpo/spritegen-frames.jpg", "./assets/spritegen/hyakuretsu.gif", "./assets/spritegen/hyakuretsu-sheet.png", "./assets/spritegen/uppercut-reference.gif"],
   },
   {
@@ -447,7 +447,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/MakerHub",
     demo: null,
     youtube: null,
-    video: { src: "./assets/makerhub/demo.mp4?v=4", poster: "./assets/makerhub/demo-poster.jpg?v=4" },
+    video: { src: "./assets/makerhub/demo.mp4?v=5", poster: "./assets/makerhub/demo-poster.jpg?v=4" },
     images: [
       "./assets/makerhub/plugins.jpg",
       "./assets/makerhub/agent.jpg",
@@ -483,7 +483,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/RemoteDesk",
     demo: null,
     youtube: null,
-    video: { src: "./assets/remotedesk/demo.mp4?v=4", poster: "./assets/remotedesk/demo-poster.jpg?v=4" },
+    video: { src: "./assets/remotedesk/demo.mp4?v=5", poster: "./assets/remotedesk/demo-poster.jpg?v=4" },
     images: ["./assets/remotedesk/phone.png", "./assets/remotedesk/pc.png"],
   },
 
@@ -592,7 +592,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/MapSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/mapsmith/demo.mp4?v=5", poster: "./assets/mapsmith/demo-poster.jpg?v=4" },
+    video: { src: "./assets/mapsmith/demo.mp4?v=6", poster: "./assets/mapsmith/demo-poster.jpg?v=4" },
     images: [
       "./assets/mapsmith/oasis.jpg",
       "./assets/mapsmith/maps.jpg",
@@ -637,7 +637,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/FXSmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/fxsmith/demo.mp4?v=6", poster: "./assets/fxsmith/demo-poster.jpg?v=5" },
+    video: { src: "./assets/fxsmith/demo.mp4?v=7", poster: "./assets/fxsmith/demo-poster.jpg?v=5" },
     images: [
       "./assets/fxsmith/library.jpg",
       "./assets/fxsmith/pixel.jpg",

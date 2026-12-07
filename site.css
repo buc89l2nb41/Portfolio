@@ -625,13 +625,11 @@ ul {
 }
 
 /* 자동으로 멈춘 영상은 감추고, 칸의 배경으로 깐 포스터를 보여 줍니다 (site.js playInView) */
+/* 포스터도 영상과 같은 크기로(잘리지 않게) 놓아, 멈췄을 때와 나올 때 화면 크기가 같습니다 */
 .media-frame:has(> video.is-resting),
 .plugin-img:has(> video.is-resting) {
-  background-size: cover;
-  background-position: center;
-}
-.plugin-img:has(> video.is-resting) {
   background-size: contain;
+  background-position: center;
   background-repeat: no-repeat;
 }
 video.is-resting {

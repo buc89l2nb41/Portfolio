@@ -338,6 +338,7 @@
       old.removeAttribute("src"); // 내려받던 연결을 끊습니다
       old.load();
     }
+    frame.style.backgroundImage = ""; // 멈춘 영상 때 깐 포스터가 새 그림 뒤에 남지 않게 합니다
     if (item.type === "video") frame.innerHTML = videoTag(item, true);
     else if (item.type === "youtube" && auto) frame.innerHTML = ytFrame(item.id, true);
     else frame.innerHTML = mediaMarkup(item, project.title, true);
@@ -551,6 +552,7 @@
         delete video.dataset.held;
         delete video.dataset.waiting;
         video.classList.remove("is-resting");
+        frame.style.backgroundImage = ""; // 나오는 동안에는 영상 뒤에 깐 포스터를 치웁니다 (영상 위아래·양옆 틈으로 보이지 않게)
         // 직접 누른 영상이 나오면 다른 영상은 멈춥니다
         if (current === frame) return;
         if (current) stop(current);

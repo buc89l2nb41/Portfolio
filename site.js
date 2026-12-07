@@ -556,23 +556,12 @@
         if (current) stop(current);
         current = frame;
       }, true);
-      // 플러그인 카드는 영상이 끝나면 같이 보이는 다음 카드가 이어서 틉니다 (혼자 보이면 처음부터 다시)
+      // 플러그인 카드는 한 줄에 하나라, 영상이 끝나면 처음부터 다시 틉니다
       if (frame.classList.contains("plugin-img")) {
         frame.addEventListener("ended", ({ target: video }) => {
           if (current !== frame) return;
-          const shown = [...document.querySelectorAll(".plugin-img")].filter((f) => visible.has(f));
-          const next = shown[(shown.indexOf(frame) + 1) % shown.length] || frame;
-          if (next === frame) {
-            video.currentTime = 0;
-            start(video);
-            return;
-          }
           video.currentTime = 0;
-          if (video.poster) frame.style.backgroundImage = `url("${video.poster}")`;
-          video.classList.add("is-resting");
-          current = next;
-          const after = next.querySelector("video");
-          if (after) start(after);
+          start(video);
         }, true);
       }
       io.observe(frame);

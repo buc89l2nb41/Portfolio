@@ -631,7 +631,8 @@ ul {
   background-position: center;
 }
 .plugin-img:has(> video.is-resting) {
-  background-position: center top;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 video.is-resting {
   opacity: 0;
@@ -1588,12 +1589,12 @@ code {
   overflow: hidden;
 }
 
+/* 화면은 자르지 않고 칸 안에 다 보이게 넣습니다 */
 .plugin-img img,
 .plugin-img video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
   transition: transform 0.4s ease;
 }
 
@@ -1668,44 +1669,36 @@ code {
   color: var(--accent);
 }
 
-/* 마지막 줄에 카드가 하나만 남으면 가로로 길게 폅니다 */
-@media (min-width: 1101px) {
-  .plugin-card:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
+/* 카드는 한 줄에 하나씩, 왼쪽에 화면을 두고 가로로 폅니다. 영상이 한 줄에 하나라 스크롤한 자리의 영상 하나만 나옵니다 (site.js playInView) */
+.plugin-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 561px) {
+  .plugin-card {
     flex-direction: row;
   }
 
-  .plugin-card:last-child:nth-child(3n + 1) .plugin-img {
+  /* 글이 길어 카드가 높아져도 화면 칸은 16:9 그대로 두고 세로 가운데에 놓습니다 */
+  .plugin-img {
     flex: 0 0 calc((100% - 28px) / 3);
+    align-self: center;
   }
 }
 
 @media (min-width: 561px) and (max-width: 1100px) {
-  .plugin-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    flex-direction: row;
-  }
-
-  .plugin-card:last-child:nth-child(odd) .plugin-img {
-    flex: 0 0 calc((100% - 14px) / 2);
+  .plugin-img {
+    flex-basis: calc((100% - 14px) / 2);
   }
 }
 
 @media (max-width: 1100px) {
-  .plugin-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .plugins-head {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 560px) {
-  .plugin-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .plugins {
     padding: 20px 16px;
     margin-left: calc(-1 * var(--gutter) + 8px);

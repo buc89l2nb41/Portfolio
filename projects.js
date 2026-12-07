@@ -518,7 +518,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/Rigsmith",
     demo: null,
     youtube: null,
-    video: { src: "./assets/rigsmith/demo.mp4?v=4", poster: "./assets/rigsmith/demo-poster.jpg?v=4" },
+    video: { src: "./assets/rigsmith/demo.mp4?v=5", poster: "./assets/rigsmith/demo-poster.jpg?v=5" },
     images: [
       "./assets/rigsmith/dung_beetle.jpg",
       "./assets/rigsmith/templates.png",

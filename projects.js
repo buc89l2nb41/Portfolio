@@ -314,7 +314,7 @@ window.projects = [
     ],
   },
   {
-    title: "GrandDelivery",
+    title: "Grand Delivery",
     slug: "granddelivery",
     category: "OPEN-WORLD WEB GAME",
     since: "2026.12",

@@ -22,7 +22,7 @@
 - `site.js` — 두 페이지를 그립니다 (`body[data-page]`가 `home`/`work`).
   - `TOOLS`: 도구 차례 (중요한 것부터. 지금: MakerHub → StepCut → RemoteDesk → Prompt Editor). 번호는 T01~. `TOOLS_LEAD`가 그 구역의 첫 문장. 게임과 같은 줄 모양이고, 화면 기록이 없으면 오른쪽에 "들어 있는 것"(didTitles) 목록이 나옵니다.
   - `PLUGINS`: MakerHub 플러그인 차례, 번호 P01~ (지금: SpriteGen → MapSmith → FXSmith → Rigsmith → Prompt Asset Forge → Low Poly Cultivar → SC1MapToEngine. 게임에 쓰지 않는 것은 뒤쪽). `PLUGINS_LEAD`가 그 묶음의 첫 문장. 첫 화면에서는 Tools 구역의 MakerHub 줄 바로 아래에 카드로 모읍니다. 플러그인은 카드에만 나오고 도구 목록에는 다시 넣지 않습니다. `video`가 있으면 카드에서 자동 재생됩니다. 각자 케이스 스터디를 갖고, Next 차례에서 MakerHub 바로 뒤에 옵니다.
-  - `GAMES`: 게임 차례, 번호 G01~ (화면이 화려한 것부터. 지금: Bonkfire → GGPO Webgame → GrowRoll → GrandDelivery → Beat Mapper). `GAMES_LEAD`가 그 구역의 첫 문장.
+  - `GAMES`: 게임 차례, 번호 G01~ (화면이 화려한 것부터. 지금: Bonkfire → GGPO Webgame → GrowRoll → Grand Delivery → Beat Mapper). `GAMES_LEAD`가 그 구역의 첫 문장.
   - 첫 화면 순서: 히어로(+작업 화면 띠) → 직접 만든 도구로 만든 게임(`madeWith`에서 자동) → Tools(MakerHub 아래에 플러그인 카드) → Games(둘 다 같은 틀: 번호·분류·연도 → 제목 → 한 줄 → 숫자 → 버튼 → 큰 화면 + 썸네일) → Contact. (Others 구역은 없앴습니다.)
   - 케이스 스터디 순서(도구와 게임 모두): 메타줄 → 제목·한 줄·스택·버튼 → 대표 화면과 썸네일(없으면 생략) → Role/Since/Platform/Repo → Background → Approach(Point 카드) → Result(큰 숫자 + 결과 문단) → Gallery → Next(도구 다음 게임 차례).
   - 미디어: `youtube`나 `video`(`{src, poster}`, `assets/`에 둔 mp4)가 있으면 영상을 먼저(`youtube`는 첫 화면에서 썸네일을 누르면 재생, `video`는 그 칸이 화면에 들어오면 소리 없이 자동 재생), 그 뒤에 `images`. 영상이 끝나면 `images`를 4초씩 차례로 보여 주고 다시 영상으로 돌아갑니다(`cycleMedia`). 직접 고른 그림은 그대로 둡니다.

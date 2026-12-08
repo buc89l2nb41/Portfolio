@@ -37,6 +37,7 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | P5 | **Prompt Asset Forge** | 테마 한 줄로 프롬프트 → PNG → GLB를 한꺼번에 만듭니다 ([영상](https://buc89l2nb41.github.io/Portfolio/work.html?p=assetforge)) | 2개 | [GitHub](https://github.com/buc89l2nb41/PromptAssetForge) |
 | P6 | **Low Poly Cultivar** | 무거운 메시를 여러 설정으로 줄이고 네 방향 유사도로 고릅니다 ([영상](https://buc89l2nb41.github.io/Portfolio/work.html?p=lowpoly)) | 2개 | [GitHub](https://github.com/buc89l2nb41/LowPolyCultivar) |
 | P7 | **SC1MapToEngine** | 스타1 유즈맵의 트리거를 한국어로 풀어 기획서·발표 자료로 만들고 질문에 답합니다 | 9개 | [GitHub](https://github.com/buc89l2nb41/SC1MapToEngine) |
+| P8 | **TuneSmith** | 실제 악기 샘플(사운드폰트)로 게임 음악을 만들고, 끊김 없는 루프·스템·MIDI로 내보냅니다 | 8개 | [GitHub](https://github.com/buc89l2nb41/TuneSmith) |
 
 ## 게임
 

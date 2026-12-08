@@ -21,6 +21,7 @@
     "Prompt Asset Forge",
     "Low Poly Cultivar",
     "SC1MapToEngine",
+    "TuneSmith",
   ];
   const PLUGINS_LEAD =
     "MakerHub에 붙여 쓰는 제작 도구입니다. 각자 자기 레포에서 따로 돌아가고, 설명 파일 하나와 MCP 서버만 더해 허브의 실행 화면과 에이전트가 같은 도구를 부릅니다.";

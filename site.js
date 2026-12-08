@@ -166,12 +166,30 @@
     if (!video || !video.poster || (!video.paused && video.currentTime > 0)) return;
     frame.style.backgroundImage = `url("${video.poster}")`;
     video.classList.add("is-resting");
+    // 포스터만 보이는 동안에도 직접 틀 수 있게 가운데에 재생 버튼을 둡니다.
+    // 플러그인 카드는 링크 안이라 button 대신 span을 쓰고, 버튼 밖을 누르면 카드 링크가 그대로 열립니다.
+    if (frame.querySelector(".veil-play")) return;
+    const button = document.createElement("span");
+    button.className = "veil-play";
+    button.innerHTML = `<span class="yt-play" role="button" tabindex="0" aria-label="영상 재생"></span>`;
+    const play = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      video.muted = true;
+      video.play().catch(() => {});
+    };
+    button.firstElementChild.addEventListener("click", play);
+    button.firstElementChild.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") play(event);
+    });
+    frame.append(button);
   }
   function unveilOnPlay(frame) {
     frame.addEventListener("timeupdate", ({ target: video }) => {
       if (video.paused || video.currentTime === 0 || !video.classList.contains("is-resting")) return;
       video.classList.remove("is-resting");
       frame.style.backgroundImage = ""; // 나오는 동안에는 포스터를 치웁니다 (영상 위아래·양옆 틈으로 보이지 않게)
+      frame.querySelector(".veil-play")?.remove();
     }, true);
   }
 
@@ -493,8 +511,7 @@
       if (video.paused) return;
       video.dataset.away = "1";
       video.pause();
-      if (video.poster) frame.style.backgroundImage = `url("${video.poster}")`;
-      video.classList.add("is-resting");
+      veil(frame);
     };
     const pick = () => {
       const mid = innerHeight / 2;

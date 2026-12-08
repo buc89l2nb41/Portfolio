@@ -176,7 +176,9 @@
       event.preventDefault();
       event.stopPropagation();
       video.muted = true;
-      video.play().catch(() => {});
+      // 아직 받는 중이면 첫 장면이 나올 때까지(버튼이 사라질 때까지) 도는 표시를 보여 줍니다
+      button.classList.add("is-loading");
+      video.play().catch(() => button.classList.remove("is-loading"));
     };
     button.firstElementChild.addEventListener("click", play);
     button.firstElementChild.addEventListener("keydown", (event) => {

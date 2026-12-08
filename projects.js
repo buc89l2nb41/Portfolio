@@ -342,7 +342,7 @@ window.projects = [
     repo: "https://github.com/buc89l2nb41/GrandDelivery",
     demo: "https://grand-delivery.vercel.app",
     youtube: null,
-    video: { src: "./assets/granddelivery/play.mp4", poster: "./assets/granddelivery/play-poster.jpg" },
+    video: { src: "./assets/granddelivery/play.mp4?v=2", poster: "./assets/granddelivery/play-poster.jpg" },
     images: [
       "./assets/granddelivery/play.jpg",
       "./assets/granddelivery/map.jpg",

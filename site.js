@@ -25,7 +25,7 @@
   const PLUGINS_LEAD =
     "MakerHub에 붙여 쓰는 제작 도구입니다. 각자 자기 레포에서 따로 돌아가고, 설명 파일 하나와 MCP 서버만 더해 허브의 실행 화면과 에이전트가 같은 도구를 부릅니다.";
   // 게임의 차례 (화면이 화려한 것부터).
-  const GAMES = ["Bonkfire", "GGPO Webgame", "GrowRoll", "Beat Mapper"];
+  const GAMES = ["Bonkfire", "GGPO Webgame", "GrowRoll", "GrandDelivery", "Beat Mapper"];
   const GAMES_LEAD = "직접 만든 게임입니다. 모두 브라우저에서 바로 플레이할 수 있습니다.";
   const ROLE = "기획 · 설계 · 개발 (혼자)";
 
@@ -52,6 +52,11 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  // 큰 제목은 한 줄에 안 들어갈 때 단어 중간이 아니라 대문자 앞(Grand|Delivery)에서 줄을 바꿉니다
+  function bigTitle(value) {
+    return esc(value).replace(/([a-z])([A-Z])/g, "$1<wbr>$2");
   }
 
   function escapeRegExp(value) {
@@ -689,7 +694,7 @@
               .map(([tool, what]) => `<li><a href="${workHref(tool)}">${esc(tool.title)}</a><span>${esc(what)}</span></li>`)
               .join("")}</ul>
             <span class="made-arrow" aria-hidden="true">→</span>
-            <a class="made-game" href="#${anchorOf(game)}"><img src="${esc(stillOf(mediaOf(game)[0]))}" alt="" loading="lazy" /><span class="display">${esc(game.title)}</span></a>
+            <a class="made-game" href="#${anchorOf(game)}"><img src="${esc(stillOf(mediaOf(game)[0]))}" alt="" loading="lazy" /><span class="display">${bigTitle(game.title)}</span></a>
           </div>`,
           )
           .join("")}
@@ -724,7 +729,7 @@
       </div>
       <div class="work-grid">
         <div class="work-copy">
-          <h3 class="work-title display"><a href="${workHref(project)}">${esc(project.title)}</a></h3>
+          <h3 class="work-title display"><a href="${workHref(project)}">${bigTitle(project.title)}</a></h3>
           <p class="work-line">${esc(project.oneLine || "")}</p>
           ${noteMarkup(project)}
           ${metricsMarkup(project, "metrics metrics-small")}
@@ -885,7 +890,7 @@
             <span>${esc(project.category || "")}</span>
             <span>${esc(project.since || "")}</span>
           </div>
-          <h1 class="case-title display"><span class="rise"><span>${esc(project.title)}</span></span></h1>
+          <h1 class="case-title display"><span class="rise"><span>${bigTitle(project.title)}</span></span></h1>
           <div class="case-intro">
             <p class="case-line"><span class="dot"></span>${esc(project.oneLine || "")}</p>
             <div>
@@ -966,7 +971,7 @@
           <div class="pills">${pillButtons(project)}</div>
           <a class="next" href="${workHref(next)}">
             <span class="label mono">( Next — ${caseNo(next)} )</span>
-            <span class="next-title display">${esc(next.title)} →</span>
+            <span class="next-title display">${bigTitle(next.title)} →</span>
             <span class="muted">${esc(next.oneLine || "")}</span>
           </a>
           <div class="case-pager mono">

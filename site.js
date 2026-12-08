@@ -159,6 +159,22 @@
     return `<iframe src="https://www.youtube.com/embed/${esc(id)}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${muted ? "&mute=1" : ""}" title="영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   }
 
+  // 영상은 첫 장면이 실제로 나오기 전까지 감추고, 칸 배경에 포스터를 깔아 둡니다.
+  // 휴대폰은 영상을 받는 동안 빈 칸이 오래 보이기 때문입니다. 첫 장면이 나오면(timeupdate) 걷어 냅니다.
+  function veil(frame) {
+    const video = frame.querySelector("video");
+    if (!video || !video.poster || (!video.paused && video.currentTime > 0)) return;
+    frame.style.backgroundImage = `url("${video.poster}")`;
+    video.classList.add("is-resting");
+  }
+  function unveilOnPlay(frame) {
+    frame.addEventListener("timeupdate", ({ target: video }) => {
+      if (video.paused || video.currentTime === 0 || !video.classList.contains("is-resting")) return;
+      video.classList.remove("is-resting");
+      frame.style.backgroundImage = ""; // 나오는 동안에는 포스터를 치웁니다 (영상 위아래·양옆 틈으로 보이지 않게)
+    }, true);
+  }
+
   function videoTag(item, autoplay) {
     return `<video src="${esc(item.src)}" poster="${esc(item.poster)}" controls muted playsinline preload="${autoplay ? "auto" : "none"}"${autoplay ? " autoplay" : ""}></video>`;
   }
@@ -344,8 +360,10 @@
       old.load();
     }
     frame.style.backgroundImage = ""; // 멈춘 영상 때 깐 포스터가 새 그림 뒤에 남지 않게 합니다
-    if (item.type === "video") frame.innerHTML = videoTag(item, true);
-    else if (item.type === "youtube" && auto) frame.innerHTML = ytFrame(item.id, true);
+    if (item.type === "video") {
+      frame.innerHTML = videoTag(item, true);
+      veil(frame);
+    } else if (item.type === "youtube" && auto) frame.innerHTML = ytFrame(item.id, true);
     else frame.innerHTML = mediaMarkup(item, project.title, true);
     // 넘기는 동안에는 칸 높이가 바뀌지 않게 영상 비율을 유지합니다
     frame.classList.toggle("is-video", !!auto || item.type === "video");
@@ -520,6 +538,7 @@
           if (isIntersecting && clip) {
             frame.innerHTML = videoTag({ src: clip.dataset.video, poster: clip.dataset.poster });
             frame.classList.add("is-video");
+            veil(frame);
           }
           if (isIntersecting) visible.add(frame);
           else visible.delete(frame);
@@ -538,6 +557,7 @@
           if (clip) {
             frame.innerHTML = videoTag({ src: clip.dataset.video, poster: clip.dataset.poster });
             frame.classList.add("is-video");
+            veil(frame);
           }
           const video = frame.querySelector("video");
           if (!video || video.preload === "auto") return;
@@ -549,6 +569,8 @@
     document.querySelectorAll(".media-frame, .plugin-img").forEach((frame) => {
       if (!frame.querySelector("[data-video], video")) return;
       ahead.observe(frame);
+      veil(frame);
+      unveilOnPlay(frame);
       frame.addEventListener("pause", ({ target: video }) => {
         if (!video.dataset.away && !video.ended) video.dataset[document.hidden ? "waiting" : "held"] = "1";
         delete video.dataset.away;
@@ -556,8 +578,6 @@
       frame.addEventListener("play", ({ target: video }) => {
         delete video.dataset.held;
         delete video.dataset.waiting;
-        video.classList.remove("is-resting");
-        frame.style.backgroundImage = ""; // 나오는 동안에는 영상 뒤에 깐 포스터를 치웁니다 (영상 위아래·양옆 틈으로 보이지 않게)
         // 직접 누른 영상이 나오면 다른 영상은 멈춥니다
         if (current === frame) return;
         if (current) stop(current);

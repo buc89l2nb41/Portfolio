@@ -25,8 +25,8 @@
   ];
   const PLUGINS_LEAD =
     "MakerHub에 붙여 쓰는 제작 도구입니다. 각자 자기 레포에서 따로 돌아가고, 설명 파일 하나와 MCP 서버만 더해 허브의 실행 화면과 에이전트가 같은 도구를 부릅니다.";
-  // 게임의 차례 (화면이 화려한 것부터).
-  const GAMES = ["Bonkfire", "GGPO Webgame", "GrowRoll", "OctopusMan", "Grand Delivery", "Beat Mapper"];
+  // 게임의 차례 (만든 순서의 반대, 최근 것부터).
+  const GAMES = ["OctopusMan", "Grand Delivery", "Bonkfire", "Beat Mapper", "GrowRoll", "GGPO Webgame"];
   const GAMES_LEAD = "직접 만든 게임입니다. 모두 브라우저에서 바로 플레이할 수 있습니다.";
   const ROLE = "기획 · 설계 · 개발 (혼자)";
 

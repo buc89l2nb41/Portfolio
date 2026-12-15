@@ -216,7 +216,7 @@ window.projects = [
     since: "2026.12",
     platform: "웹 브라우저 · 휴대폰",
     oneLine: "문어가 여덟 다리를 뻗어 빌딩에 달라붙고, 그네 타듯 날아올라 가라앉은 도시의 진주를 모으는 3D 웹 게임",
-    madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "잠긴 도시 맵과 전용 부품 8종", "Rigsmith": "문어 모델과 뼈대(팔 8개 × 12마디)", "TuneSmith": "음악 3곡과 효과음" },
+    madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "잠긴 도시 맵과 전용 부품 8종", "Rigsmith": "문어 모델과 뼈대", "TuneSmith": "음악 3곡과 효과음" },
     metrics: [
       { value: "60fps", label: "레이스 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
       { value: "3.9MB", label: "메인 화면까지 받는 용량", note: "문어 모델 1.2MB 포함" },

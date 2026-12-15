@@ -383,9 +383,10 @@ ul {
   border-bottom: 1px solid var(--line-paper);
 }
 
+/* 두 칸 격자: 줄마다 도구 이름이 같은 세로줄에 맞습니다 */
 .made-tools {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 32px;
   margin: 0;
   padding: 0;

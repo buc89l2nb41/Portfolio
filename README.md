@@ -14,6 +14,7 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | **Bonkfire** | MakerHub (에이전트와 함께 개발) · MapSmith (화산 맵) · FXSmith (불과 연기) |
 | **GGPO Webgame** | SpriteGen (동작 그림 150장) · FXSmith (타격 이펙트) |
 | **GrowRoll** | MakerHub (에이전트와 함께 개발) · MapSmith (도시 맵과 물건 47종) · Rigsmith (쇠똥구리 뼈대와 동작) · FXSmith (붙을 때 나오는 이펙트) |
+| **OctopusMan** | MakerHub (에이전트와 함께 개발) · MapSmith (잠긴 도시 맵과 전용 부품 8종) · Rigsmith (문어 모델과 뼈대) · TuneSmith (음악 3곡과 효과음) |
 
 ## 도구
 
@@ -46,8 +47,9 @@ AI가 만든 결과는 검사나 사람의 확인을 한 번 거칩니다.
 | G1 | **Bonkfire** | 언리얼로 만들던 파티 게임을 MakerHub에서 에이전트와 함께 웹으로 옮겼습니다. 맵은 MapSmith, 불은 FXSmith로 만들었습니다. 최대 4명 온라인 대전이 됩니다 | [플레이](https://bonkfire.vercel.app) | [GitHub](https://github.com/buc89l2nb41/bonkfire) |
 | G2 | **GGPO Webgame** | SpriteGen으로 만든 동작 150장으로 움직이는 브라우저 격투 게임입니다. 컴퓨터 상대, 온라인 대전, 휴대폰 터치가 됩니다 | [플레이](https://ggpo-webgame.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GGPO_Webgame) |
 | G3 | **GrowRoll** | 쇠똥구리가 동전부터 빌딩까지 3분 안에 굴려 붙이는 3D 게임입니다. 맵은 MapSmith, 쇠똥구리는 Rigsmith, 이펙트는 FXSmith로 만들었습니다. 최대 8명이 온라인으로 같이 굴립니다 | [플레이](https://grow-roll-client.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrowRoll) |
-| G4 | **Grand Delivery** | 인도 소도시 거리를 배달원으로 누비며 배달하고, 탈것을 훔쳐 타고, 경찰에게 쫓기는 3인칭 오픈월드 웹게임입니다. 사람·소·탈것을 Blender 스크립트로 만들었고, 휴대폰 터치도 됩니다 | [플레이](https://grand-delivery.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrandDelivery) |
-| G5 | **Beat Mapper** | 음악 파일에서 비트를 찾아 리듬 게임 레벨을 만들고 일곱 가지 방식으로 바로 플레이합니다. 휴대폰 터치도 됩니다 (AI 모델 없이 신호 처리만) | [플레이](https://beat-mapper-opal.vercel.app) | [GitHub](https://github.com/buc89l2nb41/BeatMapper) |
+| G4 | **OctopusMan** | 문어가 여덟 다리를 뻗어 빌딩에 달라붙고 그네 타듯 날아올라 가라앉은 도시의 진주를 모으는 3D 게임입니다. 맵은 MapSmith, 문어 모델은 Rigsmith, 음악과 효과음은 TuneSmith로 만들었고, 휴대폰 터치도 됩니다 | [플레이](https://octopus-man.vercel.app) | [GitHub](https://github.com/buc89l2nb41/OctopusMan) |
+| G5 | **Grand Delivery** | 인도 소도시 거리를 배달원으로 누비며 배달하고, 탈것을 훔쳐 타고, 경찰에게 쫓기는 3인칭 오픈월드 웹게임입니다. 사람·소·탈것을 Blender 스크립트로 만들었고, 휴대폰 터치도 됩니다 | [플레이](https://grand-delivery.vercel.app) | [GitHub](https://github.com/buc89l2nb41/GrandDelivery) |
+| G6 | **Beat Mapper** | 음악 파일에서 비트를 찾아 리듬 게임 레벨을 만들고 일곱 가지 방식으로 바로 플레이합니다. 휴대폰 터치도 됩니다 (AI 모델 없이 신호 처리만) | [플레이](https://beat-mapper-opal.vercel.app) | [GitHub](https://github.com/buc89l2nb41/BeatMapper) |
 
 ---
 

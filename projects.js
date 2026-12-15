@@ -336,12 +336,12 @@ window.projects = [
       "사람처럼 버튼만 누르는 컴퓨터 상대와 휴대폰 터치 조작을 넣었습니다. 온라인 대전은 WebRTC로 두 브라우저를 잇고, 늦게 온 입력이 예측과 다르면 되돌려 다시 계산하는 롤백 방식을 AI 코딩 도구와 함께 배우며 붙였습니다.",
     ],
     result:
-      "데모에서 VS CPU를 누르면 혼자서 바로 대전할 수 있습니다. 게임에 쓰는 167장 중 150장이 SpriteGen으로 만든 그림이고, 나머지는 원작 도트 11장(대기, 드롭킥)과 그 전에 AI로 만든 6장입니다. 영상은 배포된 게임을 자동 입력으로 플레이하며 찍었고, 승룡권과 백열각이 나옵니다. 함께 보이는 그림은 플레이 화면, 기술표, 개발할 때 쓰는 판정 상자 편집기, 휴대폰 크기 화면, 메뉴, 동작 그림 모음입니다. 한계: 캐릭터는 한 명뿐이고, 온라인 대전은 같은 PC의 브라우저 두 개로만 확인했습니다. 원작과 관계없는 비공식 작업입니다.",
+      "데모에서 VS CPU를 누르면 혼자서 바로 대전할 수 있습니다. 게임에 쓰는 167장 중 150장이 SpriteGen으로 만든 그림이고, 나머지는 원작 도트 11장(대기, 드롭킥)과 그 전에 AI로 만든 6장입니다. 영상(34초)은 배포된 게임을 자동 입력으로 컴퓨터와 겨루며 찍었고, 두 판에서 싸우는 장면만 골라 이었습니다. 승룡권과 백열각, 드롭킥이 나옵니다. 함께 보이는 그림은 플레이 화면, 기술표, 개발할 때 쓰는 판정 상자 편집기, 휴대폰 크기 화면, 메뉴, 동작 그림 모음입니다. 한계: 캐릭터는 한 명뿐이고, 온라인 대전은 같은 PC의 브라우저 두 개로만 확인했습니다. 원작과 관계없는 비공식 작업입니다.",
     stack: ["TypeScript", "React", "Canvas", "SpriteGen", "FXSmith", "Python", "WebRTC", "Socket.io"],
     repo: "https://github.com/buc89l2nb41/GGPO_Webgame",
     demo: "https://ggpo-webgame.vercel.app",
     youtube: null,
-    video: { src: "./assets/ggpo/play.mp4?v=4", poster: "./assets/ggpo/play-poster.jpg?v=4" },
+    video: { src: "./assets/ggpo/play.mp4?v=5", poster: "./assets/ggpo/play-poster.jpg?v=5" },
     images: [
       "./assets/ggpo/heavy-kick.jpg",
       "./assets/ggpo/moves.jpg",
@@ -356,6 +356,7 @@ window.projects = [
     slug: "granddelivery",
     category: "OPEN-WORLD WEB GAME",
     since: "2026.12",
+    madeWith: { "TuneSmith": "배경 음악 Quiet Bazaar" },
     platform: "웹 브라우저 · 휴대폰",
     oneLine: "인도 소도시 거리를 배달원으로 누비며 배달하고, 탈것을 훔쳐 타고, 경찰에게 쫓기는 3인칭 오픈월드 웹게임",
     metrics: [
@@ -376,7 +377,7 @@ window.projects = [
     ],
     result:
       "서버 없이 정적 파일만으로 돌아가서 주소만 열면 플레이할 수 있고, 실제 휴대폰에서도 플레이되는 것을 확인했습니다. 배포된 게임에서 거리를 걷는 행인은 165명, 첫 화면은 1280×720에서 평균 60fps였습니다(RTX 2060 SUPER, 3초 측정). 주인공 캐릭터 파일은 압축으로 17.9MB에서 2.55MB가 됐습니다. 영상은 배포된 게임을 실제로 조작하며 찍었고, 소 타기, 교통경찰과의 싸움과 오토바이 훔쳐 타기, 강을 헤엄쳐 건너는 약 배달을 보여 줍니다. 그림은 플레이 화면, 전체 지도, 일시정지·설정 화면, 휴대폰 세로 화면입니다. 한계: 거리 하나 크기의 맵이고 건물은 아직 단순한 형태이며, 처음 열 때 약 30MB를 받습니다. 휴대폰에서의 프레임은 재지 않았습니다.",
-    stack: ["JavaScript", "Three.js", "Vite", "WebGL2", "Blender", "MPFB2", "KTX2", "meshopt"],
+    stack: ["JavaScript", "Three.js", "Vite", "WebGL2", "Blender", "MPFB2", "KTX2", "meshopt", "TuneSmith"],
     repo: "https://github.com/buc89l2nb41/GrandDelivery",
     demo: "https://grand-delivery.vercel.app",
     youtube: null,
@@ -423,22 +424,22 @@ window.projects = [
   {
     title: "Bonkfire",
     slug: "bonkfire",
-    category: "PARTY GAME · WEB PORT",
+    category: "PARTY GAME · WEB",
     since: "2026.12",
     platform: "웹 브라우저",
-    oneLine: "직접 만들던 언리얼 파티 게임을 MakerHub에서 에이전트와 함께 웹으로 옮긴, 화산 위 통나무 밀치기 게임",
+    oneLine: "화산 위에서 통나무끼리 밀쳐 떨어뜨리고 마지막까지 버티는, 최대 4명이 하는 웹 파티 게임",
     madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "화산 맵", "FXSmith": "불과 연기" },
     metrics: [
       { value: "60fps", label: "봇 3명과 경기 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
       { value: "4명", label: "한 방에서 하는 온라인 대전", note: "빈자리는 봇" },
       { value: "37→24", label: "맵 그리기 호출", note: "MapSmith로 굽기 전후" },
     ],
-    didTitles: ["언리얼 게임을 웹으로", "버튼 하나로 걷고 밀치기", "차오르는 용암과 번지는 불", "내가 만든 도구로 맵과 불", "최대 4명 온라인 대전"],
+    didTitles: ["에이전트와 함께 만들기", "버튼 하나로 걷고 밀치기", "차오르는 용암과 번지는 불", "내가 만든 도구로 맵과 불", "최대 4명 온라인 대전"],
     game: true,
     problem:
-      "언리얼 5.4로 만들던 파티 게임은 설치해야만 해 볼 수 있었습니다. 주소만 열면 바로 한 판 할 수 있게 웹으로 옮기고, 그동안 만든 제작 도구들이 실제 게임 하나를 만드는 데 쓸 만한지도 확인하고 싶었습니다.",
+      "설치 없이 주소만 열면 친구들과 바로 한 판 할 수 있는 파티 게임을 만들고 싶었습니다. 그동안 만든 제작 도구들이 실제 게임 하나를 만드는 데 쓸 만한지도 확인하고 싶었습니다.",
     did: [
-      "MakerHub에서 프로젝트를 열고 에이전트에게 원본 언리얼 프로젝트를 읽기 전용 참고로 주었습니다. 에이전트가 규칙과 수치를 읽어 Three.js로 다시 만들었고, 저는 직접 플레이하며 캐릭터가 누워 다니거나 땅이 꺼지는 문제를 짚어 고치게 했습니다.",
+      "MakerHub에서 프로젝트를 열고 에이전트에게 게임 규칙과 수치를 주어 Three.js로 만들게 했습니다. 저는 직접 플레이하며 캐릭터가 누워 다니거나 땅이 꺼지는 문제를 짚어 고치게 했습니다.",
       "마우스를 누른 채 커서 쪽으로 걷고, 떼면 BONK로 상대를 밀칩니다. 오래 누를수록 셉니다. 봇 1명이나 3명과 하고, 마지막까지 남은 통나무가 이깁니다.",
       "용암은 5초부터 차올라 30초에 넘치고, 용암 덩어리는 시간이 갈수록 자주 날아옵니다. 떨어진 용암은 땅에 늘러붙어 발을 붙잡고, 남은 불을 밟으면 게이지가 차고, 절반을 넘으면 불이 번져 저절로 찹니다. 상대를 BONK로 맞히거나 벽에 부딪혀야 꺼집니다.",
       "화산 맵은 MapSmith로 짓고 검사해 구운 묶음을 그대로 읽고, 통나무에 붙는 불과 연기는 FXSmith로 구운 플립북을 씁니다.",

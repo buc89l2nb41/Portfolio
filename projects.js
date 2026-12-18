@@ -231,12 +231,12 @@ window.projects = [
       "아이폰 8에서 켜지지 않거나 새로고침이 반복되던 문제를, 화면에 멈춘 단계와 오류를 띄워 원인을 찾으며 고쳤습니다. 휴대폰은 사람 텍스처의 가장 큰 단계를 버리고 메모리를 줄였습니다. 설정의 [내 기기에 맞추기]를 누르면 실제 게임보다 무거운 시험 장면을 그려 보며, 1초에 60장(안 되면 30장)이 나오는 가장 좋은 화질을 고릅니다. 그림자·강물 반사·풀·먼 나무·바위·화면 효과도 항목별로 낮출 수 있습니다. 두 번 탭 확대도 막았습니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 배포된 게임에서 첫 장면 대화 중 평균 60fps(1600×900, RTX 2060 SUPER, 5초)가 나왔고, 시작 화면까지 약 2.0MB, 게임 준비까지 약 27MB를 받습니다. 영상(38초)은 StepCut으로 배포된 게임을 자동 입력으로 플레이하며 찍었고, 모닥불 첫 장면, 마을 소개, 강가의 마법, 칼 전투, 왕슬라임, 염색, 물살을 남기며 헤엄치는 장면을 이었습니다. 녹화 도구가 소리를 담지 못해 영상에는 음악과 효과음이 없습니다. 그림은 다리 옆에서 번개를 부르는 장면, 화질 설정, 휴대폰 세로 화면입니다. 한계: 아이폰 8에서는 화질을 모두 낮춰도 24fps를 넘기 어려웠고, 다른 휴대폰에서는 재지 않았습니다. 4일 동안 만든 게임이라 부탁은 몇 개뿐이고, 몬스터는 슬라임 종류뿐입니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 배포된 게임에서 첫 장면 대화 중 평균 60fps(1600×900, RTX 2060 SUPER, 5초)가 나왔고, 시작 화면까지 약 2.0MB, 게임 준비까지 약 27MB를 받습니다. 영상(39초)은 StepCut으로 배포된 게임을 자동 입력으로 플레이하며 찍었고, 모닥불 첫 장면, 마을 소개, 강가의 마법, 칼 전투, 왕슬라임, 염색, 야영지 호숫가에서 물에 뛰어들어 물살을 남기며 헤엄치는 장면을 이었습니다. 녹화 도구가 소리를 담지 못해 영상에는 음악과 효과음이 없습니다. 그림은 다리 옆에서 번개를 부르는 장면, 화질 설정, 휴대폰 세로 화면입니다. 한계: 아이폰 8에서는 화질을 모두 낮춰도 24fps를 넘기 어려웠고, 다른 휴대폰에서는 재지 않았습니다. 4일 동안 만든 게임이라 부탁은 몇 개뿐이고, 몬스터는 슬라임 종류뿐입니다.",
     stack: ["JavaScript", "Three.js", "Vite", "MakerHub", "MapSmith", "TripoBridge", "Low Poly Cultivar", "FXSmith", "TuneSmith"],
     repo: "https://github.com/buc89l2nb41/GrasslandHero",
     demo: "https://grassland-hero.vercel.app",
     youtube: null,
-    video: { src: "./assets/grasslandhero/play.mp4?v=6", poster: "./assets/grasslandhero/play-poster.jpg?v=2" },
+    video: { src: "./assets/grasslandhero/play.mp4?v=7", poster: "./assets/grasslandhero/play-poster.jpg?v=2" },
     images: [
       "./assets/grasslandhero/play.jpg?v=2",
       "./assets/grasslandhero/settings.jpg?v=2",
@@ -255,7 +255,6 @@ window.projects = [
     metrics: [
       { value: "2일", label: "MakerHub에서 말로 만든 기간", note: "2026.12.14–12.15 · 첫 작업부터 마지막 커밋까지" },
       { value: "3.9MB", label: "메인 화면까지 받는 용량", note: "문어 모델 1.2MB 포함" },
-      { value: "14개", label: "진주 레이스 코스" },
     ],
     didTitles: ["팔을 뻗어 붙고 날아가기", "Rigsmith 문어를 물리 다리에 연결", "MapSmith로 지은 잠긴 도시", "만화 같은 물속 화면", "TuneSmith로 만든 음악과 효과음", "휴대폰과 아이폰 Safari"],
     game: true,

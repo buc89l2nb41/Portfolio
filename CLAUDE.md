@@ -16,7 +16,7 @@
     - 도구·플러그인·게임: `problem`(BACKGROUND) / `did[]`(APPROACH) / `result`(RESULT·한계) / `stack` / `repo` / `demo` / `youtube` / `images`
     - 케이스 스터디 칸: `slug`, `category`, `since`(레포를 만든 달), `platform`, `oneLine`, `metrics[{value,label,note}]`(실제로 잰 숫자만, `A→B`는 전후로 그림), `didTitles[]`(did와 개수 같게)
     - 예전 기타 작업(TranslationChat 등 5개): `summary` 칸만 있고 지금은 모두 `hidden: true`입니다.
-    - 선택: `plugin: { tools, runtime, paid, line }`(MakerHub 플러그인 카드에 나오는 도구 수·실행 환경·유료 도구 수), `short`(짧은 이름, 지금은 안 씀), `game: true`(버튼이 "플레이"), `links: [{label, href}]`(GitHub 링크 여러 개)
+    - 선택: `plugin: { tools, runtime, paid, line }`(MakerHub 플러그인 카드에 나오는 도구 수·실행 환경·유료 도구 수), `short`(짧은 이름, 지금은 안 씀), `game: true`(버튼이 "플레이"), `links: [{label, href}]`(GitHub 링크 여러 개), `display`(큰 제목에만 쓰는 띄어 쓴 이름. 예: Grassland Hero)
     - 선택: `madeWith: { "도구 이름": "만든 것" }`(게임에 씀. 첫 화면 연결 구역, 플러그인 카드의 "…에 사용", 양쪽 케이스 스터디에 나옴), `note`(한 줄 설명 아래 안내 문장. StepCut에 어떤 영상을 만들었는지 적음)
   - `hidden: true`면 사이트에 안 나옵니다. `repo`가 없는 항목도 안 나옵니다.
 - `site.js` — 두 페이지를 그립니다 (`body[data-page]`가 `home`/`work`).

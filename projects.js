@@ -36,8 +36,7 @@ window.projects = [
     platform: "UE 5.4 에디터 플러그인 · Windows",
     oneLine: "언리얼 에디터 패널에서 문장으로 지시하면 AI가 MCP 도구로 에디터를 다루는 플러그인",
     metrics: [
-      { value: "180개", label: "AI가 쓰는 MCP 도구" },
-      { value: "UE 5.4", label: "확인한 엔진 버전", note: "Windows" },
+      { value: "180개", label: "AI가 언리얼 에디터를 다루는 도구", note: "내 컴퓨터 안의 MCP 서버로만 연결" },
     ],
     didTitles: ["에디터 안 프롬프트 패널", "옆에서 도는 Python 서버", "MCP 도구 180개로만 조작", "3D 생성물은 사람이 승인", "위험한 상태에서는 거절"],
     problem:
@@ -70,12 +69,10 @@ window.projects = [
     since: "2026.11",
     platform: "로컬 웹 UI · CLI · MCP 서버",
     oneLine: "프롬프트 한 줄로 앱 데모 영상을 찍고 편집해 주는 도구",
-    note: "이 사이트의 데모 영상 13편을 모두 StepCut으로 찍고 편집했습니다. 이 영상도 StepCut이 자기 화면을 찍은 것입니다.",
+    note: "이 사이트의 데모 영상 17편을 모두 StepCut으로 찍고 편집했습니다. 이 영상도 StepCut이 자기 화면을 찍은 것입니다.",
     metrics: [
-      { value: "13편", label: "이 사이트의 데모 영상", note: "모두 StepCut으로 찍고 편집" },
-      { value: "3분 48초", label: "시작을 누른 뒤 완성 영상까지", note: "위 영상의 Low Poly Cultivar 영상" },
-      { value: "6분 25초→94초", label: "녹화 원본에서 완성 영상으로", note: "위 영상, 기다린 구간은 빠르게 재생하거나 잘라 냄" },
-      { value: "32초", label: "\"여기\" 한마디로 자막 고치기" },
+      { value: "2시간→3분 48초", label: "데모 영상 한 편 만드는 시간", note: "손으로 녹화·편집 → 부탁 한 번" },
+      { value: "17편", label: "이 사이트의 데모 영상", note: "모두 StepCut으로 찍고 편집" },
     ],
     didTitles: ["시나리오대로 조작하고 직접 녹화", "녹화 첫 프레임 기준으로 모든 동작 기록", "기록으로 자르고 필요한 곳만 확대", "부탁 한 번에 계획부터 완성 영상까지", "화면 위에서 바로 고치는 편집기", "\"여기\"라고 쓰면 그 장면을 고침"],
     problem:
@@ -110,7 +107,7 @@ window.projects = [
     platform: "로컬 웹 도구",
     oneLine: "테마 한 줄로 프롬프트 → PNG → GLB를 한꺼번에 만드는 로컬 도구",
     metrics: [
-      { value: "39개", label: "GrowRoll 첫 버전의 정원 소품" },
+      { value: "39개", label: "GrowRoll 첫 버전에 들어간 소품", note: "프롬프트 → 그림 → 3D 모델" },
     ],
     didTitles: ["글·그림·3D가 함께 남는 소품 목록", "테마 한 줄에서 소품 목록", "그림을 그리고 그 그림으로 GLB", "Trellis 자동 시작"],
     problem:
@@ -144,9 +141,8 @@ window.projects = [
     platform: "로컬 웹 도구",
     oneLine: "무거운 메시를 여러 설정으로 줄이고 네 방향 유사도로 고르는 도구",
     metrics: [
-      { value: "17,559→5,715", label: "면 수", note: "나무 모델 1개" },
-      { value: "2.6MB→135KB", label: "파일 크기" },
-      { value: "4.7%", label: "원본과의 차이", note: "자동 선택 기준 5% 미만" },
+      { value: "88.7MB→1.7MB", label: "GrowRoll 소품 39개 전체 용량", note: "면 수 460,865 → 99,577" },
+      { value: "2.6MB→135KB", label: "나무 모델 하나", note: "원본과의 차이 4.7%" },
     ],
     didTitles: ["설정 59가지로 후보 만들기", "네 방향에서 원본과 비교", "추천을 받고 직접 보며 고르기", "여러 모델 배치 처리"],
     problem:
@@ -179,9 +175,8 @@ window.projects = [
     oneLine: "쇠똥구리가 골목의 동전부터 시작해 3분 안에 빌딩까지 굴려 붙이는 3D 웹 게임",
     madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "도시 맵과 물건 47종", "Rigsmith": "쇠똥구리 뼈대와 동작", "FXSmith": "붙을 때 나오는 이펙트" },
     metrics: [
-      { value: "4cm→70.4m", label: "한 판 3분 동안 커진 공", note: "자동 입력으로 플레이" },
-      { value: "60fps", label: "한 판 내내 평균", note: "1600×900 · RTX 2060 SUPER" },
-      { value: "0.45MB", label: "처음 열 때 받는 용량" },
+      { value: "4cm→70.4m", label: "한 판 3분 동안 커진 공", note: "동전부터 빌딩까지" },
+      { value: "11,491개", label: "도시에 놓인 굴릴 수 있는 물건", note: "한 판 내내 평균 60fps · RTX 2060 SUPER" },
     ],
     didTitles: ["동전에서 빌딩까지 한 번에", "MapSmith로 지은 도시", "물건 1만여 개를 가볍게", "같이 굴리는 온라인"],
     game: true,
@@ -211,6 +206,7 @@ window.projects = [
   },
   {
     title: "GrasslandHero",
+    display: "Grassland Hero",
     slug: "grasslandhero",
     category: "3D WEB GAME · ACTION",
     since: "2026.12",
@@ -218,9 +214,8 @@ window.projects = [
     oneLine: "검과 방패를 든 견습 용사가 강이 흐르는 초원 마을에서 사람들의 부탁을 듣고 슬라임을 잡는 3D 웹 게임",
     madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "지형·강·길·나무 배치", "Low Poly Cultivar": "용사와 마을 사람 모델 압축", "FXSmith": "파이어볼과 번개 이펙트", "TuneSmith": "배경음 3곡과 효과음" },
     metrics: [
-      { value: "60fps", label: "첫 장면 대화 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
-      { value: "2.0MB", label: "시작 화면까지 받는 용량", note: "게임 준비까지는 약 27MB" },
-      { value: "11명", label: "자기 집 앞에서 일하는 마을 사람", note: "체격 3가지에서 색과 연장으로 나눔" },
+      { value: "3일", label: "MakerHub에서 말로 만든 기간", note: "코드는 에이전트가 쓰고 저는 플레이하며 지시" },
+      { value: "279만→144만", label: "마을 도형의 점 수", note: "아이폰 8에서 돌리려고 · 모양은 그대로" },
     ],
     didTitles: ["손맛을 넣은 마을과 물", "견습 용사와 마을 사람", "칼, 방패, 마법", "대화와 부탁", "내가 만든 도구로 맵·이펙트·소리", "오래된 휴대폰에서 돌리기"],
     game: true,
@@ -232,23 +227,24 @@ window.projects = [
       "칼 두 번 베기와 방패 막기, 구르기를 넣었고, 맞히면 잠깐 멈추고 화면이 흔들립니다. 마법은 파이어볼과 라이트닝볼트를 바로 쏩니다. 데미지 숫자와 몬스터 체력바는 일부러 뺐습니다. 모닥불 옆 통나무에 앉으면 체력이 차고, 쓰러지면 가장 가까운 모닥불에 앉은 채 깨어납니다.",
       "모닥불 옆에서 일어나 검과 방패를 집는 첫 장면으로 시작합니다. 길 잃은 노인을 마을까지 바래다주면 강과 집과 마을 사람을 컷으로 보여 주는 소개 장면이 나옵니다(3초 뒤 건너뛰기). 마을 사람에게 말을 걸면 \"으흠\" 소리와 함께 대화창이 열리고, 촌장의 슬라임 10마리 처치와 왕슬라임을 잡아 옷을 물들이는 부탁이 이어집니다. 지도에는 목적지까지 점선이 그려지고, 부탁이 남은 사람 머리 위에 표시가 뜹니다.",
       "지형, 강, 길, 나무와 장소 배치는 MapSmith로 만든 맵을 게임이 그대로 읽고, 강폭과 다리, 풀 모양은 게임 쪽에서 보탰습니다. 용사와 마을 사람 모델은 Low Poly Cultivar로 줄였습니다. 파이어볼, 폭발, 번개 명중은 FXSmith로 구웠습니다. 배경음 3곡과 짧은 음악 3개, 효과음은 TuneSmith로 만들고, 후보를 들어 보며 하나씩 골랐습니다.",
-      "아이폰 8에서 켜지지 않거나 새로고침이 반복되던 문제를, 화면에 멈춘 단계와 오류를 띄워 원인을 찾으며 고쳤습니다. 휴대폰은 사람 텍스처의 가장 큰 단계를 버리고 메모리를 줄였습니다. 첫 장면의 대화 동안 실제로 그려 보며 이 기기에 맞는 화질을 고르고, 설정에서 그림자·강물 반사·풀·먼 나무·화면 효과를 항목별로 낮출 수 있습니다. 두 번 탭 확대도 막았습니다.",
+      "아이폰 8에서 켜지지 않거나 새로고침이 반복되던 문제를, 화면에 멈춘 단계와 오류를 띄워 원인을 찾으며 고쳤습니다. 휴대폰은 사람 텍스처의 가장 큰 단계를 버리고 메모리를 줄였습니다. 설정의 [내 기기에 맞추기]를 누르면 실제 게임보다 무거운 시험 장면을 그려 보며, 1초에 60장(안 되면 30장)이 나오는 가장 좋은 화질을 고릅니다. 그림자·강물 반사·풀·먼 나무·바위·화면 효과도 항목별로 낮출 수 있습니다. 두 번 탭 확대도 막았습니다.",
     ],
     result:
-      "설치 없이 주소만 열면 플레이할 수 있습니다. 배포된 게임에서 첫 장면 대화 중 평균 60fps(1600×900, RTX 2060 SUPER, 5초)가 나왔고, 시작 화면까지 약 2.0MB, 게임 준비까지 약 27MB를 받습니다. 영상(69초)은 StepCut으로 배포된 게임을 자동 입력으로 플레이하며 찍었고, 첫 장면, 마을 소개, 슬라임과 왕슬라임 전투, 염색, 헤엄을 이었습니다. 녹화 도구가 소리를 담지 못해 영상에는 음악과 효과음이 없습니다. 그림은 칼질 장면, 화질 설정, 휴대폰 세로 화면입니다. 한계: 아이폰 8에서는 화질을 모두 낮춰도 24fps를 넘기 어려웠고, 다른 휴대폰에서는 재지 않았습니다. 3일 동안 만든 게임이라 부탁은 몇 개뿐이고, 몬스터는 슬라임 종류뿐입니다.",
+      "설치 없이 주소만 열면 플레이할 수 있습니다. 배포된 게임에서 첫 장면 대화 중 평균 60fps(1600×900, RTX 2060 SUPER, 5초)가 나왔고, 시작 화면까지 약 2.0MB, 게임 준비까지 약 27MB를 받습니다. 영상(38초)은 StepCut으로 배포된 게임을 자동 입력으로 플레이하며 찍었고, 모닥불 첫 장면, 마을 소개, 강가의 마법, 칼 전투, 왕슬라임, 염색, 물살을 남기며 헤엄치는 장면을 이었습니다. 녹화 도구가 소리를 담지 못해 영상에는 음악과 효과음이 없습니다. 그림은 다리 옆에서 번개를 부르는 장면, 화질 설정, 휴대폰 세로 화면입니다. 한계: 아이폰 8에서는 화질을 모두 낮춰도 24fps를 넘기 어려웠고, 다른 휴대폰에서는 재지 않았습니다. 3일 동안 만든 게임이라 부탁은 몇 개뿐이고, 몬스터는 슬라임 종류뿐입니다.",
     stack: ["JavaScript", "Three.js", "Vite", "MakerHub", "MapSmith", "TripoBridge", "Low Poly Cultivar", "FXSmith", "TuneSmith"],
     repo: "https://github.com/buc89l2nb41/GrasslandHero",
     demo: "https://grassland-hero.vercel.app",
     youtube: null,
-    video: { src: "./assets/grasslandhero/play.mp4", poster: "./assets/grasslandhero/play-poster.jpg" },
+    video: { src: "./assets/grasslandhero/play.mp4?v=6", poster: "./assets/grasslandhero/play-poster.jpg?v=2" },
     images: [
-      "./assets/grasslandhero/play.jpg",
-      "./assets/grasslandhero/settings.jpg",
+      "./assets/grasslandhero/play.jpg?v=2",
+      "./assets/grasslandhero/settings.jpg?v=2",
       "./assets/grasslandhero/phone.jpg",
     ],
   },
   {
     title: "OctopusMan",
+    display: "Octopus Man",
     slug: "octopusman",
     category: "3D WEB GAME · SWING",
     since: "2026.12",
@@ -329,7 +325,7 @@ window.projects = [
     oneLine: "기준 그림 한 장을 고정하고 동작만 바꿔 스프라이트를 만드는 도구",
     metrics: [
       { value: "150장", label: "GGPO Webgame에 들어간 프레임", note: "게임에 쓰는 167장 중" },
-      { value: "3가지", label: "동작 지시 방식" },
+      { value: "25가지", label: "캐릭터 하나로 만든 동작", note: "걷기부터 필살기까지" },
     ],
     didTitles: ["기준 그림 고정, 영상에서 8칸", "동작을 정하는 세 가지 방법", "에이전트용 HTTP 규칙", "끊겨도 이어받기", "Claude에게 맡기는 보정"],
     problem:
@@ -359,8 +355,7 @@ window.projects = [
     oneLine: "SpriteGen으로 만든 동작 150장으로 움직이는 브라우저 격투 게임",
     madeWith: { "SpriteGen": "동작 그림 150장", "FXSmith": "타격 이펙트" },
     metrics: [
-      { value: "150장", label: "SpriteGen으로 만든 동작 프레임", note: "게임에 쓰는 167장 중" },
-      { value: "3가지", label: "커맨드 필살기", note: "승룡권 · 드롭킥 · 백열각" },
+      { value: "25가지", label: "SpriteGen으로 만든 동작", note: "프레임 150장" },
       { value: "81.2→14.1MB", label: "스프라이트 용량", note: "안 쓰는 파일 빼고 크기 맞춘 뒤" },
     ],
     didTitles: ["원작에 없던 동작을 SpriteGen으로", "150장을 한 캐릭터로 맞추기", "커맨드 필살기와 타격감", "혼자서도, 휴대폰에서도, 온라인으로도"],
@@ -398,8 +393,7 @@ window.projects = [
     platform: "웹 브라우저 · 휴대폰",
     oneLine: "인도 소도시 거리를 배달원으로 누비며 배달하고, 탈것을 훔쳐 타고, 경찰에게 쫓기는 3인칭 오픈월드 웹게임",
     metrics: [
-      { value: "165명", label: "거리를 걷는 행인", note: "옷 변종마다 그리기 호출 1번" },
-      { value: "60fps", label: "첫 화면 평균", note: "1280×720 · RTX 2060 SUPER · 3초" },
+      { value: "165명", label: "거리를 걷는 행인", note: "옷 변종마다 그리기 호출 1번 · 평균 60fps" },
       { value: "17.9→2.55MB", label: "주인공 캐릭터 파일", note: "KTX2 텍스처 · meshopt 압축" },
     ],
     didTitles: ["코드로 지은 소도시 거리", "스크립트로 만든 사람·소·탈것", "의뢰를 받아 하는 배달과 사이드 잡", "타고, 쫓기고, 헤엄치기", "휴대폰에서도 끝까지"],
@@ -435,10 +429,9 @@ window.projects = [
     platform: "웹 브라우저",
     oneLine: "AI 모델 없이 신호 처리만으로 음악 파일을 리듬 게임 레벨로 바꾸는 웹 게임",
     metrics: [
-      { value: "99.9%", label: "온셋 F (±50ms)", note: "대조군 86.0%" },
-      { value: "99.5%", label: "비트 F (±70ms)", note: "대조군 59.0%" },
-      { value: "0.49%", label: "템포 오차", note: "대조군 19.53%" },
-      { value: "324ms", label: "51.5초 곡 분석", note: "Chrome Web Worker" },
+      { value: "99.5%", label: "비트 위치 정확도 (F, ±70ms)", note: "단순한 방식은 59.0%" },
+      { value: "0.49%", label: "템포 오차", note: "단순한 방식은 19.53%" },
+      { value: "324ms", label: "51.5초 곡 분석", note: "브라우저 Web Worker" },
     ],
     didTitles: ["브라우저 안에서 온셋·템포·비트 분석", "노트와 줄을 소리로 정하기", "일곱 가지 플레이 방식과 터치", "정답을 아는 트랙으로 검증"],
     game: true,
@@ -468,7 +461,6 @@ window.projects = [
     oneLine: "화산 위에서 통나무끼리 밀쳐 떨어뜨리고 마지막까지 버티는, 최대 4명이 하는 웹 파티 게임",
     madeWith: { "MakerHub": "에이전트와 함께 개발", "MapSmith": "화산 맵", "FXSmith": "불과 연기" },
     metrics: [
-      { value: "60fps", label: "봇 3명과 경기 중 평균", note: "1600×900 · RTX 2060 SUPER · 5초" },
       { value: "4명", label: "한 방에서 하는 온라인 대전", note: "빈자리는 봇" },
       { value: "37→24", label: "맵 그리기 호출", note: "MapSmith로 굽기 전후" },
     ],
@@ -541,9 +533,8 @@ window.projects = [
     platform: "Windows 데스크톱 앱 (Tauri) · 브라우저 · 휴대폰",
     oneLine: "제작 도구를 MCP 플러그인으로 붙여 켜기 한 번으로 쓰고, AI 에이전트와 함께 게임 프로젝트를 다루는 로컬 작업대",
     metrics: [
-      { value: "7개", label: "직접 만들어 붙인 플러그인", note: "3D 모델 · 스프라이트 · 맵 · 이펙트" },
-      { value: "2개", label: "안내서만 보고 바뀐 프로그램", note: "약속 검사 모두 통과" },
-      { value: "12개", label: "창을 닫을 때 정리된 프로세스" },
+      { value: "4개", label: "이 허브에서 만든 게임", note: "GrasslandHero · OctopusMan · GrowRoll · Bonkfire" },
+      { value: "8개", label: "직접 만들어 붙인 플러그인", note: "3D 모델 · 스프라이트 · 맵 · 이펙트 · 음악 등" },
     ],
     didTitles: ["켜기 한 번으로 쓰는 플러그인", "입력 칸이 저절로 생기는 도구 실행", "승인을 거치는 에이전트 창", "프로젝트 틀과 탐색기", "휴대폰에서 이어 쓰기", "다른 프로그램을 플러그인으로 바꾸는 안내서"],
     problem:
@@ -579,7 +570,6 @@ window.projects = [
     metrics: [
       { value: "86KB→1.9KB", label: "화면 한 장 크기", note: "JPEG→H.264 · 720p · 마우스만 움직일 때" },
       { value: "36~56ms→2~3ms", label: "iPhone에서 한 장 그리기", note: "CPU→WebGL · 720p" },
-      { value: "26.6→30장", label: "1초에 보낸 화면", note: "30장으로 설정했을 때" },
     ],
     didTitles: ["내 기기끼리만 연결", "H.264로 보내고, 안 되면 JPEG", "터치패드와 아이폰 배치 키보드", "부분 확대와 숫자로 고르는 화질", "WebRTC에서 WebSocket으로", "iPhone에서 까맣게 나오던 화면"],
     problem:
@@ -612,10 +602,9 @@ window.projects = [
     oneLine: "바깥에서 만든 3D 모델(GLB)에 몸 틀에 맞는 본과 웨이트를 심어 바로 움직이게 하고, GLB와 스프라이트 시트로 내보내는 툴",
     plugin: { tools: 7, runtime: "Node.js" },
     metrics: [
-      { value: "7/7", label: "Blender로 만든 비사람형 모델 가져오기", note: "개·벌레·문어·물고기·뱀·촉수·산호 · 전체 검사 통과" },
-      { value: "302,060→40,000", label: "GLB로 내보낸 삼각형 수", note: "기본 체형 · 손가락 틈 18곳 유지" },
-      { value: "−30%→−18%", label: "팔꿈치 120° 굽힘 부피 변화", note: "관절 보조 본 · LBS · 체형 3가지" },
-      { value: "15/15", label: "틀 5가지 × 표면 3가지 전체 검사", note: "웨이트 합 · 새기 0 · 결정성" },
+      { value: "7/7", label: "사람이 아닌 모델에 뼈대 심기", note: "개·벌레·문어·물고기·뱀·촉수·산호" },
+      { value: "−30%→−18%", label: "팔꿈치를 120° 굽혔을 때 부피 손실", note: "관절 보조 본" },
+      { value: "2개", label: "Rigsmith 모델을 쓴 게임", note: "OctopusMan · GrowRoll" },
     ],
     didTitles: ["바깥 모델에 본과 웨이트 심기", "도형으로 몸 만들기", "거리로 구하는 웨이트와 검사기", "GLB와 스프라이트 시트", "같은 뼈대, 세 가지 표면", "에이전트가 쓰는 설계 JSON"],
     problem:
@@ -655,9 +644,9 @@ window.projects = [
     oneLine: "실제 악기 녹음 샘플로 게임 음악을 만들고, 없는 악기는 쓸 수 있는 녹음을 찾아 넣어 끊김 없는 루프와 악기별 파일로 내보내는 도구",
     plugin: { tools: 9, runtime: "Node.js" },
     metrics: [
-      { value: "12/12", label: "장르가 다른 예제 곡의 검사 통과", note: "곡마다 17개 항목" },
-      { value: "1.5~5.0초", label: "30~102초 곡 하나를 연주하는 시간", note: "i7-8086K" },
-      { value: "61/61", label: "자체 시험 통과", note: "npm test" },
+      { value: "279종", label: "쓸 수 있는 실제 악기 소리", note: "8bit 사인파 대신 · 드럼 킷 41종" },
+      { value: "12곡", label: "검사를 모두 통과한 장르별 예제", note: "재즈 · 메탈 · 인도풍 · 얼후 등" },
+      { value: "3개", label: "TuneSmith 음악을 쓴 게임", note: "GrasslandHero · OctopusMan · Grand Delivery" },
     ],
     didTitles: ["실제 악기 소리로 연주", "인도 악기와 미끄러지는 음", "없는 악기 소리를 찾아 넣기", "음악 편집기처럼 생긴 에디터", "재서 판정하는 검사기", "게임 폴더로 바로 내보내기와 MCP"],
     problem:
@@ -694,7 +683,6 @@ window.projects = [
     plugin: { tools: 9, runtime: "Python" },
     metrics: [
       { value: "0.4초", label: "맵 하나 분석부터 기획서까지", note: "트리거 71개 · 유닛 1,100개 예시 맵" },
-      { value: "0.04초", label: "질문 하나에 답하기", note: "AI 없이 분석 결과로" },
       { value: "0개", label: "외부 라이브러리", note: "MPQ 압축 풀기까지 직접 구현" },
     ],
     didTitles: ["맵 파일 직접 읽기", "트리거를 한국어 문장으로", "시스템 단위 기획서와 발표 자료", "근거가 붙는 답", "에이전트가 쓰는 참고 자료"],
@@ -771,10 +759,8 @@ window.projects = [
     oneLine: "말로 부탁하면 게임 이펙트를 만들고, 손잡이로 다듬어 어느 엔진에서나 쓰는 플립북으로 내보내는 도구",
     plugin: { tools: 8, runtime: "Node.js" },
     metrics: [
-      { value: "19/19", label: "새 프로세스에서 다시 구운 예시의 픽셀 해시 일치", note: "같은 시드 → 같은 결과" },
-      { value: "1.4~1.8 ms", label: "움직이는 그림 8칸을 한 번 그리는 CPU 시간" },
-      { value: "12/12", label: "Blender로 구운 실사 폭발의 연기 검사", note: "해상도 64 · 48프레임" },
-      { value: "126/126", label: "자체 시험 통과", note: "npm test" },
+      { value: "4개", label: "FXSmith 이펙트를 쓴 게임", note: "GrasslandHero · GrowRoll · Bonkfire · GGPO Webgame" },
+      { value: "19/19", label: "다시 구워도 픽셀까지 같은 결과", note: "같은 시드 → 같은 결과" },
     ],
     didTitles: ["말로 만들고 손잡이로 다듬기", "완성 부품 39개", "바람과 벽에 반응하고 도트로도", "재서 판정하는 검사기", "에이전트가 쓰는 도구"],
     problem:

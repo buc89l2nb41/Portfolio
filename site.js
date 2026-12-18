@@ -734,7 +734,7 @@
               .map(([tool, what]) => `<li><a href="${workHref(tool)}">${esc(tool.title)}</a><span>${esc(what)}</span></li>`)
               .join("")}</ul>
             <span class="made-arrow" aria-hidden="true">→</span>
-            <a class="made-game" href="#${anchorOf(game)}"><img src="${esc(stillOf(mediaOf(game)[0]))}" alt="" loading="lazy" /><span class="display">${bigTitle(game.title)}</span></a>
+            <a class="made-game" href="#${anchorOf(game)}"><img src="${esc(stillOf(mediaOf(game)[0]))}" alt="" loading="lazy" /><span class="display">${bigTitle(game.display || game.title)}</span></a>
           </div>`,
           )
           .join("")}
@@ -769,7 +769,7 @@
       </div>
       <div class="work-grid">
         <div class="work-copy">
-          <h3 class="work-title display"><a href="${workHref(project)}">${bigTitle(project.title)}</a></h3>
+          <h3 class="work-title display"><a href="${workHref(project)}">${bigTitle(project.display || project.title)}</a></h3>
           <p class="work-line">${esc(project.oneLine || "")}</p>
           ${noteMarkup(project)}
           ${metricsMarkup(project, "metrics metrics-small")}
@@ -930,7 +930,7 @@
             <span>${esc(project.category || "")}</span>
             <span>${esc(project.since || "")}</span>
           </div>
-          <h1 class="case-title display"><span class="rise"><span>${bigTitle(project.title)}</span></span></h1>
+          <h1 class="case-title display"><span class="rise"><span>${bigTitle(project.display || project.title)}</span></span></h1>
           <div class="case-intro">
             <p class="case-line"><span class="dot"></span>${esc(project.oneLine || "")}</p>
             <div>
@@ -1011,7 +1011,7 @@
           <div class="pills">${pillButtons(project)}</div>
           <a class="next" href="${workHref(next)}">
             <span class="label mono">( Next — ${caseNo(next)} )</span>
-            <span class="next-title display">${bigTitle(next.title)} →</span>
+            <span class="next-title display">${bigTitle(next.display || next.title)} →</span>
             <span class="muted">${esc(next.oneLine || "")}</span>
           </a>
           <div class="case-pager mono">
